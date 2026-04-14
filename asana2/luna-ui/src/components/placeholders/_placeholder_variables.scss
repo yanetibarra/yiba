@@ -1,0 +1,81 @@
+@use "asana/web/ui/scss/tokens/color/placeholder/placeholder_color_tokens" as PlaceholderColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "sass:map";
+
+$PlaceholderColor: PlaceholderColorTokens.$placeholder-background;
+$PlaceholderColor-rgb: PlaceholderColorTokens.$placeholder-background-rgb;
+$PlaceholderContentHeight: Variables.$fontSize-small;
+$PlaceholderTitleContentHeight: 20px;
+$PlaceholderHeadingContentHeight: Variables.$fontSize-base;
+$PlaceholderBoardRadius: 4px;
+$PlaceholderShimmeringSize: 300px;
+
+@keyframes PlaceholderVariables-animationShimmering {
+  0% {
+    background-position: -$PlaceholderShimmeringSize 0;
+  }
+  100% {
+    background-position: $PlaceholderShimmeringSize + 500px 0;
+  }
+}
+
+@mixin PlaceholderShimmering(
+  $BackgroundColor: $PlaceholderColor,
+  $BackgroundColor-deeper: $PlaceholderColor,
+  $BackgroundColor-deeper-rgb: $PlaceholderColor-rgb
+) {
+  animation: PlaceholderVariables-animationShimmering 1.5s linear infinite;
+  background-color: $BackgroundColor;
+  background-image: linear-gradient(
+    -90deg,
+    rgba($BackgroundColor-deeper-rgb, 0) 0%,
+    $BackgroundColor-deeper 50%,
+    rgba($BackgroundColor-deeper-rgb, 0) 100%
+  );
+  background-position: -$PlaceholderShimmeringSize 0;
+  background-repeat: no-repeat;
+  background-size: $PlaceholderShimmeringSize 100%;
+}
+
+@mixin PlaceholderContent {
+  @include PlaceholderShimmering;
+  border-radius: $PlaceholderBoardRadius;
+  height: $PlaceholderContentHeight;
+}
+
+@mixin PlaceholderCircle($size) {
+  @include PlaceholderShimmering;
+  border-radius: 50%;
+  height: $size;
+  width: $size;
+}
+
+@mixin PlaceholderDiamond($edgeWidths) {
+  @include PlaceholderShimmering;
+  border-radius: 2px;
+  height: $edgeWidths;
+  transform: rotate(45deg);
+  width: $edgeWidths;
+}
+
+@mixin PlaceholderSquircle($size) {
+  @include PlaceholderShimmering;
+  border-radius: calc($size * 0.25);
+  height: $size;
+  width: $size;
+}
+
+@mixin PlaceholderShimmeringOnColor($palette) {
+  @include PlaceholderShimmering;
+  background-color: map.get($palette, "core");
+  background-image: linear-gradient(
+    -90deg,
+    map.get($palette, "core") 0%,
+    map.get($palette, "med") 50%,
+    map.get($palette, "core") 100%
+  );
+}
+
+@mixin PlaceholderContentNoShimmer {
+  animation: none;
+}

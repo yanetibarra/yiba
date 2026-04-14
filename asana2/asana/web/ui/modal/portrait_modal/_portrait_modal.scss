@@ -1,0 +1,52 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/modal/modal_scaffold/modal_variables" as ModalVariables;
+@use "asana/web/ui/buttons/presentation/icon_button_themeable_presentation" as
+  IconButtonThemeablePresentation;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$contentPadding: ModalVariables.$smallHorizontalPadding;
+
+.PortraitModal {
+  display: flex;
+  height: SizingTokens.$sizing-560;
+  overflow: hidden;
+}
+
+.PortraitModal-illustrationContainer {
+  flex-grow: 0;
+  flex-shrink: 0;
+}
+
+.PortraitModal-main {
+  background-color: ColorTokens.$background-weak;
+  flex-grow: 1;
+}
+
+.PortraitModal-content {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  position: relative;
+}
+
+.PortraitModal-subContent {
+  margin: auto 0;
+}
+
+.PortraitModal-closeButton {
+  position: absolute;
+  right: $contentPadding;
+  top: $contentPadding;
+}
+
+.PortraitModal-banner {
+  left: $contentPadding;
+  position: absolute;
+  right: ($contentPadding * 2) + IconButtonThemeablePresentation.$mediumDiameter;
+  top: SpacingTokens.$spacing-16;
+}
+
+.PortraitModal-heading {
+  margin: 0 0 SpacingTokens.$spacing-16;
+}

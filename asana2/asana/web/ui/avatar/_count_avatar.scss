@@ -1,0 +1,126 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/inverse/inverse_color_tokens" as InverseColorTokens;
+@use "asana/web/ui/avatar/avatar_button" as AvatarButton;
+@use "asana/web/ui/avatar/facepile/facepile_button/facepile_button" as FacepileButton;
+@use "asana/web/ui/avatar/constants/avatar_constants" as AvatarConstants;
+
+@mixin _whenAncestorHovered {
+  @include AvatarButton.whenHovered {
+    @content;
+  }
+  @include FacepileButton.whenHovered {
+    @content;
+  }
+}
+
+@mixin onHover {
+  &.CountAvatar {
+    &.CountAvatar--standardTheme {
+      background: ColorTokens.$background-strong;
+      border: 1px solid ColorTokens.$border-strong;
+      color: ColorTokens.$text-weak;
+    }
+    &.CountAvatar--inverseTheme {
+      background: InverseColorTokens.$inverse-background-medium;
+      border: 1px solid InverseColorTokens.$inverse-border;
+      color: InverseColorTokens.$inverse-text-weak;
+    }
+  }
+}
+
+.CountAvatar {
+  @include _whenAncestorHovered {
+    @include onHover;
+  }
+  align-items: center;
+  box-sizing: border-box;
+  display: inline-flex;
+  justify-content: center;
+  position: relative;
+
+  &.CountAvatar--standardTheme {
+    background: ColorTokens.$background-medium;
+    border: 1px solid ColorTokens.$border-strong;
+    color: ColorTokens.$text-weak;
+  }
+
+  &.CountAvatar--inverseTheme {
+    background: InverseColorTokens.$inverse-background-strong;
+    border: 1px solid InverseColorTokens.$inverse-border;
+    color: InverseColorTokens.$inverse-text-weak;
+  }
+
+  &.CountAvatar--xsmall {
+    border-radius: calc(AvatarConstants.$diameterXSmall * 0.5);
+    font-size: AvatarConstants.$fontSizeSmall;
+    height: AvatarConstants.$diameterXSmall;
+    min-width: AvatarConstants.$diameterXSmall;
+    padding: 0 SpacingTokens.$spacing-4;
+    &.CountAvatar--abbreviatedCount {
+      padding: 0 SpacingTokens.$spacing-8;
+    }
+  }
+
+  &.CountAvatar--small {
+    border-radius: calc(AvatarConstants.$diameterSmall * 0.5);
+    font-size: AvatarConstants.$fontSizeSmall;
+    height: AvatarConstants.$diameterSmall;
+    min-width: AvatarConstants.$diameterSmall;
+    padding: 0 SpacingTokens.$spacing-4;
+    &.CountAvatar--abbreviatedCount {
+      padding: 0 SpacingTokens.$spacing-8;
+    }
+  }
+
+  &.CountAvatar--medium {
+    border-radius: calc(AvatarConstants.$diameterMedium * 0.5);
+    font-size: AvatarConstants.$fontSizeMedium;
+    height: AvatarConstants.$diameterMedium;
+    min-width: AvatarConstants.$diameterMedium;
+    padding: 0 SpacingTokens.$spacing-4;
+    &.CountAvatar--abbreviatedCount {
+      padding: 0 SpacingTokens.$spacing-8;
+    }
+  }
+
+  &.CountAvatar--large {
+    border-radius: calc(AvatarConstants.$diameterLarge * 0.5);
+    font-size: AvatarConstants.$fontSizeLarge;
+    height: AvatarConstants.$diameterLarge;
+    min-width: AvatarConstants.$diameterLarge;
+    padding: 0 SpacingTokens.$spacing-8;
+  }
+
+  &.CountAvatar--xlarge {
+    border-radius: calc(AvatarConstants.$diameterXLarge * 0.5);
+    font-size: AvatarConstants.$fontSizeXLarge;
+    height: AvatarConstants.$diameterXLarge;
+    min-width: AvatarConstants.$diameterXLarge;
+    padding: 0 SpacingTokens.$spacing-8;
+  }
+
+  &.CountAvatar--huge {
+    border-radius: calc(AvatarConstants.$diameterHuge * 0.5);
+    font-size: AvatarConstants.$fontSizeHuge;
+    height: AvatarConstants.$diameterHuge;
+    min-width: AvatarConstants.$diameterHuge;
+    padding: 0 SpacingTokens.$spacing-12;
+  }
+
+  &.CountAvatar--mega {
+    border-radius: calc(AvatarConstants.$diameterMega * 0.5);
+    font-size: AvatarConstants.$fontSizeMega;
+    height: AvatarConstants.$diameterMega;
+    min-width: AvatarConstants.$diameterMega;
+    padding: 0 SpacingTokens.$spacing-12;
+  }
+
+  &.CountAvatar--xmega {
+    border-radius: calc(AvatarConstants.$diameterXMega * 0.5);
+    font-size: AvatarConstants.$fontSizeXMega;
+    height: AvatarConstants.$diameterXMega;
+    min-width: AvatarConstants.$diameterXMega;
+    padding: 0 SpacingTokens.$spacing-16;
+  }
+}

@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const ThumbsUpFillIcon: IconType = defineIcon("ThumbsUpFillIcon", "M18 2.385V10h8.532c1.63 0 3.137.997 3.74 2.631.24.65.27 1.36.165 2.045L28.9 24.605A4.007 4.007 0 0 1 24.94 28H11a1 1 0 0 1-1-1V10.195c0-.129.024-.256.072-.376l3.396-8.373a2.33 2.33 0 0 1 2.64-1.398A2.354 2.354 0 0 1 18 2.384v.001ZM5 28h2a1 1 0 0 0 1-1V13a1 1 0 0 0-1-1H5a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3Z");

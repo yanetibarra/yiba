@@ -1,0 +1,51 @@
+@use "asana/web/ui/avatar/helpers/avatar_color_helpers" as AvatarColorHelpers;
+@use "asana/web/ui/avatar/presentation/circle_avatar_themeable_presentation" as
+  CircleAvatarThemeablePresentation;
+@use "asana/web/ui/colors/sentiment_helpers" as SentimentHelpers;
+@use "asana/web/ui/scss/variables" as Variables;
+
+@each $color in AvatarColorHelpers.$customizationColors {
+  .CircleTextAvatarPrimaryPresentation.CircleTextAvatarPrimaryPresentation--color#{AvatarColorHelpers.classNameForCustomizationPaletteColorName($color)} {
+    $default: (
+      "background": AvatarColorHelpers.avatarCustomizationPaletteValue(
+          $color,
+          "background-primary"
+        ),
+      "text": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "icon-primary"),
+    );
+    @include CircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $default,
+        "disabled": (
+          "backgroundOverlayColor": AvatarColorHelpers.$defaultDisabledOverlayColor,
+          "backgroundOverlayOpacity": AvatarColorHelpers.$defaultDisabledOverlayOpacity,
+        ),
+      )
+    );
+    &.CircleTextAvatarPrimaryPresentation--interactive {
+      @include CircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $default,
+          "hover": (
+            "backgroundOverlayColor": Variables.$black,
+            "backgroundOverlayOpacity": 0.1,
+          ),
+          "active": (
+            "backgroundOverlayColor": Variables.$black,
+            "backgroundOverlayOpacity": 0.2,
+          ),
+        )
+      );
+    }
+  }
+}
+
+.CircleTextAvatarPrimaryPresentation {
+  @each $sentiment in AvatarColorHelpers.$borderSentiments {
+    &.CircleTextAvatarPrimaryPresentation--border#{SentimentHelpers.classNameForSentiment($sentiment)} {
+      @include CircleAvatarThemeablePresentation.applyGapSeparatedBorder(
+        SentimentHelpers.sentimentValue($sentiment, "border")
+      );
+    }
+  }
+}

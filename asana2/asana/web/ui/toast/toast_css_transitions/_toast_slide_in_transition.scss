@@ -1,0 +1,58 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+
+@keyframes ToastSlideInTransition-expand {
+  0% {
+    max-height: 0;
+  }
+  100% {
+    max-height: 300px;
+  }
+}
+
+@keyframes ToastSlideInTransition-collapse {
+  0% {
+    max-height: 300px;
+  }
+  100% {
+    max-height: 0;
+  }
+}
+
+@keyframes ToastSlideInTransition-slideIn {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes ToastSlideInTransition-slideOut {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+$timing-long: 600ms;
+$timing-short: Variables.$timing-xs;
+
+$animationExpand: $timing-short ToastSlideInTransition-expand both;
+$animationSlideIn: $timing-long ToastSlideInTransition-slideIn $timing-short both;
+$animationSlideOut: $timing-long ToastSlideInTransition-slideOut both;
+$animationCollapse: $timing-short ToastSlideInTransition-collapse $timing-long both;
+
+.ToastSlideInTransition {
+  margin: SpacingTokens.$spacing-8 0;
+  pointer-events: auto;
+
+  &.ToastSlideInTransition--enter {
+    animation: $animationExpand, $animationSlideIn;
+  }
+  &.ToastSlideInTransition--exit {
+    animation: $animationSlideOut, $animationCollapse;
+  }
+}

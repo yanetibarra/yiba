@@ -1,0 +1,1781 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    text: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+    text-rgb: (
+      static: #1d1f21,
+      light: (
+        29,
+        31,
+        33,
+      ),
+      dark: (
+        242,
+        243,
+        244,
+      ),
+    ),
+    text-foreground: (
+      light: #fff,
+      dark: #f2f3f4,
+    ),
+    text-disabled: (
+      light: #a9abad,
+      dark: #626364,
+    ),
+    text-weak: (
+      light: #626364,
+      dark: #9ea0a2,
+    ),
+    text-weak-hover: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+    icon: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    icon-rgb: (
+      static: #757677,
+      light: (
+        117,
+        118,
+        119,
+      ),
+      dark: (
+        158,
+        160,
+        162,
+      ),
+    ),
+    icon-foreground: (
+      light: #fff,
+      dark: #1d1f21,
+    ),
+    icon-hover: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+    icon-active: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+    icon-disabled: (
+      light: #a9abad,
+      dark: #626364,
+    ),
+    icon-strong: (
+      light: #757677,
+      dark: #f2f3f4,
+    ),
+    border: (
+      light: #e0e1e3,
+      dark: #404244,
+    ),
+    border-rgb: (
+      static: #e0e1e3,
+      light: (
+        224,
+        225,
+        227,
+      ),
+      dark: (
+        64,
+        66,
+        68,
+      ),
+    ),
+    border-hover: (
+      light: #a9abad,
+      dark: #626364,
+    ),
+    border-active: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    border-strong: (
+      light: #c4c6c8,
+      dark: #4f5052,
+    ),
+    background-weak: (
+      light: #fff,
+      dark: #1d1f21,
+    ),
+    background-weak-rgb: (
+      static: #fff,
+      light: (
+        255,
+        255,
+        255,
+      ),
+      dark: (
+        29,
+        31,
+        33,
+      ),
+    ),
+    background-weak-hover-deprecated: (
+      light: #f2f3f4,
+      dark: #252728,
+    ),
+    background-medium: (
+      light: #f2f3f4,
+      dark: #252728,
+    ),
+    background-medium-rgb: (
+      static: #f2f3f4,
+      light: (
+        242,
+        243,
+        244,
+      ),
+      dark: (
+        37,
+        39,
+        40,
+      ),
+    ),
+    background-hover: (
+      light: rgba(37, 39, 40, 0.03),
+      dark: rgba(255, 255, 255, 0.06),
+    ),
+    background-active: (
+      light: rgba(37, 39, 40, 0.06),
+      dark: rgba(255, 255, 255, 0.11),
+    ),
+    background-active-rgb: (
+      static: #252728,
+      light: (
+        37,
+        39,
+        40,
+      ),
+      dark: (
+        255,
+        255,
+        255,
+      ),
+    ),
+    background-strong: (
+      light: #e8e9ea,
+      dark: #2a2c2e,
+    ),
+    background-strong-rgb: (
+      static: #e8e9ea,
+      light: (
+        232,
+        233,
+        234,
+      ),
+      dark: (
+        42,
+        44,
+        46,
+      ),
+    ),
+    shadow-small: (
+      light: rgba(117, 118, 119, 0.08),
+      dark: rgba(29, 31, 33, 0.3),
+    ),
+    shadow-medium: (
+      light: rgba(117, 118, 119, 0.1),
+      dark: rgba(29, 31, 33, 0.3),
+    ),
+    shadow-large: (
+      light: rgba(117, 118, 119, 0.12),
+      dark: rgba(29, 31, 33, 0.3),
+    ),
+    selected-text: (
+      light: #335fb5,
+      dark: #789fe8,
+    ),
+    selected-text-hover: (
+      light: #294e96,
+      dark: #5987dd,
+    ),
+    selected-text-disabled: (
+      light: #88abea,
+      dark: #1b3f85,
+    ),
+    selected-text-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    selected-icon: (
+      light: #335fb5,
+      dark: #4273d1,
+    ),
+    selected-icon-rgb: (
+      static: #335fb5,
+      light: (
+        51,
+        95,
+        181,
+      ),
+      dark: (
+        66,
+        115,
+        209,
+      ),
+    ),
+    selected-icon-disabled: (
+      light: #88abea,
+      dark: #1c325c,
+    ),
+    selected-icon-disabled-rgb: (
+      static: #88abea,
+      light: (
+        136,
+        171,
+        234,
+      ),
+      dark: (
+        28,
+        50,
+        92,
+      ),
+    ),
+    selected-icon-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    selected-icon-foreground: (
+      light: #fff,
+      dark: #fff,
+    ),
+    selected-border: (
+      light: #335fb5,
+      dark: #4273d1,
+    ),
+    selected-border-hover: (
+      light: #335fb5,
+      dark: #4273d1,
+    ),
+    selected-border-disabled: (
+      light: #88abea,
+      dark: #1b3f85,
+    ),
+    selected-border-active: (
+      light: #335fb5,
+      dark: #4273d1,
+    ),
+    selected-background: (
+      light: #e9f1fe,
+      dark: #131f33,
+    ),
+    selected-background-hover: (
+      light: #e1ebfc,
+      dark: #1b263c,
+    ),
+    selected-background-disabled: (
+      light: #f0f5fe,
+      dark: #131f33,
+    ),
+    selected-background-active: (
+      light: #d3e2fc,
+      dark: #1c325c,
+    ),
+    selected-background-strong: (
+      light: #4273d1,
+      dark: #4273d1,
+    ),
+    selected-background-strong-rgb: (
+      static: #4273d1,
+      light: (
+        66,
+        115,
+        209,
+      ),
+      dark: (
+        66,
+        115,
+        209,
+      ),
+    ),
+    selected-background-strong-hover: (
+      light: #335fb5,
+      dark: #335fb5,
+    ),
+    selected-background-strong-active: (
+      light: #335fb5,
+      dark: #335fb5,
+    ),
+    success-text: (
+      light: #14865e,
+      dark: #6dad8f,
+      deuteranopia: #62d26f,
+      darkDeuteranopia: #50ab5b,
+    ),
+    success-text-hover: (
+      light: #0d714f,
+      dark: #99cdb3,
+      deuteranopia: #489951,
+      darkDeuteranopia: #5dc669,
+    ),
+    success-text-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    success-icon: (
+      light: #5da182,
+      dark: #5da182,
+      deuteranopia: #62d26f,
+      darkDeuteranopia: #50ab5b,
+    ),
+    success-icon-hover: (
+      light: #2b8f68,
+      dark: #7ab599,
+      deuteranopia: #489951,
+      darkDeuteranopia: #5dc669,
+    ),
+    success-icon-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    success-icon-foreground: (
+      light: #fff,
+      dark: #fff,
+    ),
+    success-border: (
+      light: #8bc3a7,
+      dark: #175b41,
+      deuteranopia: #56b761,
+      darkDeuteranopia: #2f6536,
+    ),
+    success-border-hover: (
+      light: #5da182,
+      dark: #439773,
+      deuteranopia: #56b761,
+      darkDeuteranopia: #2f6536,
+    ),
+    success-border-active: (
+      light: #5da182,
+      dark: #439773,
+      deuteranopia: #56b761,
+      darkDeuteranopia: #2f6536,
+    ),
+    success-background: (
+      light: #e9faf1,
+      dark: #083222,
+      deuteranopia: #ebf5eb,
+      darkDeuteranopia: #122815,
+    ),
+    success-background-hover: (
+      light: #d7f1e3,
+      dark: #0b3b29,
+      deuteranopia: #d2f3d7,
+      darkDeuteranopia: #163019,
+    ),
+    success-background-active: (
+      light: #c0e7d3,
+      dark: #124b35,
+      deuteranopia: #bfedc5,
+      darkDeuteranopia: #19361d,
+    ),
+    success-background-strong: (
+      light: #5da182,
+      dark: #5da182,
+      deuteranopia: #62d26f,
+      darkDeuteranopia: #50ab5b,
+    ),
+    success-background-strong-hover: (
+      light: #439773,
+      dark: #8bc3a7,
+    ),
+    success-background-strong-active: (
+      light: #2b8f68,
+      dark: #99cdb3,
+    ),
+    warning-text: (
+      light: #865a1c,
+      dark: #ecbd85,
+      deuteranopia: #ada654,
+      darkDeuteranopia: #a29b4e,
+    ),
+    warning-text-hover: (
+      light: #6b4a1d,
+      dark: #f8d1a2,
+      deuteranopia: #918b46,
+      darkDeuteranopia: #bbb45b,
+    ),
+    warning-text-strong: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    warning-icon: (
+      light: #b37d35,
+      dark: #ecbd85,
+      deuteranopia: #ada654,
+      darkDeuteranopia: #a29b4e,
+    ),
+    warning-icon-rgb: (
+      static: #b37d35,
+      light: (
+        179,
+        125,
+        53,
+      ),
+      dark: (
+        236,
+        189,
+        133,
+      ),
+      deuteranopia: (
+        173,
+        166,
+        84,
+      ),
+      darkDeuteranopia: (
+        162,
+        155,
+        78,
+      ),
+    ),
+    warning-icon-hover: (
+      light: #9f6b20,
+      dark: #f8d1a2,
+      deuteranopia: #918b46,
+      darkDeuteranopia: #bbb45b,
+    ),
+    warning-icon-strong: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    warning-icon-foreground: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    warning-border: (
+      light: #ecbd85,
+      dark: #6b4a1d,
+      deuteranopia: #ada654,
+      darkDeuteranopia: #5f5c2e,
+    ),
+    warning-border-hover: (
+      light: #bf8942,
+      dark: #bf8942,
+      deuteranopia: #ada654,
+      darkDeuteranopia: #5f5c2e,
+    ),
+    warning-background: (
+      light: #fef6ee,
+      dark: #372918,
+      deuteranopia: #f6f5df,
+      darkDeuteranopia: #262412,
+    ),
+    warning-background-hover: (
+      light: #feedd9,
+      dark: #443015,
+      deuteranopia: #eeebc2,
+      darkDeuteranopia: #2c2b16,
+    ),
+    warning-background-active: (
+      light: #f6d7b2,
+      dark: #563d1c,
+      deuteranopia: #e8e4ac,
+      darkDeuteranopia: #333119,
+    ),
+    warning-background-strong: (
+      light: #ecbd85,
+      dark: #ecbd85,
+    ),
+    warning-background-strong-hover: (
+      light: #e0aa68,
+      dark: #e0aa68,
+    ),
+    warning-background-strong-active: (
+      light: #d79c52,
+      dark: #d79c52,
+    ),
+    danger-text: (
+      light: #b4304c,
+      dark: #ef7c8b,
+      deuteranopia: #aa411e,
+      darkDeuteranopia: #fd6b39,
+    ),
+    danger-text-hover: (
+      light: #981f3c,
+      dark: #ed8f99,
+      deuteranopia: #8b3518,
+      darkDeuteranopia: #fe9572,
+    ),
+    danger-text-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    danger-icon: (
+      light: #e35a71,
+      dark: #d43d5d,
+      deuteranopia: #aa411e,
+      darkDeuteranopia: #fd6b39,
+    ),
+    danger-icon-hover: (
+      light: #d43d5d,
+      dark: #ef7c8b,
+      deuteranopia: #8b3518,
+      darkDeuteranopia: #fe9572,
+    ),
+    danger-icon-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    danger-icon-foreground: (
+      light: #fff,
+      dark: #fff,
+    ),
+    danger-border: (
+      light: #f1a2aa,
+      dark: #b4304c,
+      deuteranopia: #cb4e23,
+      darkDeuteranopia: #df5627,
+    ),
+    danger-border-hover: (
+      light: #e96c7e,
+      dark: #d43d5d,
+      deuteranopia: #cb4e23,
+      darkDeuteranopia: #df5627,
+    ),
+    danger-border-active: (
+      light: #e96c7e,
+      dark: #d43d5d,
+      deuteranopia: #cb4e23,
+      darkDeuteranopia: #df5627,
+    ),
+    danger-background: (
+      light: #ffeff0,
+      dark: #432226,
+      deuteranopia: #ffe5dc,
+      darkDeuteranopia: #4a1c0d,
+    ),
+    danger-background-hover: (
+      light: #ffe4e6,
+      dark: #611827,
+      deuteranopia: #ffdacd,
+      darkDeuteranopia: #55200f,
+    ),
+    danger-background-active: (
+      light: #fac7cb,
+      dark: #7d1d32,
+      deuteranopia: #fe9f7f,
+      darkDeuteranopia: #843217,
+    ),
+    danger-background-strong: (
+      light: #d43d5d,
+      dark: #d43d5d,
+    ),
+    danger-background-strong-rgb: (
+      static: #d43d5d,
+      light: (
+        212,
+        61,
+        93,
+      ),
+      dark: (
+        212,
+        61,
+        93,
+      ),
+    ),
+    danger-background-strong-hover: (
+      light: #b4304c,
+      dark: #b4304c,
+    ),
+    danger-background-strong-active: (
+      light: #981f3c,
+      dark: #981f3c,
+    ),
+    drop-target-background: (
+      light: rgba(255, 255, 255, 0.95),
+      dark: rgba(29, 31, 33, 0.95),
+    ),
+    beta-text: (
+      light: #6159a2,
+      dark: #a5a0ed,
+    ),
+    beta-text-hover: (
+      light: #4e4886,
+      dark: #b2aef2,
+    ),
+    beta-text-weak-deprecated: (
+      light: #a5a0ed,
+      dark: #a5a0ed,
+    ),
+    beta-text-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    beta-icon: (
+      light: #857bdd,
+      dark: #a5a0ed,
+    ),
+    beta-icon-rgb: (
+      static: #857bdd,
+      light: (
+        133,
+        123,
+        221,
+      ),
+      dark: (
+        165,
+        160,
+        237,
+      ),
+    ),
+    beta-icon-hover: (
+      light: #7d71d3,
+      dark: #b2aef2,
+    ),
+    beta-icon-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    beta-icon-foreground: (
+      light: #fff,
+      dark: #fff,
+    ),
+    beta-background: (
+      light: #f4f4fe,
+      dark: #323051,
+    ),
+    beta-background-hover: (
+      light: #e8e8fb,
+      dark: #413c6c,
+    ),
+    beta-background-active: (
+      light: #dfdef9,
+      dark: #4e4886,
+    ),
+    beta-background-strong: (
+      light: #756bc4,
+      dark: #756bc4,
+    ),
+    beta-background-strong-hover: (
+      light: #6159a2,
+      dark: #6159a2,
+    ),
+    beta-background-strong-active: (
+      light: #6159a2,
+      dark: #6159a2,
+    ),
+    beta-border: (
+      light: #9187eb,
+      dark: #756bc4,
+    ),
+    beta-border-hover: (
+      light: #756bc4,
+      dark: #a5a0ed,
+    ),
+    beta-border-active: (
+      light: #756bc4,
+      dark: #a5a0ed,
+    ),
+    primary-text: (
+      light: #335fb5,
+      dark: #789fe8,
+    ),
+    primary-text-hover: (
+      light: #294e96,
+      dark: #5987dd,
+    ),
+    primary-text-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    primary-icon: (
+      light: #335fb5,
+      dark: #4273d1,
+    ),
+    primary-icon-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    primary-icon-foreground: (
+      light: #fff,
+      dark: #fff,
+    ),
+    primary-border: (
+      light: #335fb5,
+      dark: #4273d1,
+    ),
+    primary-background-strong: (
+      light: #4273d1,
+      dark: #4273d1,
+    ),
+    primary-background-strong-hover: (
+      light: #335fb5,
+      dark: #335fb5,
+    ),
+    primary-background-strong-active: (
+      light: #335fb5,
+      dark: #335fb5,
+    ),
+    on-hold-text: (
+      light: #335fb5,
+      dark: #789fe8,
+    ),
+    on-hold-text-hover: (
+      light: #294e96,
+      dark: #5987dd,
+    ),
+    on-hold-text-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    on-hold-icon: (
+      light: #335fb5,
+      dark: #4273d1,
+    ),
+    on-hold-icon-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    on-hold-icon-foreground: (
+      light: #fff,
+      dark: #fff,
+    ),
+    on-hold-border: (
+      light: #335fb5,
+      dark: #4273d1,
+    ),
+    on-hold-background-strong: (
+      light: #4273d1,
+      dark: #4273d1,
+    ),
+    on-hold-background-strong-hover: (
+      light: #335fb5,
+      dark: #335fb5,
+    ),
+    on-hold-background-strong-active: (
+      light: #335fb5,
+      dark: #335fb5,
+    ),
+    logo-icon: (
+      light: #ff584a,
+      dark: #ff584a,
+    ),
+    logo-icon-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    logo-background-weak: (
+      light: #ffeaec,
+      dark: #ffeaec,
+    ),
+    logo-background-strong: (
+      light: #ff584a,
+      dark: #ff584a,
+    ),
+    logo-background-strong-hover: (
+      light: #f13b27,
+      dark: #f13b27,
+    ),
+    logo-background-strong-active: (
+      light: #e52e19,
+      dark: #e52e19,
+    ),
+  ),
+  maroon: (
+    text: (
+      light: #271b21,
+      dark: #fbf5f7,
+    ),
+    text-rgb: (
+      static: #271b21,
+      light: (
+        39,
+        27,
+        33,
+      ),
+      dark: (
+        251,
+        245,
+        247,
+      ),
+    ),
+    text-foreground: (
+      light: #fff,
+      dark: #fbf5f7,
+    ),
+    text-disabled: (
+      light: #b29fa7,
+      dark: #715c66,
+    ),
+    text-weak: (
+      light: #715c66,
+      dark: #b29fa7,
+    ),
+    text-weak-hover: (
+      light: #271b21,
+      dark: #fbf5f7,
+    ),
+    icon: (
+      light: #715c66,
+      dark: #b29fa7,
+    ),
+    icon-rgb: (
+      static: #715c66,
+      light: (
+        113,
+        92,
+        102,
+      ),
+      dark: (
+        178,
+        159,
+        167,
+      ),
+    ),
+    icon-foreground: (
+      light: #fff,
+      dark: #fbf5f7,
+    ),
+    icon-hover: (
+      light: #271b21,
+      dark: #fbf5f7,
+    ),
+    icon-active: (
+      light: #271b21,
+      dark: #fbf5f7,
+    ),
+    icon-disabled: (
+      light: #b29fa7,
+      dark: #715c66,
+    ),
+    icon-strong: (
+      light: #715c66,
+      dark: #fbf5f7,
+    ),
+    border: (
+      light: #ede1e6,
+      dark: #3d2e35,
+    ),
+    border-rgb: (
+      static: #ede1e6,
+      light: (
+        237,
+        225,
+        230,
+      ),
+      dark: (
+        61,
+        46,
+        53,
+      ),
+    ),
+    border-hover: (
+      light: #b29fa7,
+      dark: #715c66,
+    ),
+    border-active: (
+      light: #86707a,
+      dark: #b29fa7,
+    ),
+    border-strong: (
+      light: #c8b9bf,
+      dark: #5d4952,
+    ),
+    background-weak: (
+      light: #fff,
+      dark: #271b21,
+    ),
+    background-weak-rgb: (
+      static: #fff,
+      light: (
+        255,
+        255,
+        255,
+      ),
+      dark: (
+        39,
+        27,
+        33,
+      ),
+    ),
+    background-weak-hover-deprecated: (
+      light: #fbf5f7,
+      dark: #33272d,
+    ),
+    background-medium: (
+      light: #fbf5f7,
+      dark: #2e2328,
+    ),
+    background-medium-rgb: (
+      static: #fbf5f7,
+      light: (
+        251,
+        245,
+        247,
+      ),
+      dark: (
+        46,
+        35,
+        40,
+      ),
+    ),
+    background-hover: (
+      light: rgba(178, 26, 76, 0.04),
+      dark: rgba(255, 255, 255, 0.06),
+    ),
+    background-active: (
+      light: rgba(143, 30, 80, 0.08),
+      dark: rgba(255, 255, 255, 0.11),
+    ),
+    background-active-rgb: (
+      static: #8f1e50,
+      light: (
+        143,
+        30,
+        80,
+      ),
+      dark: (
+        255,
+        255,
+        255,
+      ),
+    ),
+    background-strong: (
+      light: #f6edf1,
+      dark: #33272d,
+    ),
+    background-strong-rgb: (
+      static: #f6edf1,
+      light: (
+        246,
+        237,
+        241,
+      ),
+      dark: (
+        51,
+        39,
+        45,
+      ),
+    ),
+
+    drop-target-background: (
+      dark: rgba(39, 27, 33, 0.95),
+    ),
+
+    logo-icon-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+  ),
+  forest: (
+    text: (
+      light: #15221f,
+      dark: #f2f8f6,
+    ),
+    text-rgb: (
+      static: #15221f,
+      light: (
+        21,
+        34,
+        31,
+      ),
+      dark: (
+        242,
+        248,
+        246,
+      ),
+    ),
+    text-foreground: (
+      light: #fff,
+      dark: #f2f8f6,
+    ),
+    text-disabled: (
+      light: #95aaa4,
+      dark: #526962,
+    ),
+    text-weak: (
+      light: #526962,
+      dark: #95aaa4,
+    ),
+    text-weak-hover: (
+      light: #15221f,
+      dark: #f2f8f6,
+    ),
+    icon: (
+      light: #526962,
+      dark: #95aaa4,
+    ),
+    icon-rgb: (
+      static: #526962,
+      light: (
+        82,
+        105,
+        98,
+      ),
+      dark: (
+        149,
+        170,
+        164,
+      ),
+    ),
+    icon-foreground: (
+      light: #fff,
+      dark: #f2f8f6,
+    ),
+    icon-hover: (
+      light: #15221f,
+      dark: #f2f8f6,
+    ),
+    icon-active: (
+      light: #15221f,
+      dark: #f2f8f6,
+    ),
+    icon-disabled: (
+      light: #95aaa4,
+      dark: #526962,
+    ),
+    icon-strong: (
+      light: #526962,
+      dark: #f2f8f6,
+    ),
+    border: (
+      light: #dbe8e4,
+      dark: #253732,
+    ),
+    border-rgb: (
+      static: #dbe8e4,
+      light: (
+        219,
+        232,
+        228,
+      ),
+      dark: (
+        37,
+        55,
+        50,
+      ),
+    ),
+    border-hover: (
+      light: #95aaa4,
+      dark: #526962,
+    ),
+    border-active: (
+      light: #657d76,
+      dark: #95aaa4,
+    ),
+    border-strong: (
+      light: #b1c2bd,
+      dark: #3f554f,
+    ),
+    background-weak: (
+      light: #fff,
+      dark: #15221f,
+    ),
+    background-weak-rgb: (
+      static: #fff,
+      light: (
+        255,
+        255,
+        255,
+      ),
+      dark: (
+        21,
+        34,
+        31,
+      ),
+    ),
+    background-weak-hover-deprecated: (
+      light: #f2f8f6,
+      dark: #212f2b,
+    ),
+    background-medium: (
+      light: #f2f8f6,
+      dark: #1c2a26,
+    ),
+    background-medium-rgb: (
+      static: #f2f8f6,
+      light: (
+        242,
+        248,
+        246,
+      ),
+      dark: (
+        28,
+        42,
+        38,
+      ),
+    ),
+    background-hover: (
+      light: rgba(0, 131, 78, 0.04),
+      dark: rgba(255, 255, 255, 0.06),
+    ),
+    background-active: (
+      light: rgba(0, 89, 61, 0.08),
+      dark: rgba(255, 255, 255, 0.11),
+    ),
+    background-active-rgb: (
+      static: #00593d,
+      light: (
+        0,
+        89,
+        61,
+      ),
+      dark: (
+        255,
+        255,
+        255,
+      ),
+    ),
+    background-strong: (
+      light: #eaf2f0,
+      dark: #212f2b,
+    ),
+    background-strong-rgb: (
+      static: #eaf2f0,
+      light: (
+        234,
+        242,
+        240,
+      ),
+      dark: (
+        33,
+        47,
+        43,
+      ),
+    ),
+
+    logo-icon-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+  ),
+  midnight: (
+    text: (
+      light: #1b1f29,
+      dark: #f5f7fc,
+    ),
+    text-rgb: (
+      static: #1b1f29,
+      light: (
+        27,
+        31,
+        41,
+      ),
+      dark: (
+        245,
+        247,
+        252,
+      ),
+    ),
+    text-foreground: (
+      light: #fff,
+      dark: #f5f7fc,
+    ),
+    text-disabled: (
+      light: #9da5b5,
+      dark: #5b6375,
+    ),
+    text-weak: (
+      light: #5b6375,
+      dark: #9da5b5,
+    ),
+    text-weak-hover: (
+      light: #1b1f29,
+      dark: #f5f7fc,
+    ),
+    icon: (
+      light: #5b6375,
+      dark: #9da5b5,
+    ),
+    icon-rgb: (
+      static: #5b6375,
+      light: (
+        91,
+        99,
+        117,
+      ),
+      dark: (
+        157,
+        165,
+        181,
+      ),
+    ),
+    icon-foreground: (
+      light: #fff,
+      dark: #f5f7fc,
+    ),
+    icon-hover: (
+      light: #1b1f29,
+      dark: #f5f7fc,
+    ),
+    icon-active: (
+      light: #1b1f29,
+      dark: #f5f7fc,
+    ),
+    icon-disabled: (
+      light: #9da5b5,
+      dark: #5b6375,
+    ),
+    icon-strong: (
+      light: #5b6375,
+      dark: #f5f7fc,
+    ),
+    border: (
+      light: #e0e5ef,
+      dark: #2d3340,
+    ),
+    border-rgb: (
+      static: #e0e5ef,
+      light: (
+        224,
+        229,
+        239,
+      ),
+      dark: (
+        45,
+        51,
+        64,
+      ),
+    ),
+    border-hover: (
+      light: #9da5b5,
+      dark: #5b6375,
+    ),
+    border-active: (
+      light: #6f778a,
+      dark: #9da5b5,
+    ),
+    border-strong: (
+      light: #b8becb,
+      dark: #485061,
+    ),
+    background-weak: (
+      light: #fff,
+      dark: #1b1f29,
+    ),
+    background-weak-rgb: (
+      static: #fff,
+      light: (
+        255,
+        255,
+        255,
+      ),
+      dark: (
+        27,
+        31,
+        41,
+      ),
+    ),
+    background-weak-hover-deprecated: (
+      light: #f5f7fc,
+      dark: #272b36,
+    ),
+    background-medium: (
+      light: #f5f7fc,
+      dark: #222630,
+    ),
+    background-medium-rgb: (
+      static: #f5f7fc,
+      light: (
+        245,
+        247,
+        252,
+      ),
+      dark: (
+        34,
+        38,
+        48,
+      ),
+    ),
+    background-hover: (
+      light: rgba(0, 47, 177, 0.04),
+      dark: rgba(255, 255, 255, 0.06),
+    ),
+    background-active: (
+      light: rgba(0, 69, 177, 0.08),
+      dark: rgba(255, 255, 255, 0.11),
+    ),
+    background-active-rgb: (
+      static: #0045b1,
+      light: (
+        0,
+        69,
+        177,
+      ),
+      dark: (
+        255,
+        255,
+        255,
+      ),
+    ),
+    background-strong: (
+      light: #edf0f7,
+      dark: #272b36,
+    ),
+    background-strong-rgb: (
+      static: #edf0f7,
+      light: (
+        237,
+        240,
+        247,
+      ),
+      dark: (
+        39,
+        43,
+        54,
+      ),
+    ),
+
+    logo-icon-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+  ),
+  mono: (
+    selected-text: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    selected-text-hover: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+    selected-text-disabled: (
+      light: #a9abad,
+      dark: #404244,
+    ),
+    selected-text-strong: (
+      light: #fff,
+      dark: #1d1f21,
+    ),
+    selected-icon: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    selected-icon-rgb: (
+      static: #757677,
+      light: (
+        117,
+        118,
+        119,
+      ),
+      dark: (
+        158,
+        160,
+        162,
+      ),
+    ),
+    selected-icon-disabled: (
+      light: #a9abad,
+      dark: #313436,
+    ),
+    selected-icon-disabled-rgb: (
+      static: #a9abad,
+      light: (
+        169,
+        171,
+        173,
+      ),
+      dark: (
+        49,
+        52,
+        54,
+      ),
+    ),
+    selected-icon-strong: (
+      light: #fff,
+      dark: #1d1f21,
+    ),
+    selected-icon-foreground: (
+      light: #fff,
+      dark: #fff,
+    ),
+    selected-border: (
+      light: #e0e1e3,
+      dark: #404244,
+    ),
+    selected-border-hover: (
+      light: #a9abad,
+      dark: #626364,
+    ),
+    selected-border-disabled: (
+      light: #a9abad,
+      dark: #404244,
+    ),
+    selected-border-active: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    selected-background: (
+      light: #e8e9ea,
+      dark: #252728,
+    ),
+    selected-background-hover: (
+      light: #e0e1e3,
+      dark: #404244,
+    ),
+    selected-background-disabled: (
+      light: #f8f8f8,
+      dark: #1d1f21,
+    ),
+    selected-background-active: (
+      light: #c4c6c8,
+      dark: #626364,
+    ),
+    selected-background-strong: (
+      light: #1d1f21,
+      dark: #fff,
+    ),
+    selected-background-strong-rgb: (
+      static: #1d1f21,
+      light: (
+        29,
+        31,
+        33,
+      ),
+      dark: (
+        255,
+        255,
+        255,
+      ),
+    ),
+    selected-background-strong-hover: (
+      light: #1d1f21,
+      dark: #fff,
+    ),
+    selected-background-strong-active: (
+      light: #1d1f21,
+      dark: #fff,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$text: ColorTokenHelpers.defineColorToken($tokens, text );
+$text-rgb: ColorTokenHelpers.defineColorToken($tokens, text-rgb);
+$text-foreground: ColorTokenHelpers.defineColorToken($tokens, text-foreground);
+$text-disabled: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  text-disabled
+    
+);
+$text-weak: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  text-weak 
+);
+$text-weak-hover: ColorTokenHelpers.defineColorToken($tokens, text-weak-hover);
+$icon: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  icon
+    
+);
+$icon-rgb: ColorTokenHelpers.defineColorToken($tokens, icon-rgb);
+$icon-foreground: ColorTokenHelpers.defineColorToken($tokens, icon-foreground);
+$icon-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  icon-hover 
+);
+$icon-active: ColorTokenHelpers.defineColorToken($tokens, icon-active);
+$icon-disabled: ColorTokenHelpers.defineColorToken($tokens, icon-disabled);
+$icon-strong: ColorTokenHelpers.defineColorToken($tokens, icon-strong);
+$border: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  border
+    
+);
+$border-rgb: ColorTokenHelpers.defineColorToken($tokens, border-rgb);
+$border-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  border-hover 
+);
+$border-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  border-active 
+);
+$border-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  border-strong
+    
+);
+$background-weak: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  background-weak
+    
+);
+$background-weak-rgb: ColorTokenHelpers.defineColorToken($tokens, background-weak-rgb);
+$background-weak-hover-deprecated: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  background-weak-hover-deprecated
+);
+$background-medium: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  background-medium
+    
+);
+$background-medium-rgb: ColorTokenHelpers.defineColorToken($tokens, background-medium-rgb);
+$background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  background-hover
+    
+);
+$background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  background-active
+    
+);
+$background-active-rgb: ColorTokenHelpers.defineColorToken($tokens, background-active-rgb);
+$background-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  background-strong
+    
+);
+$background-strong-rgb: ColorTokenHelpers.defineColorToken($tokens, background-strong-rgb);
+$shadow-small: ColorTokenHelpers.defineColorToken($tokens, shadow-small);
+$shadow-medium: ColorTokenHelpers.defineColorToken($tokens, shadow-medium);
+$shadow-large: ColorTokenHelpers.defineColorToken($tokens, shadow-large);
+$selected-text: ColorTokenHelpers.defineColorToken($tokens, selected-text);
+$selected-text-hover: ColorTokenHelpers.defineColorToken($tokens, selected-text-hover);
+$selected-text-disabled: ColorTokenHelpers.defineColorToken($tokens, selected-text-disabled);
+$selected-text-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  selected-text-strong 
+);
+$selected-icon: ColorTokenHelpers.defineColorToken($tokens, selected-icon);
+$selected-icon-rgb: ColorTokenHelpers.defineColorToken($tokens, selected-icon-rgb);
+$selected-icon-disabled: ColorTokenHelpers.defineColorToken($tokens, selected-icon-disabled);
+$selected-icon-disabled-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  selected-icon-disabled-rgb
+);
+$selected-icon-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  selected-icon-strong 
+);
+$selected-icon-foreground: ColorTokenHelpers.defineColorToken($tokens, selected-icon-foreground);
+$selected-border: ColorTokenHelpers.defineColorToken($tokens, selected-border);
+$selected-border-hover: ColorTokenHelpers.defineColorToken($tokens, selected-border-hover);
+$selected-border-disabled: ColorTokenHelpers.defineColorToken($tokens, selected-border-disabled);
+$selected-border-active: ColorTokenHelpers.defineColorToken($tokens, selected-border-active);
+$selected-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  selected-background
+    
+);
+$selected-background-hover: ColorTokenHelpers.defineColorToken($tokens, selected-background-hover);
+$selected-background-disabled: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  selected-background-disabled
+);
+$selected-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  selected-background-active
+);
+$selected-background-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  selected-background-strong 
+);
+$selected-background-strong-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  selected-background-strong-rgb
+);
+$selected-background-strong-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  selected-background-strong-hover
+    
+);
+$selected-background-strong-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  selected-background-strong-active
+    
+);
+$success-text: ColorTokenHelpers.defineColorToken($tokens, success-text);
+$success-text-hover: ColorTokenHelpers.defineColorToken($tokens, success-text-hover);
+$success-text-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  success-text-strong 
+);
+$success-icon: ColorTokenHelpers.defineColorToken($tokens, success-icon);
+$success-icon-hover: ColorTokenHelpers.defineColorToken($tokens, success-icon-hover);
+$success-icon-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  success-icon-strong 
+);
+$success-icon-foreground: ColorTokenHelpers.defineColorToken($tokens, success-icon-foreground);
+$success-border: ColorTokenHelpers.defineColorToken($tokens, success-border);
+$success-border-hover: ColorTokenHelpers.defineColorToken($tokens, success-border-hover);
+$success-border-active: ColorTokenHelpers.defineColorToken($tokens, success-border-active);
+$success-background: ColorTokenHelpers.defineColorToken($tokens, success-background);
+$success-background-hover: ColorTokenHelpers.defineColorToken($tokens, success-background-hover);
+$success-background-active: ColorTokenHelpers.defineColorToken($tokens, success-background-active);
+$success-background-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  success-background-strong 
+);
+$success-background-strong-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  success-background-strong-hover 
+);
+$success-background-strong-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  success-background-strong-active 
+);
+$warning-text: ColorTokenHelpers.defineColorToken($tokens, warning-text);
+$warning-text-hover: ColorTokenHelpers.defineColorToken($tokens, warning-text-hover);
+$warning-text-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  warning-text-strong 
+);
+$warning-icon: ColorTokenHelpers.defineColorToken($tokens, warning-icon);
+$warning-icon-rgb: ColorTokenHelpers.defineColorToken($tokens, warning-icon-rgb);
+$warning-icon-hover: ColorTokenHelpers.defineColorToken($tokens, warning-icon-hover);
+$warning-icon-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  warning-icon-strong 
+);
+$warning-icon-foreground: ColorTokenHelpers.defineColorToken($tokens, warning-icon-foreground);
+$warning-border: ColorTokenHelpers.defineColorToken($tokens, warning-border);
+$warning-border-hover: ColorTokenHelpers.defineColorToken($tokens, warning-border-hover);
+$warning-background: ColorTokenHelpers.defineColorToken($tokens, warning-background);
+$warning-background-hover: ColorTokenHelpers.defineColorToken($tokens, warning-background-hover);
+$warning-background-active: ColorTokenHelpers.defineColorToken($tokens, warning-background-active);
+$warning-background-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  warning-background-strong 
+);
+$warning-background-strong-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  warning-background-strong-hover 
+);
+$warning-background-strong-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  warning-background-strong-active 
+);
+$danger-text: ColorTokenHelpers.defineColorToken($tokens, danger-text);
+$danger-text-hover: ColorTokenHelpers.defineColorToken($tokens, danger-text-hover);
+$danger-text-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  danger-text-strong 
+);
+$danger-icon: ColorTokenHelpers.defineColorToken($tokens, danger-icon);
+$danger-icon-hover: ColorTokenHelpers.defineColorToken($tokens, danger-icon-hover);
+$danger-icon-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  danger-icon-strong 
+);
+$danger-icon-foreground: ColorTokenHelpers.defineColorToken($tokens, danger-icon-foreground);
+$danger-border: ColorTokenHelpers.defineColorToken($tokens, danger-border);
+$danger-border-hover: ColorTokenHelpers.defineColorToken($tokens, danger-border-hover);
+$danger-border-active: ColorTokenHelpers.defineColorToken($tokens, danger-border-active);
+$danger-background: ColorTokenHelpers.defineColorToken($tokens, danger-background);
+$danger-background-hover: ColorTokenHelpers.defineColorToken($tokens, danger-background-hover);
+$danger-background-active: ColorTokenHelpers.defineColorToken($tokens, danger-background-active);
+$danger-background-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  danger-background-strong 
+);
+$danger-background-strong-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  danger-background-strong-rgb
+);
+$danger-background-strong-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  danger-background-strong-hover 
+);
+$danger-background-strong-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  danger-background-strong-active 
+);
+$drop-target-background: ColorTokenHelpers.defineColorToken($tokens, drop-target-background);
+$beta-text: ColorTokenHelpers.defineColorToken($tokens, beta-text);
+$beta-text-hover: ColorTokenHelpers.defineColorToken($tokens, beta-text-hover);
+$beta-text-weak-deprecated: ColorTokenHelpers.defineColorToken($tokens, beta-text-weak-deprecated);
+$beta-text-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  beta-text-strong 
+);
+$beta-icon: ColorTokenHelpers.defineColorToken($tokens, beta-icon);
+$beta-icon-rgb: ColorTokenHelpers.defineColorToken($tokens, beta-icon-rgb);
+$beta-icon-hover: ColorTokenHelpers.defineColorToken($tokens, beta-icon-hover);
+$beta-icon-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  beta-icon-strong 
+);
+$beta-icon-foreground: ColorTokenHelpers.defineColorToken($tokens, beta-icon-foreground);
+$beta-background: ColorTokenHelpers.defineColorToken($tokens, beta-background);
+$beta-background-hover: ColorTokenHelpers.defineColorToken($tokens, beta-background-hover);
+$beta-background-active: ColorTokenHelpers.defineColorToken($tokens, beta-background-active);
+$beta-background-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  beta-background-strong 
+);
+$beta-background-strong-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  beta-background-strong-hover
+);
+$beta-background-strong-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  beta-background-strong-active
+);
+$beta-border: ColorTokenHelpers.defineColorToken($tokens, beta-border);
+$beta-border-hover: ColorTokenHelpers.defineColorToken($tokens, beta-border-hover);
+$beta-border-active: ColorTokenHelpers.defineColorToken($tokens, beta-border-active);
+$primary-text: ColorTokenHelpers.defineColorToken($tokens, primary-text);
+$primary-text-hover: ColorTokenHelpers.defineColorToken($tokens, primary-text-hover);
+$primary-text-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  primary-text-strong 
+);
+$primary-icon: ColorTokenHelpers.defineColorToken($tokens, primary-icon);
+$primary-icon-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  primary-icon-strong 
+);
+$primary-icon-foreground: ColorTokenHelpers.defineColorToken($tokens, primary-icon-foreground);
+$primary-border: ColorTokenHelpers.defineColorToken($tokens, primary-border);
+$primary-background-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  primary-background-strong 
+);
+$primary-background-strong-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  primary-background-strong-hover 
+);
+$primary-background-strong-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  primary-background-strong-active 
+);
+$on-hold-text: ColorTokenHelpers.defineColorToken($tokens, on-hold-text);
+$on-hold-text-hover: ColorTokenHelpers.defineColorToken($tokens, on-hold-text-hover);
+$on-hold-text-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  on-hold-text-strong 
+);
+$on-hold-icon: ColorTokenHelpers.defineColorToken($tokens, on-hold-icon);
+$on-hold-icon-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  on-hold-icon-strong 
+);
+$on-hold-icon-foreground: ColorTokenHelpers.defineColorToken($tokens, on-hold-icon-foreground);
+$on-hold-border: ColorTokenHelpers.defineColorToken($tokens, on-hold-border);
+$on-hold-background-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  on-hold-background-strong 
+);
+$on-hold-background-strong-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  on-hold-background-strong-hover 
+);
+$on-hold-background-strong-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  on-hold-background-strong-active 
+);
+$logo-icon: ColorTokenHelpers.defineColorToken($tokens, logo-icon);
+$logo-icon-strong: ColorTokenHelpers.defineColorToken($tokens, logo-icon-strong);
+$logo-background-weak: ColorTokenHelpers.defineColorToken($tokens, logo-background-weak);
+$logo-background-strong: ColorTokenHelpers.defineColorToken($tokens, logo-background-strong);
+$logo-background-strong-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  logo-background-strong-hover
+);
+$logo-background-strong-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  logo-background-strong-active
+);
+

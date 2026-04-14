@@ -1,0 +1,18 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    promo-shroud: (
+      light: rgba(29, 31, 33, 0.5),
+      dark: rgba(64, 66, 68, 0.5),
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$promo-shroud: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  promo-shroud
+    
+);
+

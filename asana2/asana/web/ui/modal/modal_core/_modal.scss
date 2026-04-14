@@ -1,0 +1,12 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+.Modal {
+  background: ColorTokens.$background-weak;
+  display: flex;
+  flex-direction: column;
+  min-height: 1px;
+}
+
+.Modal-header {
+  flex: 0 0 auto;
+}

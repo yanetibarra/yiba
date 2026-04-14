@@ -1,0 +1,28 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/buttons/presentation/icon_button_themeable_presentation" as
+  IconButtonThemeablePresentation;
+@use "asana/web/ui/icons/icon" as Icon;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "sass:math";
+
+$clearIconSizeNewDatePicker: Icon.$l;
+
+.DateInput {
+  position: relative;
+}
+
+.DateInput-textInput {
+  width: 100%;
+
+  &:focus {
+    border-color: ColorTokens.$border-active;
+  }
+}
+
+.DateInput-clearInput {
+  
+  
+  position: absolute;
+  right: SpacingTokens.$spacing-4;
+  top: math.div((IconButtonThemeablePresentation.$mediumDiameter - $clearIconSizeNewDatePicker), 2);
+}

@@ -1,0 +1,23 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/dropdown/deprecated/menu/items/deprecated_static_menu_item_base" as
+  DeprecatedStaticMenuItemBase;
+$MenuItem-selectedIconSize: 12px;
+
+.DeprecatedMenuItemWithDescription {
+  @include DeprecatedStaticMenuItemBase.buttonAlignBaseline;
+}
+
+.DeprecatedMenuItemWithDescription-isDisabled {
+  color: ColorTokens.$text-disabled;
+
+  &:hover {
+    background: ColorTokens.$background-weak;
+    color: ColorTokens.$text-disabled;
+    cursor: default;
+  }
+}
+
+.DeprecatedMenuItemWithDescription-content {
+  margin: SpacingTokens.$spacing-8 0;
+}

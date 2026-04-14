@@ -1,0 +1,12 @@
+@use "asana/web/ui/tokenizer/token_remove_button/token_remove_button" as TokenRemoveButton;
+@use "asana/web/ui/tokenizer/tokens/presentation/token_presentation" as TokenPresentation;
+
+@mixin contentsFlushWithStart {
+  @include TokenPresentation.contentsFlushWithStart;
+}
+
+@mixin applyThemesForRemoveButton($themes) {
+  .Token-removeButton {
+    @include TokenRemoveButton.applyThemes($themes);
+  }
+}

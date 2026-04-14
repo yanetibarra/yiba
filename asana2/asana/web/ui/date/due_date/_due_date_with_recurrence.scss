@@ -1,0 +1,53 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/buttons/presentation/button_constants" as ButtonConstants;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/color/deprecated/deprecated_color_tokens" as DeprecatedColorTokens;
+
+@mixin colorOverride($color: Variables.$black) {
+  fill: $color;
+}
+
+@mixin repeatIcon {
+  & .DueDateWithRecurrence-repeatIcon {
+    @content;
+  }
+}
+
+.DueDateWithRecurrence-repeatIcon {
+  border-radius: 33%;
+  fill: inherit;
+
+  .DueDateWithRecurrence--small & {
+    margin-left: ButtonConstants.$tokenSpacing;
+  }
+
+  .DueDateWithRecurrence--xsmall.DueDateWithRecurrence--complete & {
+    fill: DeprecatedColorTokens.$deprecated-lightGray3;
+  }
+
+  .DueDateWithRecurrence--small.DueDateWithRecurrence--complete & {
+    fill: ColorTokens.$icon;
+  }
+}
+
+.DueDateWithRecurrence-dueDate {
+  flex: 0 1 auto;
+  min-width: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.DueDateWithRecurrence {
+  align-items: center;
+  display: flex;
+  fill: ColorTokens.$icon;
+}
+
+.DueDateWithRecurrence--past {
+  
+  fill: ColorTokens.$danger-text;
+}
+
+.DueDateWithRecurrence--soon {
+  fill: ColorTokens.$success-icon;
+}

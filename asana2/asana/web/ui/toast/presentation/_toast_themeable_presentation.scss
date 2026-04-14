@@ -1,0 +1,45 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/layer_core/layer" as Layer;
+@use "asana/web/ui/scss/tokens/color/box_shadow/box_shadow_color_tokens" as BoxShadowColorTokens;
+@use "sass:map";
+
+$padding: SpacingTokens.$spacing-12 SpacingTokens.$spacing-16;
+
+@mixin applyTheme($theme) {
+  &.ToastThemeablePresentation::before {
+    background: map.get($theme, "background");
+  }
+}
+
+@mixin padding($padding) {
+  & .ToastThemeablePresentation-contents {
+    padding: $padding;
+  }
+}
+
+@mixin width($width) {
+  &.ToastThemeablePresentation {
+    width: $width;
+  }
+}
+
+.ToastThemeablePresentation {
+  @include padding($padding);
+
+  background: Layer.$layer-backgroundColor;
+  border: 0;
+  border-radius: Layer.$layer-borderRadius;
+  box-shadow: BoxShadowColorTokens.$box-shadow-large;
+  box-sizing: border-box;
+  overflow: hidden;
+  
+  width: SizingTokens.$sizing-240 + SpacingTokens.$spacing-16;
+
+  &::before {
+    border-top-right-radius: Layer.$layer-borderRadius;
+    content: "";
+    display: block;
+    height: calc(SizingTokens.$sizing-16 * 0.5);
+  }
+}

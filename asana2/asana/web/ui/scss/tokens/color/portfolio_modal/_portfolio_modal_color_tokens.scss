@@ -1,0 +1,34 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    portfolio-modal-list-background: (
+      light: #e7fef0,
+      dark: #1c4031,
+    ),
+    portfolio-modal-monitor-work-list-background: (
+      light: #edfaff,
+      dark: #214b5c,
+    ),
+    portfolio-modal-workload-background: (
+      light: #fff0ff,
+      dark: #553555,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$portfolio-modal-list-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  portfolio-modal-list-background 
+);
+$portfolio-modal-monitor-work-list-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  portfolio-modal-monitor-work-list-background
+    
+);
+$portfolio-modal-workload-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  portfolio-modal-workload-background 
+);
+

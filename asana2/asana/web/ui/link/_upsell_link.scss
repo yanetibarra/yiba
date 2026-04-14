@@ -1,0 +1,7 @@
+@use "asana/web/ui/scss/tokens/color/upsell/upsell_color_tokens" as UpsellColorTokens;
+
+$theme: (
+  defaultColor: UpsellColorTokens.$upsell-text,
+  hoverColor: UpsellColorTokens.$upsell-text-hover,
+  activeColor: UpsellColorTokens.$upsell-text-hover,
+);

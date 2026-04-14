@@ -1,0 +1,26 @@
+@use "asana/web/ui/breakpoint/breakpoint" as Breakpoint;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+
+@mixin responsiveWidth {
+  @include Breakpoint.mobile {
+    width: 100%;
+  }
+  @include Breakpoint.tablet {
+    @include _desktopWidth;
+  }
+  @include Breakpoint.desktop {
+    @include _desktopWidth;
+  }
+}
+
+@mixin _desktopWidth {
+  &--width360 {
+    width: SizingTokens.$sizing-360;
+  }
+  &--width480 {
+    width: SizingTokens.$sizing-480;
+  }
+  &--width640 {
+    width: SizingTokens.$sizing-640;
+  }
+}

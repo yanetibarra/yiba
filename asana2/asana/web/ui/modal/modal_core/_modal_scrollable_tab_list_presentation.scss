@@ -1,0 +1,30 @@
+@use "asana/web/ui/modal/modal_scaffold/modal_variables" as ModalVariables;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+.ModalScrollableTabListPresentation {
+  border-bottom: 1px solid ColorTokens.$border;
+
+  &.ModalScrollableTabListPresentation--sizeSmall {
+    padding: 0 ModalVariables.$smallHorizontalPadding;
+  }
+
+  &.ModalScrollableTabListPresentation--sizeMedium {
+    padding: 0 ModalVariables.$mediumHorizontalPadding;
+  }
+
+  &.ModalScrollableTabListPresentation--sizeLarge {
+    padding: 0 ModalVariables.$largeHorizontalPadding;
+  }
+
+  &.ModalScrollableTabListPresentation--sizeXlarge {
+    padding: 0 ModalVariables.$xlargeHorizontalPadding;
+  }
+}
+
+.ModalScrollableTabListPresentation-tab {
+  text-wrap: nowrap;
+}
+
+.ModalScrollableTabListPresentation-scrollable {
+  flex-shrink: 0;
+}

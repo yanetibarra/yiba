@@ -1,0 +1,50 @@
+@use "asana/web/ui/scss/tokens/color/button/button_color_tokens" as ButtonColorTokens;
+@use "asana/web/ui/buttons/presentation/button_themeable_presentation" as
+  ButtonThemeablePresentation;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/colors/sentiment_helpers" as SentimentHelpers;
+@use "asana/web/ui/buttons/button_group/button_group" as ButtonGroup;
+
+@mixin colorStyle($sentiment) {
+  $themes: (
+    default: (
+      background: SentimentHelpers.sentimentValue($sentiment, "background"),
+      color: SentimentHelpers.sentimentValue($sentiment, "text"),
+      fill: SentimentHelpers.sentimentValue($sentiment, "icon"),
+    ),
+    active: (
+      background: SentimentHelpers.sentimentValue($sentiment, "background-active"),
+      color: SentimentHelpers.sentimentValue($sentiment, "text-hover"),
+      fill: SentimentHelpers.sentimentValue($sentiment, "icon-hover"),
+    ),
+    hover: (
+      background: SentimentHelpers.sentimentValue($sentiment, "background-hover"),
+      color: SentimentHelpers.sentimentValue($sentiment, "text-hover"),
+      fill: SentimentHelpers.sentimentValue($sentiment, "icon-hover"),
+    ),
+    focus: (
+      innerOutline: ColorTokens.$background-weak,
+      outline: A11yColorTokens.$a11y-selected-border-active,
+    ),
+    disabled: (
+      background: ButtonColorTokens.$button-background-primary-disabled,
+      borderColor: ColorTokens.$border,
+      color: ColorTokens.$text-disabled,
+    ),
+  );
+
+  &.ButtonPrimaryPresentation--sentiment#{SentimentHelpers.classNameForSentiment($sentiment)} {
+    @include ButtonThemeablePresentation.applyThemes($themes);
+  }
+}
+
+.ButtonPrimaryPresentation {
+  &.ButtonPrimaryPresentation--enabled {
+    @include ButtonGroup.whenNotFirstChildSpacingLeft(1px);
+  }
+
+  @each $sentiment in SentimentHelpers.$sentiments {
+    @include colorStyle($sentiment);
+  }
+}

@@ -1,0 +1,40 @@
+@use "asana/web/ui/avatar/helpers/avatar_color_helpers" as AvatarColorHelpers;
+@use "asana/web/ui/avatar/presentation/squircle_avatar_themeable_presentation" as
+  SquircleAvatarThemeablePresentation;
+@use "asana/web/ui/scss/variables" as Variables;
+
+@each $color in AvatarColorHelpers.$customizationColors {
+  .SquircleImageAvatarPresentation.SquircleImageAvatarPresentation--color#{AvatarColorHelpers.classNameForCustomizationPaletteColorName($color)} {
+    $default: (
+      "background": AvatarColorHelpers.avatarCustomizationPaletteValue(
+          $color,
+          "background-primary"
+        ),
+      "border": rgba(0, 0, 0, 0.04),
+    );
+    @include SquircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $default,
+        "disabled": (
+          "backgroundOverlayColor": AvatarColorHelpers.$defaultDisabledOverlayColor,
+          "backgroundOverlayOpacity": AvatarColorHelpers.$defaultDisabledOverlayOpacity,
+        ),
+      )
+    );
+    &.SquircleImageAvatarPresentation--interactive {
+      @include SquircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $default,
+          "hover": (
+            "backgroundOverlayColor": Variables.$black,
+            "backgroundOverlayOpacity": 0.1,
+          ),
+          "active": (
+            "backgroundOverlayColor": Variables.$black,
+            "backgroundOverlayOpacity": 0.2,
+          ),
+        )
+      );
+    }
+  }
+}

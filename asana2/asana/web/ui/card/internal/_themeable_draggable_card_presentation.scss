@@ -1,0 +1,165 @@
+@use "asana/web/ui/scss/tokens/color/elevation/elevation_color_tokens" as ElevationColorTokens;
+@use "asana/web/ui/scss/tokens/color/card/card_color_tokens" as CardColorTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "sass:map";
+@use "asana/web/ui/card/internal/themeable_interactive_card_presentation" as
+  ThemeableInteractiveCardPresentation;
+@use "asana/web/ui/card/internal/themeable_card_presentation" as ThemeableCardPresentation;
+@use "luna-ui/src/drag_drop/sortable_item" as SortableItem;
+
+$notDragPreviewNotSelectedDefaultTheme: (
+  background: CardColorTokens.$card-background,
+  borderColor: CardColorTokens.$card-background,
+  boxShadow: ElevationColorTokens.$elevation-small,
+);
+$notDragPreviewNotSelectedHoverTheme: (
+  background: CardColorTokens.$card-background,
+  borderColor: CardColorTokens.$card-background,
+  boxShadow: ElevationColorTokens.$elevation-medium-hover,
+);
+$notDragPreviewNotSelectedActiveTheme: (
+  background: CardColorTokens.$card-background,
+  borderColor: CardColorTokens.$card-background,
+  boxShadow: ElevationColorTokens.$elevation-medium-active,
+);
+
+$dragPreviewNotSelectedTheme: (
+  background: ColorTokens.$background-weak,
+  borderColor: ColorTokens.$background-weak,
+  boxShadow: ElevationColorTokens.$elevation-selected-large-active,
+);
+$dragPreviewSelectedTheme: (
+  background: ColorTokens.$selected-background,
+  borderColor: ColorTokens.$selected-background,
+  boxShadow: ElevationColorTokens.$elevation-selected-large-active,
+);
+$dropZoneTheme: (
+  background: ThemeableCardPresentation.$defaultBorderColor,
+  borderColor: ThemeableCardPresentation.$defaultBorderColor,
+  boxShadow: none,
+);
+
+@mixin dropZone {
+  .ThemeableDraggableCardPresentation,
+  &.ThemeableDraggableCardPresentation {
+    @include ThemeableInteractiveCardPresentation.notSelectedTheme(
+      (
+        default: $dropZoneTheme,
+        hover: $dropZoneTheme,
+        active: $dropZoneTheme,
+      )
+    );
+    @include ThemeableInteractiveCardPresentation.selectedTheme(
+      (
+        default: $dropZoneTheme,
+        hover: $dropZoneTheme,
+        active: $dropZoneTheme,
+      )
+    );
+    &:focus-visible {
+      box-shadow: none;
+      outline: none;
+    }
+
+    & > * {
+      opacity: 0; 
+      pointer-events: none; 
+    }
+  }
+}
+
+@mixin notSelectedThemes($themes) {
+  $dragPreviewTheme: map.get($themes, "dragging");
+  &.ThemeableDraggableCardPresentation--default {
+    @include ThemeableInteractiveCardPresentation.notSelectedTheme(map.get($themes, "notDragging"));
+  }
+  &.ThemeableDraggableCardPresentation--isDragPreview {
+    @include ThemeableInteractiveCardPresentation.notSelectedTheme(
+      (
+        default: $dragPreviewTheme,
+        hover: $dragPreviewTheme,
+        active: $dragPreviewTheme,
+      )
+    );
+  }
+  @include SortableItem.whenDragging {
+    @include ThemeableInteractiveCardPresentation.notSelectedTheme(
+      (
+        default: $dragPreviewTheme,
+        hover: $dragPreviewTheme,
+        active: $dragPreviewTheme,
+      )
+    );
+  }
+}
+
+@mixin selectedThemes($themes) {
+  $dragPreviewTheme: map.get($themes, "dragging");
+  &.ThemeableDraggableCardPresentation--default {
+    @include ThemeableInteractiveCardPresentation.selectedTheme(map.get($themes, "notDragging"));
+  }
+  &.ThemeableDraggableCardPresentation--isDragPreview {
+    @include ThemeableInteractiveCardPresentation.selectedTheme(
+      (
+        default: $dragPreviewTheme,
+        hover: $dragPreviewTheme,
+        active: $dragPreviewTheme,
+      )
+    );
+  }
+  @include SortableItem.whenDragging {
+    @include ThemeableInteractiveCardPresentation.selectedTheme(
+      (
+        default: $dragPreviewTheme,
+        hover: $dragPreviewTheme,
+        active: $dragPreviewTheme,
+      )
+    );
+  }
+}
+
+.ThemeableDraggableCardPresentation--isDropZone,
+.ThemeableDraggableCardPresentation--isDragging {
+  @include dropZone;
+}
+
+.ThemeableDraggableCardPresentation {
+  &.ThemeableDraggableCardPresentation--isNotClickable {
+    @include ThemeableInteractiveCardPresentation.cursor(grab);
+  }
+
+  
+  
+  @include notSelectedThemes(
+    (
+      notDragging: (
+        default: $notDragPreviewNotSelectedDefaultTheme,
+        hover: $notDragPreviewNotSelectedHoverTheme,
+        active: $notDragPreviewNotSelectedActiveTheme,
+      ),
+      dragging: $dragPreviewNotSelectedTheme,
+    )
+  );
+  @include selectedThemes(
+    (
+      notDragging: (
+        default: (
+          background: ColorTokens.$selected-background,
+          borderColor: ColorTokens.$selected-background,
+          boxShadow: ElevationColorTokens.$elevation-selected-small,
+        ),
+        hover: (
+          background: ColorTokens.$selected-background,
+          borderColor: ColorTokens.$selected-background,
+          boxShadow: ElevationColorTokens.$elevation-selected-medium-hover,
+        ),
+        active: (
+          background: ColorTokens.$selected-background,
+          borderColor: ColorTokens.$selected-background,
+          boxShadow: ElevationColorTokens.$elevation-selected-medium-active,
+        ),
+      ),
+      dragging: $dragPreviewSelectedTheme,
+    )
+  );
+}

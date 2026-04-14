@@ -1,0 +1,112 @@
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/text" as Text;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "sass:map";
+
+$color: ColorTokens.$selected-background-strong;
+$colorRgb: ColorTokens.$selected-background-strong-rgb;
+$gap: SpacingTokens.$spacing-8;
+$lineHeight: map.get(Text.$body, "line-height");
+
+$stepHeight: $lineHeight * 4;
+$transitionTiming: 700ms cubic-bezier(0.42, 0, 0.36, 1);
+$width: SizingTokens.$sizing-20;
+
+@function calculateProgressBarHeight($index: 1) {
+  
+  
+  @return (($stepHeight * $index) + ($gap * $index) + $lineHeight);
+}
+
+.Stepper {
+  display: flex;
+}
+
+.Stepper-progressIndicator {
+  margin: 0 SpacingTokens.$spacing-16 0 0;
+  position: relative;
+
+  &::before,
+  &::after {
+    border-radius: BorderRadiusTokens.$large;
+    content: "";
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: $width;
+  }
+
+  &::before {
+    background-color: rgba($colorRgb, 0.1);
+    height: 100%;
+  }
+
+  &::after {
+    background-color: $color;
+    height: $lineHeight;
+    transition: height $transitionTiming;
+  }
+
+  @for $i from 1 through 4 {
+    
+    &.Stepper-progressIndicator--numSteps#{$i} {
+      height: calculateProgressBarHeight($i);
+    }
+
+    
+    &.Stepper-progressIndicator--activeStepIndex#{$i}::after {
+      height: calculateProgressBarHeight($i);
+    }
+  }
+}
+
+.Stepper-progressIndicatorNumbers {
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-image: linear-gradient(
+    to top,
+    Variables.$white 0,
+    Variables.$white 50%,
+    ColorTokens.$text-weak calc(50% + 1px),
+    ColorTokens.$text-weak 100%
+  );
+  background-position: center $lineHeight;
+  background-size: auto 200%;
+  position: relative;
+  -webkit-text-fill-color: transparent;
+  text-fill-color: transparent;
+  transition: background-position $transitionTiming;
+  width: $width;
+  z-index: 1;
+
+  @for $i from 1 through 4 {
+    .Stepper-progressIndicator--activeStepIndex#{$i} & {
+      background-position: center #{calculateProgressBarHeight($i)};
+    }
+  }
+}
+
+.Stepper-progressIndicatorNumber {
+  
+  
+  
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  height: $stepHeight + $gap;
+}
+
+.Stepper-listItem {
+  height: $stepHeight;
+
+  & + & {
+    margin: $gap 0 0;
+  }
+}
+
+.Stepper-stepTitle {
+  transition: color $transitionTiming;
+}

@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const BoldMiniIcon: MiniIconType = defineMiniIcon("BoldMiniIcon", "M20.685 11.06A5.472 5.472 0 0 0 22 7.5v-1C22 2.916 19.084 0 15.5 0h-12A1.5 1.5 0 0 0 2 1.5v21A1.5 1.5 0 0 0 3.5 24H17c3.86 0 7-3.14 7-7a6.993 6.993 0 0 0-3.315-5.94ZM5 3h10.5C17.43 3 19 4.57 19 6.5v1c0 1.378-1.122 2.5-2.5 2.5H5V3Zm12 18H5v-8h12c2.206 0 4 1.794 4 4s-1.794 4-4 4Z");

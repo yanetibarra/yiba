@@ -1,0 +1,158 @@
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/icons/icon" as Icon;
+@use "sass:list";
+@use "sass:map";
+
+$borderWidth: 2px;
+$hPadding: SpacingTokens.$spacing-12 - $borderWidth;
+$vPadding: SpacingTokens.$spacing-4 - $borderWidth;
+$vPaddingThemeConsistency: 5px;
+
+$defaultHeight: SizingTokens.$sizing-36;
+$iconContextHeightDefault: $defaultHeight - 2 * $borderWidth - 2 * $vPadding;
+$iconContextHeightDefaultThemeConsistency: $defaultHeight - 2 * $borderWidth - 2 *
+  $vPaddingThemeConsistency;
+
+$iconContextHeightWithDescription: $iconContextHeightDefault - 6;
+
+@mixin _applyTheme($theme) {
+  $expectedThemeKeys: ("background", "color", "descriptionColor", "fill");
+  @each $key, $value in $theme {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @if (map.has-key($theme, "background")) {
+    background-color: map.get($theme, "background");
+  }
+
+  @if (map.has-key($theme, "color")) {
+    color: map.get($theme, "color");
+  }
+
+  @if (map.has-key($theme, "descriptionColor")) {
+    .MenuItemThemeablePresentation-description {
+      color: map.get($theme, "descriptionColor");
+    }
+  }
+
+  @if (map.has-key($theme, "fill")) {
+    fill: map.get($theme, "fill");
+  }
+}
+
+@mixin _defaultTheme($theme) {
+  &.MenuItemThemeablePresentation {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin _highlightedTheme($theme) {
+  
+  &.MenuItemThemeablePresentation:not(.MenuItemThemeablePresentation--isDisabled)[data-focus-visible], 
+  &.MenuItemThemeablePresentation:not(.MenuItemThemeablePresentation--isDisabled):focus-visible,
+  &.MenuItemThemeablePresentation:not(.MenuItemThemeablePresentation--isDisabled):hover {
+    @include _applyTheme($theme);
+    outline: none;
+  }
+}
+
+@mixin _disabledTheme($theme) {
+  &.MenuItemThemeablePresentation--isDisabled {
+    @include _applyTheme($theme);
+    cursor: default;
+    @if (map.has-key($theme, "color")) {
+      .MenuItemThemeablePresentation-description {
+        color: map.get($theme, "color");
+      }
+    }
+  }
+}
+
+@mixin applyThemes($themes) {
+  $expectedThemeKeys: ("default", "highlighted", "disabled");
+
+  @each $key, $value in $themes {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @if (map.has-key($themes, "default")) {
+    @include _defaultTheme(map.get($themes, "default"));
+  } @else {
+    @error "Must include a default theme";
+  }
+
+  @if (map.has-key($themes, "highlighted")) {
+    @include _highlightedTheme(map.get($themes, "highlighted"));
+  }
+
+  @if (map.has-key($themes, "disabled")) {
+    @include _disabledTheme(map.get($themes, "disabled"));
+  }
+}
+
+@mixin minWidth($minWidth) {
+  .MenuItemThemeablePresentation {
+    min-width: $minWidth;
+  }
+}
+
+.MenuItemThemeablePresentation {
+  border: $borderWidth solid transparent;
+  box-sizing: border-box;
+  cursor: pointer;
+  
+  
+  min-height: $defaultHeight;
+  min-width: SizingTokens.$sizing-160;
+  padding: $vPadding $hPadding;
+  user-select: none;
+
+  &[data-focus-visible], 
+  &:focus-visible {
+    border: $borderWidth solid A11yColorTokens.$a11y-selected-border-active;
+    border-radius: BorderRadiusTokens.$medium;
+    outline: none;
+  }
+
+  &.MenuItemThemeablePresentation--themeConsistency {
+    padding: $vPaddingThemeConsistency $hPadding;
+  }
+}
+
+.MenuItemThemeablePresentation-main,
+.MenuItemThemeablePresentation-center {
+  flex-grow: 1;
+  
+  
+  min-width: 0;
+}
+
+.MenuItemThemeablePresentation-leftIcon,
+.MenuItemThemeablePresentation-rightIcon {
+  align-items: center;
+  align-self: flex-start;
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  
+  min-height: $iconContextHeightDefault;
+  min-width: Icon.$m;
+  .MenuItemThemeablePresentation--hasDescription & {
+    
+    
+    min-height: $iconContextHeightWithDescription;
+  }
+
+  .MenuItemThemeablePresentation--themeConsistency &,
+  .MenuItemThemeablePresentation--hasDescription.MenuItemThemeablePresentation--themeConsistency & {
+    
+    min-height: $iconContextHeightDefaultThemeConsistency;
+  }
+}

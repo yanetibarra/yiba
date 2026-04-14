@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const SquircleMiniIcon: MiniIconType = defineMiniIcon("SquircleMiniIcon", "M0 12C0 6.34315 0 3.51472 1.75736 1.75736 3.51472 0 6.34315 0 12 0c5.6569 0 8.4853 0 10.2426 1.75736C24 3.51472 24 6.34315 24 12c0 5.6569 0 8.4853-1.7574 10.2426C20.4853 24 17.6569 24 12 24c-5.65685 0-8.48528 0-10.24264-1.7574C0 20.4853 0 17.6569 0 12Z");

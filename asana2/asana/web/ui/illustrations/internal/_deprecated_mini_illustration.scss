@@ -1,0 +1,53 @@
+@use "asana/web/ui/icons/mini_icon" as MiniIcon;
+@use "asana/web/ui/icons/icon" as Icon;
+@use "asana/web/ui/avatar/avatar_photo" as AvatarPhoto;
+$sizeSmallMiniIcon: MiniIcon.$xs;
+$sizeSmallIcon: Icon.$m;
+$sizeXSmallAvatar: AvatarPhoto.$diameterXSmall;
+$sizeSmallAvatar: AvatarPhoto.$diameterSmall;
+$sizeLargeMiniIcon: MiniIcon.$xl;
+$sizeMediumAvatar: AvatarPhoto.$diameterMedium;
+$sizeLargeIcon: Icon.$xxl;
+$sizeLargeAvatar: AvatarPhoto.$diameterLarge;
+$sizeXLargeAvatar: AvatarPhoto.$diameterXLarge;
+$sizeHugeAvatar: AvatarPhoto.$diameterHuge;
+
+@mixin height($height) {
+  height: $height;
+  min-height: $height;
+  min-width: $height;
+  width: $height;
+}
+
+.DeprecatedMiniIllustration {
+  &.DeprecatedMiniIllustration--smallMiniIcon {
+    @include height($sizeSmallMiniIcon);
+  }
+  &.DeprecatedMiniIllustration--smallIcon {
+    @include height($sizeSmallIcon);
+  }
+  &.DeprecatedMiniIllustration--xsmallAvatar {
+    @include height($sizeXSmallAvatar);
+  }
+  &.DeprecatedMiniIllustration--smallAvatar {
+    @include height($sizeSmallAvatar);
+  }
+  &.DeprecatedMiniIllustration--largeMiniIcon {
+    @include height($sizeLargeMiniIcon);
+  }
+  &.DeprecatedMiniIllustration--mediumAvatar {
+    @include height($sizeMediumAvatar);
+  }
+  &.DeprecatedMiniIllustration--largeIcon {
+    @include height($sizeLargeIcon);
+  }
+  &.DeprecatedMiniIllustration--largeAvatar {
+    @include height($sizeLargeAvatar);
+  }
+  &.DeprecatedMiniIllustration--xlargeAvatar {
+    @include height($sizeXLargeAvatar);
+  }
+  &.DeprecatedMiniIllustration--hugeAvatar {
+    @include height($sizeHugeAvatar);
+  }
+}

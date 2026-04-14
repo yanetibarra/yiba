@@ -1,0 +1,19 @@
+@use "asana/web/ui/buttons/presentation/button_constants" as ButtonConstants;
+@use "asana/web/ui/buttons/presentation/icon_button_themeable_presentation" as
+  IconButtonThemeablePresentation;
+@use "asana/web/ui/buttons/presentation/subtle_button_themes" as SubtleButtonThemes;
+@use "asana/web/ui/buttons/presentation/inverse_subtle_button_themes" as InverseSubtleButtonThemes;
+
+$themes: SubtleButtonThemes.$themes;
+$inverseThemes: InverseSubtleButtonThemes.$themes;
+
+.ButtonSubtleIconPresentation {
+  @include IconButtonThemeablePresentation.borderRadius(ButtonConstants.$borderRadius);
+  &.ButtonSubtleIconPresentation--standardTheme {
+    @include IconButtonThemeablePresentation.applyThemes($themes);
+  }
+
+  &.ButtonSubtleIconPresentation--inverseTheme {
+    @include IconButtonThemeablePresentation.applyThemes($inverseThemes);
+  }
+}

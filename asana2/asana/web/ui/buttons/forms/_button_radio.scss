@@ -1,0 +1,25 @@
+@use "asana/web/ui/buttons/inverse_primary_button" as InversePrimaryButton;
+@use "asana/web/ui/buttons/inverse_secondary_button" as InverseSecondaryButton;
+@use "sass:map";
+@use "asana/web/ui/buttons/presentation/themeable_button" as ThemeableButton;
+
+.ButtonRadio--isInverse {
+  &.ButtonRadio--isNotSelected {
+    @include ThemeableButton.applyThemes(InverseSecondaryButton.$themes);
+  }
+
+  &.ButtonRadio--isSelected {
+    @include ThemeableButton.applyThemes(
+      map.merge(
+        InverseSecondaryButton.$themes,
+        (
+          default: map.get(InversePrimaryButton.$themes, "default"),
+        )
+      )
+    );
+  }
+}
+
+.ButtonRadio--wide {
+  flex: 1 1 0;
+}

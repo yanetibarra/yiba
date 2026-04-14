@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const PauseCircleIcon: IconType = defineIcon("PauseCircleIcon", "M16,0C7.2,0,0,7.2,0,16s7.2,16,16,16s16-7.2,16-16S24.8,0,16,0z M16,30C8.3,30,2,23.7,2,16S8.3,2,16,2s14,6.3,14,14 S23.7,30,16,30z M14,10v12c0,0.6-0.4,1-1,1s-1-0.4-1-1V10c0-0.6,0.4-1,1-1S14,9.4,14,10z M20,10v12c0,0.6-0.4,1-1,1s-1-0.4-1-1V10 c0-0.6,0.4-1,1-1S20,9.4,20,10z");

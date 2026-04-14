@@ -1,0 +1,89 @@
+@mixin whenDarkMode {
+  .DesignTokenThemeSelectors-theme--darkMode {
+    @content;
+  }
+
+  .DesignTokenThemeSelectors-theme--systemDarkMode {
+    @media (prefers-color-scheme: dark) {
+      @content;
+    }
+  }
+}
+
+@mixin whenColorFriendlyMode {
+  .DesignTokenThemeSelectors-theme--deuteranopiaMode {
+    @content;
+  }
+}
+
+@mixin whenTheme($themeName) {
+  .DesignTokenThemeSelectors-theme--#{$themeName} {
+    @content;
+  }
+}
+
+@mixin whenDarkModeAndTheme($themeName) {
+  @include whenDarkMode {
+    &.DesignTokenThemeSelectors-theme--#{$themeName} {
+      @content;
+    }
+  }
+}
+
+@mixin whenColorFriendlyModeAndTheme($themeName) {
+  @include whenColorFriendlyMode {
+    &.DesignTokenThemeSelectors-theme--#{$themeName} {
+      @content;
+    }
+  }
+}
+
+@mixin whenDarkModeAndColorFriendlyMode {
+  @include whenDarkMode {
+    &.DesignTokenThemeSelectors-theme--deuteranopiaMode {
+      @content;
+    }
+  }
+}
+
+@mixin whenDarkModeColorFriendlyModeAndTheme($themeName) {
+  @include whenDarkMode {
+    &.DesignTokenThemeSelectors-theme--deuteranopiaMode.DesignTokenThemeSelectors-theme--#{$themeName} {
+      @content;
+    }
+  }
+}
+
+@mixin whenAiRebrand {
+  .DesignTokenThemeSelectors-theme--ai2026BrandingAdjustment & {
+    @content;
+  }
+}
+
+@mixin whenDeuteranopiaMode {
+  .DesignTokenThemeSelectors-theme--deuteranopiaMode & {
+    @content;
+  }
+}
+
+@mixin whenBlacklightEnabled {
+  .DesignTokenThemeSelectors-theme--blacklight & {
+    @content;
+  }
+}
+
+@mixin whenSunlightEnabled {
+  .DesignTokenThemeSelectors-theme--sunlight & {
+    @content;
+  }
+}
+
+@mixin whenPurplelightEnabled {
+  .DesignTokenThemeSelectors-theme--purplelight & {
+    @content;
+  }
+}
+
+@include whenDarkMode {
+  color-scheme: dark;
+}

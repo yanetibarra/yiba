@@ -1,0 +1,3 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const PATH = "M21 18h-.903c-.474 0-.904-.28-1.097-.713l-1.36-3.059 4.103-4.559a1 1 0 0 0-1.486-1.338l-3.506 3.896-1.034-2.326A3.201 3.201 0 0 0 12.793 8H8.36l.516-3.351A3.108 3.108 0 0 1 11.965 2h2.036a1 1 0 1 0 0-2h-2.036A5.097 5.097 0 0 0 6.9 4.346L6.338 8H3.002a1 1 0 1 0 0 2H6.03L4.054 22.848a1 1 0 1 0 1.976.304L8.053 10h4.741a1.2 1.2 0 0 1 1.096.713l1.396 3.142-4.028 4.476a1 1 0 0 0 1.486 1.338l3.431-3.813.997 2.244a3.206 3.206 0 0 0 2.925 1.9H21a1 1 0 1 0 0-2Z";
+export const FormulaMiniIcon: MiniIconType = defineMiniIcon("FormulaMiniIcon", PATH);

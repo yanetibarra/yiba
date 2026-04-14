@@ -1,0 +1,56 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/scss/tokens/color/customization/customization_color_tokens" as
+  CustomizationColorTokens;
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+
+$cellDimension: 44px;
+
+.IconPickerCellPresentation {
+  box-sizing: border-box;
+  cursor: pointer;
+  height: $cellDimension;
+  width: $cellDimension;
+
+  &:hover {
+    background-color: ColorTokens.$background-active;
+  }
+
+  &.IconPickerCellPresentation--focused {
+    border: FocusStyle.A11y-focusOutline();
+  }
+
+  &.IconPickerCellPresentation--squircle {
+    border-radius: BorderRadiusTokens.$large;
+  }
+
+  &.IconPickerCellPresentation--circle {
+    border-radius: 50%;
+  }
+}
+
+@each $colorName in Variables.$customizationPaletteOptions {
+  .IconPickerCellPresentation-colorNone {
+    background-color: CustomizationColorTokens.$customization-background;
+    color: CustomizationColorTokens.$customization-foreground;
+    fill: currentColor;
+
+    &:hover,
+    &.IconPickerCellPresentation--focused {
+      background-color: CustomizationColorTokens.$customization-background-hover;
+    }
+  }
+
+  .IconPickerCellPresentation-color#{Variables.classNameForCustomizationPaletteColorName($colorName)} {
+    background-color: Variables.customizationPaletteValue($colorName, "core");
+    color: Variables.customizationPaletteValue($colorName, "text");
+    fill: currentColor;
+
+    &:hover,
+    &.IconPickerCellPresentation--focused {
+      background-color: Variables.customizationPaletteValue($colorName, "core-hover");
+      color: Variables.customizationPaletteValue($colorName, "text-hover");
+    }
+  }
+}

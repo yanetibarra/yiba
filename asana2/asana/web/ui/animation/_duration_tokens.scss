@@ -1,0 +1,60 @@
+
+@use "asana/web/ui/animation/animation_duration_token_helpers" as AnimationDurationTokenHelpers;
+
+$animationDurationTokens: (
+  default: (
+    enter-small: 200ms,
+    enter-large: 400ms,
+    enter-opacity-small: 100ms,
+    enter-opacity-large: 200ms,
+    exit-small: 150ms,
+    exit-large: 300ms,
+    exit-opacity-small: 75ms,
+    exit-opacity-large: 150ms,
+  ),
+  fast: (
+    enter-small: 150ms,
+    enter-large: 300ms,
+    enter-opacity-small: 75ms,
+    enter-opacity-large: 150ms,
+    exit-small: 100ms,
+    exit-large: 200ms,
+    exit-opacity-small: 50ms,
+    exit-opacity-large: 100ms,
+  ),
+);
+
+@include AnimationDurationTokenHelpers.animationDurationTokenVariables($animationDurationTokens);
+
+$enterSmall: AnimationDurationTokenHelpers.defineAnimationDurationToken(
+  $animationDurationTokens,
+  enter-small
+);
+$enterLarge: AnimationDurationTokenHelpers.defineAnimationDurationToken(
+  $animationDurationTokens,
+  enter-large
+);
+$enterOpacitySmall: AnimationDurationTokenHelpers.defineAnimationDurationToken(
+  $animationDurationTokens,
+  enter-opacity-small
+);
+$enterOpacityLarge: AnimationDurationTokenHelpers.defineAnimationDurationToken(
+  $animationDurationTokens,
+  enter-opacity-large
+);
+$exitSmall: AnimationDurationTokenHelpers.defineAnimationDurationToken(
+  $animationDurationTokens,
+  exit-small
+);
+$exitLarge: AnimationDurationTokenHelpers.defineAnimationDurationToken(
+  $animationDurationTokens,
+  exit-large
+);
+$exitOpacitySmall: AnimationDurationTokenHelpers.defineAnimationDurationToken(
+  $animationDurationTokens,
+  exit-opacity-small
+);
+$exitOpacityLarge: AnimationDurationTokenHelpers.defineAnimationDurationToken(
+  $animationDurationTokens,
+  exit-opacity-large
+);

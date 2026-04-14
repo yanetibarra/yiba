@@ -1,0 +1,15 @@
+/* stylelint-disable asana_scss/unused-at-use-rule */
+@use "../generated/all_ui_scss_uses" as AllUiScssUses;
+/* stylelint-enable asana_scss/unused-at-use-rule */
+
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/text" as Text;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+body {
+  box-sizing: border-box;
+  font-family: Variables.$fontFamily-base;
+  font-size: map-get(Text.$body, "font-size");
+  color: ColorTokens.$text;
+  margin: 0;
+}

@@ -1,0 +1,20 @@
+@use "asana/web/ui/drawers/constants/drawer_constants" as DrawerConstants;
+
+.DrawerFadeSwitchAnimation {
+  &.DrawerFadeSwitchAnimation--enter {
+    opacity: 0;
+  }
+  &.DrawerFadeSwitchAnimation--enterActive {
+    opacity: 1;
+    transition: opacity DrawerConstants.$stepOpacityForwardDuration
+      DrawerConstants.$stepOpacityEasing;
+  }
+  &.DrawerFadeSwitchAnimation--exit {
+    opacity: 1;
+  }
+  &.DrawerFadeSwitchAnimation--exitActive {
+    opacity: 0;
+    transition: opacity DrawerConstants.$stepOpacityBackwardDuration
+      DrawerConstants.$stepOpacityEasing;
+  }
+}

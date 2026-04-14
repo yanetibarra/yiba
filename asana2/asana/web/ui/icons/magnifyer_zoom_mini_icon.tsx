@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const MagnifyerZoomMiniIcon: MiniIconType = defineMiniIcon("MagnifyerZoomMiniIcon", "M15.999 11a1 1 0 0 1-1 1h-3v3a1 1 0 1 1-2 0v-3h-3a1 1 0 1 1 0-2h3V7a1 1 0 1 1 2 0v3h3a1 1 0 0 1 1 1Zm7.707 11.293a.999.999 0 1 1-1.414 1.414l-4.259-4.259A10.944 10.944 0 0 1 11 22c-6.065 0-11-4.935-11-11s4.935-11 11-11 11 4.935 11 11c0 2.673-.96 5.125-2.552 7.034l4.26 4.259ZM20 11c0-4.962-4.037-9-9-9s-9 4.038-9 9 4.037 9 9 9 9-4.038 9-9Z");

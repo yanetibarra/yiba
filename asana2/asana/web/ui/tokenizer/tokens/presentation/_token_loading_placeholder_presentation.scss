@@ -1,0 +1,28 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/tokenizer/tokens/presentation/token_themeable_presentation" as
+  TokenThemeablePresentation;
+@use "luna-ui/src/components/placeholders/placeholder_variables" as PlaceholderVariables;
+
+$themes: (
+  default: (
+    color: transparent,
+  ),
+);
+
+.TokenLoadingPlaceholderPresentation {
+  @include PlaceholderVariables.PlaceholderShimmering;
+  @include TokenThemeablePresentation.applyThemes($themes);
+  cursor: default;
+
+  &.TokenLoadingPlaceholderPresentation--small {
+    width: SizingTokens.$sizing-80;
+  }
+
+  &.TokenLoadingPlaceholderPresentation--medium {
+    width: SizingTokens.$sizing-120;
+  }
+
+  &.TokenLoadingPlaceholderPresentation--large {
+    width: SizingTokens.$sizing-160;
+  }
+}

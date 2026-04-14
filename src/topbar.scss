@@ -1,0 +1,84 @@
+@use "asana/web/ui/scss/tokens/color/navigation/navigation_color_tokens" as NavigationColorTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+
+.Topbar {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    background-color: NavigationColorTokens.$navigation-topbar-background;
+    border-bottom: 1px solid NavigationColorTokens.$navigation-border-strong;
+    padding: 0 SpacingTokens.$spacing-12 0 0;
+    flex-shrink: 0;
+    gap: SpacingTokens.$spacing-8;
+}
+
+.Topbar-left {
+    flex: 1;
+}
+
+.Topbar-railAligned {
+    width: SizingTokens.$sizing-64;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.Topbar-navButtonIcon {
+    fill: NavigationColorTokens.$navigation-icon;
+}
+
+.Topbar-navButton:hover .Topbar-navButtonIcon {
+    fill: NavigationColorTokens.$navigation-icon-hover;
+}
+
+.Topbar-search {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    gap: SpacingTokens.$spacing-8;
+    background-color: NavigationColorTokens.$navigation-search-background;
+    border-radius: BorderRadiusTokens.$large;
+    height: 32px;
+    padding: 0 SpacingTokens.$spacing-12;
+    cursor: text;
+
+    &:hover {
+        background-color: NavigationColorTokens.$navigation-search-background-strong;
+    }
+}
+
+.Topbar-searchIcon {
+    width: SizingTokens.$sizing-16;
+    height: SizingTokens.$sizing-16;
+    fill: NavigationColorTokens.$navigation-icon;
+    flex-shrink: 0;
+}
+
+.Topbar-searchPlaceholder {
+    color: NavigationColorTokens.$navigation-text-weak;
+}
+
+.Topbar-right {
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.Topbar-avatar {
+    width: SizingTokens.$sizing-28;
+    height: SizingTokens.$sizing-28;
+    border-radius: 50%;
+    background-color: NavigationColorTokens.$navigation-filters-project-icon;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.Topbar-avatarInitials {
+    color: NavigationColorTokens.$navigation-text;
+}
+

@@ -1,0 +1,10 @@
+@use "asana/web/ui/link/primary_link" as PrimaryLink;
+@use "asana/web/ui/link/link_base" as LinkBase;
+
+.PrimaryLinkButton {
+  @include LinkBase.primaryLinkStructure(PrimaryLink.$theme);
+}
+
+.PrimaryLinkButton-alwaysUnderline {
+  @include LinkBase.underlineStyle($isUnderlined: true, $underlineStyle: "solid");
+}

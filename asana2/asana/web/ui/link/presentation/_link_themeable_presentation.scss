@@ -1,0 +1,109 @@
+@use "sass:map";
+@use "sass:list";
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+
+@mixin _applyTheme($theme) {
+  $expectedThemeKeys: ("color", "fill");
+  @each $key, $value in $theme {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @if (map.has-key($theme, "color")) {
+    color: map.get($theme, "color");
+  } @else {
+    @error "Theme must include a color";
+  }
+
+  
+  @if (map.has-key($theme, "fill")) {
+    fill: map.get($theme, "fill");
+  } @else {
+    fill: map.get($theme, "color");
+  }
+}
+
+@mixin _defaultTheme($theme) {
+  &.LinkThemeablePresentation {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin _hoverTheme($theme) {
+  &.LinkThemeablePresentation:hover {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin _activeTheme($theme) {
+  &.LinkThemeablePresentation:active {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin applyThemes($themes) {
+  $expectedThemeKeys: ("default", "hover", "active");
+
+  @each $key, $value in $themes {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @if (map.has-key($themes, "default")) {
+    @include _defaultTheme(map.get($themes, "default"));
+  } @else {
+    @error "Must include a default theme";
+  }
+
+  @if (map.has-key($themes, "hover")) {
+    @include _hoverTheme(map.get($themes, "hover"));
+  } @else {
+    @error "Must include a hover theme";
+  }
+
+  @if (map.has-key($themes, "active")) {
+    @include _activeTheme(map.get($themes, "active"));
+  } @else {
+    @error "Must include an active theme";
+  }
+}
+
+@mixin resetStyles {
+  cursor: pointer;
+  &:focus-visible {
+    outline: FocusStyle.A11y-focusOutline(A11yColorTokens.$a11y-selected-border-active);
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+@mixin underlineStyle($isUnderlined, $underlineStyle) {
+  &.LinkThemeablePresentation {
+    text-decoration-style: $underlineStyle;
+
+    @if ($isUnderlined) {
+      text-decoration: underline;
+    }
+  }
+}
+
+.LinkThemeablePresentation {
+  @include resetStyles;
+
+  &.LinkThemeablePresentation--alwaysUnderline {
+    @include underlineStyle($isUnderlined: true, $underlineStyle: solid);
+  }
+
+  &:active {
+    @include underlineStyle($isUnderlined: true, $underlineStyle: solid);
+  }
+
+  &:hover {
+    @include underlineStyle($isUnderlined: true, $underlineStyle: solid);
+  }
+}

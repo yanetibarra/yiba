@@ -1,0 +1,45 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    wgo-pill-background: (
+      light: #e0e1e3,
+      dark: #313436,
+    ),
+    wgo-pill-background-ramp: (
+      light: #e8e9ea,
+      dark: #313436,
+    ),
+    wgo-pill-background-ramp-hover: (
+      light: #e0e1e3,
+      dark: #404244,
+    ),
+  ),
+  maroon: (
+    wgo-pill-background: (
+      light: #f6edf1,
+      dark: #3d2e35,
+    ),
+  ),
+  forest: (
+    wgo-pill-background: (
+      light: #eaf2f0,
+      dark: #253732,
+    ),
+  ),
+  midnight: (
+    wgo-pill-background: (
+      light: #edf0f7,
+      dark: #2d3340,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$wgo-pill-background: ColorTokenHelpers.defineColorToken($tokens, wgo-pill-background);
+$wgo-pill-background-ramp: ColorTokenHelpers.defineColorToken($tokens, wgo-pill-background-ramp);
+$wgo-pill-background-ramp-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  wgo-pill-background-ramp-hover
+);
+

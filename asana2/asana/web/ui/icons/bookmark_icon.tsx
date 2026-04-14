@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const BookmarkIcon: IconType = defineIcon("BookmarkIcon", "M8.134 31.28 16 23.414l7.866 7.866a1.246 1.246 0 0 0 1.362.271c.469-.194.77-.647.77-1.155V4c0-2.206-1.793-4-4-4h-12c-2.205 0-4 1.794-4 4v26.396a1.247 1.247 0 0 0 2.134.884h.002ZM8 4c0-1.103.897-2 2-2h12c1.103 0 2 .897 2 2v24.586L17.414 22A1.986 1.986 0 0 0 16 21.414c-.534 0-1.036.208-1.414.586L8 28.586V4Z");

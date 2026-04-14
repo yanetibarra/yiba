@@ -1,0 +1,49 @@
+@use "asana/web/ui/date/date_picker/calendar/date_picker_calendar_date" as DatePickerCalendarDate;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/forms/selects/button_select" as ButtonSelect;
+@use "asana/web/ui/scss/variables" as Variables;
+
+$width: 7 * DatePickerCalendarDate.$dayWidth + 6 * DatePickerCalendarDate.$daySpacing;
+$widthV2: 7 * DatePickerCalendarDate.$dayWidth + 6 * DatePickerCalendarDate.$daySpacingV2;
+
+.DatePickerCalendar {
+  font-size: Variables.$fontSize-small;
+  user-select: none;
+}
+
+.DatePickerCalendar-monthPicker {
+  align-items: center;
+  display: flex;
+  height: auto;
+  justify-content: space-between;
+  margin-top: SpacingTokens.$spacing-4;
+}
+
+.DatePickerCalendar-monthSelect {
+  
+  margin-right: -(ButtonSelect.$downIconMargin + ButtonSelect.$downIconSize);
+}
+
+.DatePickerCalendar-prevMonth {
+  margin-left: -(SpacingTokens.$spacing-4);
+}
+
+.DatePickerCalendar-nextMonth {
+  margin-right: -(SpacingTokens.$spacing-4);
+}
+
+.DatePickerCalendar-weekdayHeaders {
+  border-bottom: none;
+  display: flex;
+  padding: 0;
+}
+
+.DatePickerCalendar-days {
+  margin-top: SpacingTokens.$spacing-4;
+  padding: SpacingTokens.$spacing-4 0;
+}
+
+.DatePickerCalendar-month {
+  margin-top: SpacingTokens.$spacing-4;
+  padding-bottom: SpacingTokens.$spacing-8;
+}

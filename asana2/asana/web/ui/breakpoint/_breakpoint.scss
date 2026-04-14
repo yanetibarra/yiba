@@ -1,0 +1,21 @@
+$mobileMinWidth: 320px;
+$tabletMinWidth: 576px;
+$desktopMinWidth: 920px;
+
+@mixin mobile {
+  @media screen and (max-width: $tabletMinWidth - 1) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media screen and (min-width: $tabletMinWidth) and (max-width: $desktopMinWidth - 1) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media screen and (min-width: $desktopMinWidth) {
+    @content;
+  }
+}

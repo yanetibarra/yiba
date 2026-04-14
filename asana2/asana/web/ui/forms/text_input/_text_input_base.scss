@@ -1,0 +1,75 @@
+@mixin backgroundColor($backgroundColor) {
+  background-color: $backgroundColor;
+}
+
+@mixin border($border) {
+  border: $border;
+}
+
+@mixin borderColor($borderColor) {
+  border-color: $borderColor;
+}
+
+@mixin borderRadius($borderRadius) {
+  border-radius: $borderRadius;
+}
+
+@mixin borderWidth($borderWidth) {
+  border-width: $borderWidth;
+}
+
+@mixin borderStyle($borderStyle) {
+  border-style: $borderStyle;
+}
+
+@mixin color($color) {
+  color: $color;
+}
+
+@mixin disabledColor($color) {
+  &[disabled] {
+    color: $color;
+  }
+}
+
+@mixin height($height) {
+  height: $height;
+}
+
+@mixin outlineNone {
+  outline: none;
+}
+
+@mixin padding($padding) {
+  padding: $padding;
+}
+
+@mixin paddingBottom($paddingBottom) {
+  padding-bottom: $paddingBottom;
+}
+
+@mixin paddingLeft($paddingLeft) {
+  padding-left: $paddingLeft;
+}
+
+@mixin paddingRight($paddingRight) {
+  padding-right: $paddingRight;
+}
+
+@mixin paddingTop($paddingTop) {
+  padding-top: $paddingTop;
+}
+
+@mixin placeholderColor($color) {
+  &::placeholder {
+    color: $color;
+  }
+}
+
+@mixin width($width) {
+  width: $width;
+}
+
+@mixin textAlign($textAlign) {
+  text-align: $textAlign;
+}

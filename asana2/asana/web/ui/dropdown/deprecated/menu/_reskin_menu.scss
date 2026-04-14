@@ -1,0 +1,47 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/dropdown/deprecated/menu/items/deprecated_static_menu_item" as
+  DeprecatedStaticMenuItem;
+@use "asana/web/ui/scss/variables" as Variables;
+
+$menu-minWidth: 185px;
+$menu-maxWidth: 500px;
+$menu-vPadding: SpacingTokens.$spacing-4;
+
+$menu-maxHeight: (4.6 * DeprecatedStaticMenuItem.$mediumHeight) + $menu-vPadding;
+
+@mixin menu-fillWidth {
+  min-width: auto;
+}
+
+@mixin menu-maxHeight($maxHeight: $menu-maxHeight) {
+  max-height: $maxHeight;
+}
+
+@mixin menu-maxWidth($maxWidth: $menu-maxWidth) {
+  max-width: $maxWidth;
+}
+
+@mixin menu-scrollable {
+  @include menu-maxHeight;
+  overflow-x: hidden;
+  
+  
+  overflow-y: auto;
+}
+
+@mixin menu-stretchWidth {
+  max-width: none;
+}
+
+.DeprecatedMenu {
+  font-size: Variables.$fontSize-base;
+  max-width: $menu-maxWidth;
+  min-width: $menu-minWidth;
+  padding: $menu-vPadding 0;
+
+  
+  .PopoverStructure-body > & {
+    margin: -(SpacingTokens.$spacing-16);
+  }
+}
+

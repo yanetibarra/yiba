@@ -1,0 +1,26 @@
+@use "asana/web/ui/icon_picker/icon_picker_cell_presentation" as IconPickerCellPresentation;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+$-iconPickerSpacing: SpacingTokens.$spacing-16;
+
+.IconPicker-header {
+  margin: 0 $-iconPickerSpacing;
+}
+
+.IconPicker-icons {
+  
+  margin: 0 0 $-iconPickerSpacing $-iconPickerSpacing;
+
+  
+  max-width: (IconPickerCellPresentation.$cellDimension * 4) + (SpacingTokens.$spacing-4 * 3);
+
+  &.IconPicker-icons--withoutHeader {
+    margin-top: $-iconPickerSpacing;
+  }
+}
+
+.IconPicker-scrollable {
+  
+  
+  max-height: (IconPickerCellPresentation.$cellDimension * 4.5) + (SpacingTokens.$spacing-4 * 4) +
+    SpacingTokens.$spacing-24;
+}

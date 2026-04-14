@@ -1,0 +1,5 @@
+@use "asana/web/ui/loading_indicator/loading_indicator" as LoadingIndicator;
+
+.SuccessLoadingToast-loadingIndicator {
+  @include LoadingIndicator.spacingNone;
+}

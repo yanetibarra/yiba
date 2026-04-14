@@ -1,0 +1,7 @@
+
+
+@use "asana/web/ui/layer_core/layer" as Layer;
+
+.LayerBoxStructure {
+  @extend %LayerBox;
+}

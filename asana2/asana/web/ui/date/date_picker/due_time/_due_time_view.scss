@@ -1,0 +1,39 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+
+$timeSelectMinWidthSmall: 77px;
+$timeSelectMinWidthMedium: 120px;
+
+.DueTimeView {
+  align-items: center;
+  display: flex;
+  font-size: Variables.$fontSize-small;
+  width: 100%;
+}
+
+.DueTimeView-timeIcon {
+  align-self: center;
+  fill: ColorTokens.$icon;
+  margin: 0 SpacingTokens.$spacing-8;
+}
+
+.DueTimeView-timeSelect {
+  margin-left: auto;
+  &.DueTimeView-timeSelect--sizeSmall {
+    
+    width: $timeSelectMinWidthSmall;
+  }
+  &.DueTimeView-timeSelect--sizeMedium {
+    
+    width: $timeSelectMinWidthMedium;
+  }
+  &.DueTimeView-timeSelectNoLabel {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+.DueTimeView-label {
+  margin-right: SpacingTokens.$spacing-12;
+}

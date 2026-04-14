@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const PauseCircleMiniIcon: MiniIconType = defineMiniIcon("PauseCircleMiniIcon", "M9,18L9,18c-0.6,0-1-0.4-1-1V7c0-0.6,0.4-1,1-1l0,0c0.6,0,1,0.4,1,1v10C10,17.6,9.6,18,9,18z M14,7v10c0,0.6,0.4,1,1,1l0,0c0.6,0,1-0.4,1-1V7c0-0.6-0.4-1-1-1l0,0C14.4,6,14,6.4,14,7z M24,12c0,6.6-5.4,12-12,12S0,18.6,0,12S5.4,0,12,0S24,5.4,24,12z M22,12c0-5.6-4.4-10-10-10S2,6.4,2,12s4.4,10,10,10S22,17.6,22,12z");

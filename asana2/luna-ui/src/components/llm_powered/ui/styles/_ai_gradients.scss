@@ -1,0 +1,137 @@
+@use "asana/web/ui/scss/tokens/color/ai/ai_color_tokens" as AiColorTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/design_token_theme_selectors" as DesignTokenThemeSelectors;
+
+$gradient-angle: 135deg;
+
+$aiAvatarBackground: linear-gradient(
+  $gradient-angle,
+  AiColorTokens.$ai-copilot-avatar-background-1,
+  AiColorTokens.$ai-copilot-avatar-background-2
+);
+
+$aiAvatarBackground-hover: linear-gradient(
+  $gradient-angle,
+  AiColorTokens.$ai-copilot-avatar-background-1-hover,
+  AiColorTokens.$ai-copilot-avatar-background-2-hover
+);
+
+$aiAvatarBackground-legacy: linear-gradient(
+  $gradient-angle,
+  AiColorTokens.$ai-copilot-avatar-background-legacy-1,
+  AiColorTokens.$ai-copilot-avatar-background-legacy-2
+);
+
+$_aiStudioLogoBackground: linear-gradient(
+  147.26deg,
+  AiColorTokens.$ai-studio-logo-background-1 31.02%,
+  AiColorTokens.$ai-studio-logo-background-2 91.09%
+);
+
+$_aiWorkflowsIconBackground: linear-gradient(
+  138deg,
+  AiColorTokens.$ai-workflows-icon-background-1 27%,
+  AiColorTokens.$ai-workflows-icon-background-2 83%
+);
+
+@mixin aiWorkflowsIconBackground {
+  @include DesignTokenThemeSelectors.whenAiRebrand {
+    background: AiColorTokens.$ai-background;
+  }
+
+  background: $_aiWorkflowsIconBackground;
+}
+
+@mixin border(
+  $border1,
+  $border2,
+  $background1,
+  $background2: $background1,
+  $borderAngle: $gradient-angle,
+  $borderWidth: 1px
+) {
+  background:
+    linear-gradient($gradient-angle, $background1, $background2) padding-box,
+    linear-gradient($borderAngle, $border1, $border2) border-box;
+  border: $borderWidth solid transparent;
+}
+
+$avatar-gradient-angle: 147deg;
+
+@mixin avatarBorder($borderWidth: 1px, $borderAngle: $avatar-gradient-angle) {
+  @include DesignTokenThemeSelectors.whenAiRebrand {
+    background: ColorTokens.$background-weak;
+    border-color: AiColorTokens.$ai-border;
+  }
+  @include border(
+    AiColorTokens.$ai-avatar-border-1 31.02%,
+    AiColorTokens.$ai-avatar-border-2 91.09%,
+    ColorTokens.$background-weak,
+    $borderWidth: $borderWidth,
+    $borderAngle: $borderAngle
+  );
+}
+
+@mixin avatarBorder-executing($borderWidth: 2px) {
+  --avatar-border-angle: $avatar-gradient-angle;
+  @include avatarBorder($borderWidth: $borderWidth, $borderAngle: var(--avatar-border-angle));
+
+  animation:
+    AiGradients-avatarBorder-executingGlow 4s linear infinite,
+    AiGradients-avatarBorder-executingSpin 4s linear infinite;
+}
+
+@mixin aiStudioText {
+  @include DesignTokenThemeSelectors.whenAiRebrand {
+    background: none;
+    -webkit-background-clip: initial;
+    color: ColorTokens.$text-weak;
+    -webkit-text-fill-color: initial;
+  }
+
+  background: $_aiStudioLogoBackground;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@property --avatar-border-angle {
+  inherits: false;
+  initial-value: 147deg; 
+  syntax: "<angle>";
+}
+
+@keyframes AiGradients-avatarBorder-executingGlow {
+  5% {
+    box-shadow: none;
+  }
+  15% {
+    box-shadow: AiColorTokens.$ai-avatar-shadow-active;
+  }
+  85% {
+    box-shadow: AiColorTokens.$ai-avatar-shadow-active;
+  }
+  95% {
+    box-shadow: none;
+  }
+}
+
+@keyframes AiGradients-avatarBorder-executingSpin {
+  from {
+    --avatar-border-angle: calc(#{$avatar-gradient-angle} + 0turn);
+  }
+  20% {
+    --avatar-border-angle: calc(#{$avatar-gradient-angle} + 0turn);
+  }
+  45% {
+    --avatar-border-angle: calc(#{$avatar-gradient-angle} + 1turn);
+  }
+  55% {
+    --avatar-border-angle: calc(#{$avatar-gradient-angle} + 1turn);
+  }
+  80% {
+    --avatar-border-angle: calc(#{$avatar-gradient-angle} + 2turn);
+  }
+  to {
+    --avatar-border-angle: calc(#{$avatar-gradient-angle} + 2turn);
+  }
+}

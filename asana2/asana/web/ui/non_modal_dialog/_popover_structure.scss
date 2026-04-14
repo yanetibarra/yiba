@@ -1,0 +1,143 @@
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/elevation/elevation_color_tokens" as ElevationColorTokens;
+@use "asana/web/ui/scss/tokens/z_index/z_index_tokens" as ZIndexTokens;
+
+$padding: SpacingTokens.$spacing-16;
+
+$caretWidth: 32px;
+$caretHeight: 56px;
+
+$popoverOffset: SpacingTokens.$spacing-16;
+
+$caretCornerProtrudeVertical: -1 * $popoverOffset;
+$caretCornerProtrudeHorizontal: -4px;
+
+$caretCornerAlignToTopOrBottomOffset: -13px;
+$caretCornerAlignToLeftOrRightOffset: -1px;
+
+$caretMiddleVerticalProtrude: -28px;
+$caretMiddleHorizontalProtrude: -16px;
+
+.PopoverStructure {
+  border-radius: BorderRadiusTokens.$medium;
+  box-shadow: ElevationColorTokens.$elevation-large;
+  box-sizing: border-box;
+  isolation: isolate;
+  margin: $popoverOffset;
+  position: relative;
+}
+
+.PopoverStructure-caret {
+  height: $caretHeight;
+  position: absolute;
+  width: $caretWidth;
+  z-index: ZIndexTokens.$level-2;
+
+  
+  .PopoverStructure--popoverAbove.PopoverStructure--alignStart & {
+    bottom: $caretCornerProtrudeVertical;
+    left: $caretCornerAlignToLeftOrRightOffset;
+  }
+
+  
+  .PopoverStructure--popoverRight.PopoverStructure--alignStart & {
+    left: $caretCornerProtrudeHorizontal;
+    top: $caretCornerAlignToTopOrBottomOffset;
+    transform: rotate(90deg);
+  }
+
+  
+  .PopoverStructure--popoverBelow.PopoverStructure--alignStart & {
+    left: $caretCornerAlignToLeftOrRightOffset;
+    top: $caretCornerProtrudeVertical;
+    transform: rotate(360deg);
+  }
+
+  
+  .PopoverStructure--popoverLeft.PopoverStructure--alignStart & {
+    right: $caretCornerProtrudeHorizontal;
+    top: $caretCornerAlignToTopOrBottomOffset;
+    transform: rotate(90deg);
+  }
+
+  
+  .PopoverStructure--popoverAbove.PopoverStructure--alignMiddle & {
+    bottom: $caretMiddleVerticalProtrude;
+    left: 50%;
+    transform: translateX(-50%) rotate(90deg);
+  }
+
+  
+  .PopoverStructure--popoverRight.PopoverStructure--alignMiddle & {
+    left: $caretMiddleHorizontalProtrude;
+    top: 50%;
+    transform: translateY(-50%) rotate(180deg);
+  }
+
+  
+  .PopoverStructure--popoverBelow.PopoverStructure--alignMiddle & {
+    left: 50%;
+    top: $caretMiddleVerticalProtrude;
+    transform: translateX(-50%) rotate(270deg);
+  }
+
+  
+  .PopoverStructure--popoverLeft.PopoverStructure--alignMiddle & {
+    right: $caretMiddleHorizontalProtrude;
+    top: 50%;
+    transform: translateY(-50%) rotate(0deg);
+  }
+
+  
+  .PopoverStructure--popoverAbove.PopoverStructure--alignEnd & {
+    bottom: $caretCornerProtrudeVertical;
+    right: $caretCornerAlignToLeftOrRightOffset;
+    transform: rotate(180deg);
+  }
+
+  
+  .PopoverStructure--popoverRight.PopoverStructure--alignEnd & {
+    bottom: $caretCornerAlignToTopOrBottomOffset;
+    left: $caretCornerProtrudeHorizontal;
+    transform: rotate(270deg);
+  }
+
+  
+  .PopoverStructure--popoverBelow.PopoverStructure--alignEnd & {
+    right: $caretCornerAlignToLeftOrRightOffset;
+    top: $caretCornerProtrudeVertical;
+    transform: rotate(180deg);
+  }
+
+  
+  .PopoverStructure--popoverLeft.PopoverStructure--alignEnd & {
+    bottom: $caretCornerAlignToTopOrBottomOffset;
+    right: $caretCornerProtrudeHorizontal;
+    transform: rotate(270deg);
+  }
+}
+
+.PopoverStructure-caretInnerPath {
+  
+  
+  fill: ColorTokens.$background-weak;
+}
+
+.PopoverStructure-caretOutlinePath {
+  
+  
+  fill: ColorTokens.$border;
+}
+
+.PopoverStructure-contentContainer {
+  background-color: ColorTokens.$background-weak;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  box-sizing: border-box;
+  min-height: $caretHeight;
+  padding: $padding;
+  position: relative;
+  z-index: ZIndexTokens.$level-3;
+}

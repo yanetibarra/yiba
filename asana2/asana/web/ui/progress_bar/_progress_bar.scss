@@ -1,0 +1,86 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/deprecated/deprecated_color_tokens" as DeprecatedColorTokens;
+
+$height: 6px;
+$borderRadius: 3px;
+
+@mixin grayIndicator {
+  .ProgressBar-indicator {
+    background-color: ColorTokens.$background-strong;
+    background-image: none;
+  }
+}
+
+@mixin halfOpacityIndicator {
+  .ProgressBar-indicator {
+    opacity: 0.5;
+  }
+}
+
+@mixin onDarkBackground {
+  &.ProgressBar {
+    background: DeprecatedColorTokens.$deprecated-darkGray1;
+  }
+
+  .ProgressBar-indicator {
+    background-color: DeprecatedColorTokens.$deprecated-lightGray3;
+    background-image: none;
+  }
+}
+
+@mixin height($height) {
+  &.ProgressBar {
+    border-radius: $height * 0.5;
+    height: $height;
+  }
+
+  .ProgressBar-indicator {
+    border-radius: $height * 0.5;
+  }
+}
+
+@mixin color($color) {
+  .ProgressBar-indicator {
+    background-color: $color;
+  }
+}
+
+@mixin backgroundColor($color) {
+  &.ProgressBar {
+    background-color: $color;
+  }
+}
+
+@mixin borderRadius($radius) {
+  &.ProgressBar {
+    border-radius: $radius;
+
+    .ProgressBar-indicator {
+      border-radius: $radius;
+    }
+  }
+}
+
+@mixin ProgressBarStyle {
+  .ProgressBar {
+    @content;
+  }
+}
+
+.ProgressBar {
+  
+  background: ColorTokens.$border;
+  border-radius: $borderRadius;
+  color-adjust: exact; 
+  display: flex;
+  height: $height;
+  margin: SpacingTokens.$spacing-4 0;
+  overflow: hidden;
+  width: 100%;
+}
+
+.ProgressBar-indicator {
+  background-color: ColorTokens.$success-icon;
+  border-radius: $borderRadius;
+}

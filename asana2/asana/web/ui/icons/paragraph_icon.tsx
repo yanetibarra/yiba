@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const ParagraphIcon: IconType = defineIcon("ParagraphIcon", "M19.999 5a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2h-10a1 1 0 0 1-1-1Zm11 7h-10a1 1 0 1 0 0 2h10a1 1 0 1 0 0-2Zm0 8h-10a1 1 0 1 0 0 2h10a1 1 0 1 0 0-2Zm0 8h-30a1 1 0 1 0 0 2h30a1 1 0 1 0 0-2ZM3.703 21.512A.75.75 0 0 1 3 22H1.399a.75.75 0 0 1-.703-1.012l6.148-16.5A.75.75 0 0 1 7.547 4h2.904c.313 0 .593.195.703.488l6.148 16.5A.75.75 0 0 1 16.599 22h-1.601a.752.752 0 0 1-.703-.488L12.987 18H5.012l-1.309 3.512ZM6.129 15h5.74l-2.87-7.703L6.129 15Z");

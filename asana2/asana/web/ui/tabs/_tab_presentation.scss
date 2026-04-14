@@ -1,0 +1,34 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$bottomShadowWidth: 2px;
+$paddingBottom: SpacingTokens.$spacing-8 + $bottomShadowWidth;
+
+.TabPresentation {
+  color: ColorTokens.$text-weak;
+  cursor: pointer;
+  padding-bottom: $paddingBottom;
+  transition-duration: 0.2s;
+  transition-property: box-shadow, color;
+
+  &.TabPresentation--isSelected,
+  &:active {
+    box-shadow: inset ColorTokens.$border-active 0 (-$bottomShadowWidth);
+    color: ColorTokens.$text-weak-hover;
+  }
+
+  &:hover {
+    box-shadow: inset ColorTokens.$border-active 0 (-$bottomShadowWidth);
+    color: ColorTokens.$text-weak-hover;
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  &:focus-visible {
+    outline: FocusStyle.A11y-focusOutline(A11yColorTokens.$a11y-selected-border-active);
+  }
+}

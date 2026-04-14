@@ -1,0 +1,20 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/text" as Text;
+@use "sass:map";
+.TooltipKeyboardShortcutLayout {
+  line-height: map.get($map: Text.$body, $key: "line-height");
+  text-align: center;
+}
+
+.TooltipKeyboardShortcutLayout-keyboardShortcut {
+  &.TooltipKeyboardShortcutLayout-keyboardShortcut--displayInline {
+    display: inline-block;
+    padding-left: SpacingTokens.$spacing-4;
+  }
+}
+
+@mixin textAlign($alignment) {
+  .TooltipKeyboardShortcutLayout {
+    text-align: $alignment;
+  }
+}

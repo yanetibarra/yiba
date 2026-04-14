@@ -1,0 +1,14 @@
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/elevation/elevation_color_tokens" as ElevationColorTokens;
+
+$layer-backgroundColor: ColorTokens.$background-weak;
+$layer-borderRadius: BorderRadiusTokens.$small;
+$layer-boxShadow: ElevationColorTokens.$elevation-large;
+
+%LayerBox {
+  background: $layer-backgroundColor;
+  border-radius: $layer-borderRadius;
+  box-shadow: $layer-boxShadow;
+  box-sizing: border-box;
+}

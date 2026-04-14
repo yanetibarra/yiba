@@ -1,0 +1,32 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    modal-shroud: (
+      light: rgba(29, 31, 33, 0.75),
+      dark: rgba(64, 66, 68, 0.75),
+    ),
+  ),
+  maroon: (
+    modal-shroud: (
+      light: rgba(200, 185, 191, 0.75),
+      dark: rgba(93, 73, 82, 0.75),
+    ),
+  ),
+  forest: (
+    modal-shroud: (
+      light: rgba(177, 194, 189, 0.75),
+      dark: rgba(63, 85, 79, 0.75),
+    ),
+  ),
+  midnight: (
+    modal-shroud: (
+      light: rgba(184, 190, 203, 0.75),
+      dark: rgba(72, 80, 97, 0.75),
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$modal-shroud: ColorTokenHelpers.defineColorToken($tokens, modal-shroud);
+

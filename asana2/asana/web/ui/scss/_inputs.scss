@@ -1,0 +1,20 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+
+$lineHeightNormal: 20px;
+
+@mixin Input-clickForMore {
+  box-sizing: border-box;
+  line-height: $lineHeightNormal;
+  
+  max-height: $lineHeightNormal * 6;
+  min-height: $lineHeightNormal * 3;
+  overflow: hidden;
+
+  &:focus {
+    
+    max-height: $lineHeightNormal * 11 + SpacingTokens.$spacing-4;
+    
+    
+    overflow: auto;
+  }
+}

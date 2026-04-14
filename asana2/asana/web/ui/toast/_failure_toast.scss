@@ -1,0 +1,5 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+.FailureToast-icon {
+  fill: ColorTokens.$danger-icon;
+}

@@ -1,0 +1,84 @@
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/inverse/inverse_color_tokens" as InverseColorTokens;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/avatar/constants/avatar_constants" as AvatarConstants;
+
+@mixin _borderRadius($height) {
+  &.AvatarButton {
+    border-radius: calc($height * 0.5 + FocusStyle.$spreadRadius);
+  }
+}
+
+@mixin whenHovered {
+  .AvatarButton:hover & {
+    @content;
+  }
+}
+
+@mixin whenDisabled {
+  .AvatarButton--isDisabled & {
+    @content;
+  }
+}
+
+@mixin whenActive {
+  .AvatarButton:active & {
+    @content;
+  }
+  .AvatarButton--isExpanded & {
+    @content;
+  }
+}
+
+.AvatarButton {
+  cursor: pointer;
+  display: inline-flex;
+
+  &.AvatarButton--sizeXSmall {
+    @include _borderRadius(AvatarConstants.$diameterXSmall);
+  }
+
+  &.AvatarButton--sizeSmall {
+    @include _borderRadius(AvatarConstants.$diameterSmall);
+  }
+
+  &.AvatarButton--sizeMedium {
+    @include _borderRadius(AvatarConstants.$diameterMedium);
+  }
+
+  &.AvatarButton--sizeLarge {
+    @include _borderRadius(AvatarConstants.$diameterLarge);
+  }
+
+  &.AvatarButton--sizeXLarge {
+    @include _borderRadius(AvatarConstants.$diameterXLarge);
+  }
+
+  &:focus {
+    &:focus:not(:focus-visible) {
+      box-shadow: none;
+    }
+    outline: none;
+  }
+  &:focus:not(:active) {
+    &:focus-visible {
+      &.AvatarButton--standardTheme {
+        box-shadow: FocusStyle.A11y-focusBoxShadow(
+          (
+            color: A11yColorTokens.$a11y-selected-border-active,
+            innerColor: ColorTokens.$background-weak,
+          )
+        );
+      }
+      &.AvatarButton--inverseTheme {
+        box-shadow: FocusStyle.A11y-focusBoxShadow(
+          (
+            color: A11yColorTokens.$a11y-selected-border-active-inverse,
+            innerColor: InverseColorTokens.$inverse-background-weak,
+          )
+        );
+      }
+    }
+  }
+}

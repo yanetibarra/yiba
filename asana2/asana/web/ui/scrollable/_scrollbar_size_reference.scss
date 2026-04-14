@@ -1,0 +1,14 @@
+.ScrollbarSizeReference {
+  height: 100px;
+  left: -100px;
+  opacity: 0; 
+  
+  
+  overflow: scroll;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  
+  visibility: hidden;
+  width: 100px;
+}

@@ -1,0 +1,31 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/buttons/presentation/icon_button_themeable_presentation" as
+  IconButtonThemeablePresentation;
+
+$sideMargin: SpacingTokens.$spacing-4;
+$buttonWidth: IconButtonThemeablePresentation.$mediumDiameter;
+
+.TimeTypeahead {
+  display: inline-block;
+  position: relative;
+}
+
+.TimeTypeahead-input {
+  width: 100%;
+
+  &.TimeTypeahead-input--withRemoveButton {
+    
+    padding-right: $buttonWidth + ($sideMargin * 2);
+  }
+}
+
+.TimeTypeahead-removeButton {
+  position: absolute;
+  right: $sideMargin;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.TimeTypeahead-scrollable {
+  width: 109px; 
+}

@@ -1,0 +1,20 @@
+
+@use "asana/web/ui/scss/tokens/spacing_token_helpers" as SpacingTokenHelpers;
+
+$spacingTokens: (
+  default: (
+    globule-padding-small: 4px,
+    globule-padding-large: 4px,
+  ),
+);
+
+@include SpacingTokenHelpers.spacingTokenVariables($spacingTokens);
+
+$globule-padding-small: SpacingTokenHelpers.defineSpacingToken(
+  $spacingTokens,
+  globule-padding-small
+);
+$globule-padding-large: SpacingTokenHelpers.defineSpacingToken(
+  $spacingTokens,
+  globule-padding-large
+);

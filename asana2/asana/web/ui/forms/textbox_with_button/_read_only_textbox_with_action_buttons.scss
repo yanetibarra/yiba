@@ -1,0 +1,41 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/buttons/presentation/button_constants" as ButtonConstants;
+@use "asana/web/ui/forms/text_input/text_input_base" as TextInputBase;
+
+$borderWidth: 1px;
+
+.ReadOnlyTextboxWithActionButtons {
+  align-items: center;
+  background-color: ColorTokens.$background-medium;
+  border: $borderWidth solid ColorTokens.$border;
+  border-radius: ButtonConstants.$borderRadius;
+  display: flex;
+  height: SizingTokens.$sizing-36 - 2 * $borderWidth;
+  justify-content: space-between;
+  padding-right: SpacingTokens.$spacing-12;
+}
+
+.ReadOnlyTextboxWithActionButtons-buttonsContainer {
+  align-items: center;
+  column-gap: SpacingTokens.$spacing-4;
+  display: grid;
+  flex-grow: 0;
+  flex-shrink: 0;
+  grid-auto-flow: column;
+  margin-left: SpacingTokens.$spacing-8;
+}
+
+.ReadOnlyTextboxWithActionButtons-input {
+  @include TextInputBase.backgroundColor(transparent);
+  @include TextInputBase.borderRadius(ButtonConstants.$borderRadius);
+  @include TextInputBase.borderStyle(none);
+  @include TextInputBase.color(ColorTokens.$text-weak);
+  @include TextInputBase.padding(0 SpacingTokens.$spacing-12);
+  
+  
+  align-self: stretch;
+  flex: 1;
+  text-overflow: ellipsis;
+}

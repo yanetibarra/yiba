@@ -1,0 +1,171 @@
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/box_shadow/box_shadow_color_tokens" as BoxShadowColorTokens;
+@use "asana/web/ui/scss/text" as Text;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/inverse/inverse_color_tokens" as InverseColorTokens;
+@use "sass:math";
+
+$textColor: InverseColorTokens.$inverse-text;
+
+$triggerAndTooltipWhitespace: 10px;
+$horizontallyAlignedCaretMargin: SpacingTokens.$spacing-8;
+$verticallyAlignedCaretMargin: SpacingTokens.$spacing-16;
+$caretMainSize: 6px;
+$caretCrossSize: 15px;
+$vPadding: SpacingTokens.$spacing-8;
+$hPadding: SpacingTokens.$spacing-12;
+
+$contentMaxWidth: 150px;
+$maxWidth: $contentMaxWidth + 2 * $hPadding;
+
+@mixin alignDistance($anchorSize) {
+  &.TooltipPresentation--alignEnd {
+    right: calc(
+      $anchorSize * 0.5 - $verticallyAlignedCaretMargin - math.ceil($caretCrossSize * 0.5)
+    );
+  }
+}
+
+@mixin alignDistanceStart($anchorSize) {
+  &.TooltipPresentation--alignStart {
+    left: calc(
+      $anchorSize * 0.5 - $verticallyAlignedCaretMargin - math.ceil($caretCrossSize * 0.5)
+    );
+  }
+}
+
+@mixin maxWidth($width) {
+  max-width: $width;
+}
+
+.TooltipPresentation {
+  @include Text.deprecatedApplyStyles(Text.$small);
+  @include maxWidth($maxWidth);
+
+  display: flex;
+  position: relative;
+
+  &.TooltipPresentation--tooltipAbove {
+    flex-direction: column;
+    margin-bottom: $triggerAndTooltipWhitespace;
+  }
+
+  &.TooltipPresentation--tooltipRight {
+    flex-direction: row-reverse;
+    margin-left: $triggerAndTooltipWhitespace;
+  }
+
+  &.TooltipPresentation--tooltipBelow {
+    flex-direction: column-reverse;
+    margin-top: $triggerAndTooltipWhitespace;
+  }
+
+  &.TooltipPresentation--tooltipLeft {
+    flex-direction: row;
+    margin-right: $triggerAndTooltipWhitespace;
+  }
+}
+
+.TooltipPresentation-body {
+  background: InverseColorTokens.$inverse-background-strong;
+  border-radius: BorderRadiusTokens.$small;
+  box-shadow: BoxShadowColorTokens.$box-shadow-small;
+  box-sizing: border-box;
+  color: $textColor;
+  cursor: default;
+  flex-grow: 1;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  padding: $vPadding $hPadding;
+  text-wrap: pretty;
+}
+
+.TooltipPresentation-caretPositioner {
+  display: flex;
+  justify-content: center;
+  position: relative;
+
+  .TooltipPresentation--alignMiddle > & {
+    align-self: center;
+  }
+  .TooltipPresentation--alignEnd > & {
+    align-self: flex-end;
+  }
+
+  .TooltipPresentation--tooltipAbove > &,
+  .TooltipPresentation--tooltipBelow > & {
+    height: $caretMainSize;
+    margin: 0 $verticallyAlignedCaretMargin;
+    width: $caretCrossSize;
+  }
+
+  .TooltipPresentation--tooltipLeft > &,
+  .TooltipPresentation--tooltipRight > & {
+    height: $caretCrossSize;
+    margin: $horizontallyAlignedCaretMargin 0;
+    width: $caretMainSize;
+  }
+
+  .TooltipPresentation--tooltipAbove > & {
+    margin-bottom: -$caretMainSize;
+  }
+
+  .TooltipPresentation--tooltipBelow > & {
+    margin-top: -$caretMainSize;
+  }
+
+  .TooltipPresentation--tooltipLeft > & {
+    margin-right: -$caretMainSize;
+  }
+
+  .TooltipPresentation--tooltipRight > & {
+    margin-left: -$caretMainSize;
+  }
+}
+
+.TooltipPresentation-caret {
+  position: absolute;
+
+  &::before {
+    background: InverseColorTokens.$inverse-background-strong;
+    box-sizing: border-box;
+    content: "";
+    display: block;
+    height: 14px;
+    transform: rotate(45deg);
+    width: 14px;
+  }
+
+  .TooltipPresentation--tooltipAbove & {
+    bottom: 0;
+    clip: rect(7px 17px 17px -3px);
+  }
+
+  .TooltipPresentation--tooltipBelow & {
+    clip: rect(-3px 17px 7px -3px);
+    top: 0;
+  }
+
+  .TooltipPresentation--tooltipLeft & {
+    clip: rect(-3px 17px 17px 7px);
+    right: 0;
+  }
+
+  .TooltipPresentation--tooltipRight & {
+    clip: rect(-3px 7px 17px -3px);
+    left: 0;
+  }
+}
+
+@mixin ipeStyling {
+  .TooltipPresentation-body {
+    background-color: ColorTokens.$beta-background-strong;
+    padding: SpacingTokens.$spacing-12 SpacingTokens.$spacing-16 SpacingTokens.$spacing-16;
+  }
+  .TooltipPresentation-caret {
+    &::before {
+      background-color: ColorTokens.$beta-background-strong;
+    }
+  }
+}

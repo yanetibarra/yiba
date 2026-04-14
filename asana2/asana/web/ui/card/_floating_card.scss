@@ -1,0 +1,12 @@
+@use "asana/web/ui/card/internal/themeable_card_presentation" as ThemeableCardPresentation;
+@use "asana/web/ui/scss/tokens/color/elevation/elevation_color_tokens" as ElevationColorTokens;
+
+.FloatingCard {
+  @include ThemeableCardPresentation.customTheme(
+    (
+      background: ThemeableCardPresentation.$defaultBackground,
+      borderColor: ThemeableCardPresentation.$defaultBackground,
+      boxShadow: ElevationColorTokens.$elevation-small,
+    )
+  );
+}

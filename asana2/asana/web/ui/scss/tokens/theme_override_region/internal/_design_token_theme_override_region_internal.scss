@@ -1,0 +1,9 @@
+.DesignTokenThemeOverrideRegionInternal {
+  color-scheme: light;
+}
+
+@mixin whenThemeOverrideRegionIsLight {
+  .DesignTokenThemeOverrideRegionInternal--light {
+    @content;
+  }
+}

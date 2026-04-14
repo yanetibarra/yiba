@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const MultiSelectMiniIcon: MiniIconType = defineMiniIcon("MultiSelectMiniIcon", "M17.999 21.992c2.206 0 4-1.794 4-4v-12c0-2.206-1.794-4-4-4h-12c-2.206 0-4 1.794-4 4v12c0 2.206 1.794 4 4 4h12Zm-14-4v-12c0-1.103.897-2 2-2h12c1.103 0 2 .897 2 2v12c0 1.103-.897 2-2 2h-12c-1.103 0-2-.897-2-2Zm2.771-4.815a1 1 0 0 1 1.478-1.348l2.091 2.294 5.152-5.41a1.001 1.001 0 0 1 1.45 1.379l-5.894 6.188a1.003 1.003 0 0 1-.725.31h-.011a1.004 1.004 0 0 1-.729-.325l-2.814-3.087.002-.001Z");

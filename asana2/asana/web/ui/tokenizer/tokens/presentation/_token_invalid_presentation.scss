@@ -1,0 +1,16 @@
+@use "asana/web/ui/tokenizer/tokens/presentation/token_themeable_presentation" as
+  TokenThemeablePresentation;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$themes: (
+  default: (
+    background: ColorTokens.$background-weak,
+    border: ColorTokens.$danger-border,
+    color: ColorTokens.$danger-text,
+    fill: ColorTokens.$danger-icon,
+  ),
+);
+
+.TokenInvalidPresentation {
+  @include TokenThemeablePresentation.applyThemes($themes);
+}

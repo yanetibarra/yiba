@@ -1,0 +1,45 @@
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$smallMediaHeight: SizingTokens.$sizing-360;
+$mediumMediaHeight: SizingTokens.$sizing-480;
+
+@mixin mediaStyle {
+  .DeprecatedEmptyStateVideoCta-media {
+    @content;
+  }
+}
+
+@mixin mediaContainerStyle {
+  .DeprecatedEmptyStateVideoCta-mediaContainer {
+    @content;
+  }
+}
+
+.DeprecatedEmptyStateVideoCta {
+  align-items: center;
+  background: ColorTokens.$background-weak;
+  display: flex;
+  flex-direction: column;
+  padding-top: SpacingTokens.$spacing-48;
+}
+
+.DeprecatedEmptyStateVideoCta-mediaContainer {
+  margin-top: SpacingTokens.$spacing-32;
+
+  &.DeprecatedEmptyStateVideoCta-mediaContainer--withFrame {
+    border: 1px solid ColorTokens.$border;
+    border-radius: BorderRadiusTokens.$medium;
+  }
+}
+
+.DeprecatedEmptyStateVideoCta-media--small {
+  height: $smallMediaHeight;
+}
+
+.DeprecatedEmptyStateVideoCta-media--medium {
+  height: $mediumMediaHeight;
+  max-width: SizingTokens.$sizing-720;
+}

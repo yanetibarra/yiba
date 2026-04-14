@@ -1,0 +1,87 @@
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/card/card_color_tokens" as CardColorTokens;
+@use "sass:list";
+@use "sass:map";
+
+$defaultBackground: CardColorTokens.$card-background;
+$defaultBorderColor: ColorTokens.$border;
+$defaultBorderRadius: BorderRadiusTokens.$medium;
+$defaultBorderWidth: 1px;
+
+$transitionDuration: Variables.$timing-xs;
+
+@mixin customTheme($theme) {
+  $expectedThemeKeys: ("background", "borderColor", "borderStyle", "boxShadow");
+  @each $key, $value in $theme {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  &.ThemeableCardPresentation {
+    @if (map.has-key($theme, "background")) {
+      background: map.get($theme, "background");
+    } @else {
+      @error "Theme must include a background";
+    }
+
+    @if (map.has-key($theme, "borderStyle")) {
+      border-style: map.get($theme, "borderStyle");
+    }
+
+    
+    
+    @if (map.has-key($theme, "boxShadow")) {
+      &:not(:focus-visible) {
+        box-shadow: map.get($theme, "boxShadow");
+      }
+      &:not(:focus):not(.ThemeableCardPresentation--isFocused) {
+        box-shadow: map.get($theme, "boxShadow");
+      }
+    }
+
+    &.ThemeableCardPresentation--isValid {
+      @if (map.has-key($theme, "borderColor")) {
+        border-color: map.get($theme, "borderColor");
+      } @else {
+        @error "Theme must include a borderColor";
+      }
+    }
+  }
+}
+
+@mixin borderWidth($borderWidth) {
+  &.ThemeableCardPresentation {
+    border-width: $borderWidth;
+  }
+}
+
+@mixin borderRadius($borderRadius) {
+  &.ThemeableCardPresentation {
+    border-radius: $borderRadius;
+  }
+}
+
+.ThemeableCardPresentation {
+  background: $defaultBackground;
+  border: $defaultBorderWidth solid $defaultBorderColor;
+  border-radius: $defaultBorderRadius;
+  box-shadow: none;
+  box-sizing: border-box;
+  transition-duration: $transitionDuration;
+  transition-property: background, border-color, box-shadow;
+
+  &.ThemeableCardPresentation--isInvalid {
+    border-color: ColorTokens.$danger-border;
+  }
+
+  &.ThemeableCardPresentation--playgroundBorderRadiusSoft {
+    border-radius: BorderRadiusTokens.$xlarge;
+  }
+
+  &.ThemeableCardPresentation--playgroundBorderRadiusSharp {
+    border-radius: 2px;
+  }
+}

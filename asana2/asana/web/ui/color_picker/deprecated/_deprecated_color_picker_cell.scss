@@ -1,0 +1,56 @@
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/color/customization/customization_color_tokens" as
+  CustomizationColorTokens;
+
+@mixin colorStyle($colorName) {
+  background-color: Variables.customizationPaletteValue($colorName, "core");
+  color: Variables.customizationPaletteValue($colorName, "text");
+  fill: currentColor;
+  line-height: Variables.$fontSize-small;
+
+  &:hover,
+  &.DeprecatedColorPickerCell--radioFocused {
+    background-color: Variables.customizationPaletteValue($colorName, "core-hover");
+    color: Variables.customizationPaletteValue($colorName, "text-hover");
+  }
+}
+
+.DeprecatedColorPickerCell {
+  border-radius: BorderRadiusTokens.$small;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+
+  &:focus-within {
+    border: 2px solid A11yColorTokens.$a11y-selected-border-active;
+    outline: 0;
+  }
+}
+
+.DeprecatedColorPickerCell-checkIcon {
+  flex-grow: 1; 
+  height: Variables.$fontSize-small;
+  margin: auto; 
+  width: Variables.$fontSize-small;
+}
+
+.DeprecatedColorPickerCell--colorNone {
+  background-color: CustomizationColorTokens.$customization-background;
+  box-sizing: border-box;
+  color: CustomizationColorTokens.$customization-foreground;
+  fill: currentColor;
+
+  &:hover,
+  &.DeprecatedColorPickerCell--radioFocused {
+    background-color: CustomizationColorTokens.$customization-background-hover;
+  }
+}
+
+@each $colorName in Variables.$customizationPaletteOptions {
+  .DeprecatedColorPickerCell--color#{Variables.classNameForCustomizationPaletteColorName($colorName)} {
+    @include colorStyle($colorName);
+  }
+}

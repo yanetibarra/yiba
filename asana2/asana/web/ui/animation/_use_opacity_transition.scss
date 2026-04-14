@@ -1,0 +1,24 @@
+@use "asana/web/ui/animation/duration_tokens" as DurationTokens;
+@use "asana/web/ui/animation/easing_functions" as EasingFunctions;
+
+.UseOpacityTransition {
+  transition-property: opacity;
+  transition-timing-function: EasingFunctions.$opacity;
+}
+
+.UseOpacityTransition-direction--enter {
+  transition-duration: DurationTokens.$enterOpacitySmall;
+}
+
+.UseOpacityTransition-direction--exit {
+  transition-delay: DurationTokens.$exitOpacitySmall;
+  transition-duration: DurationTokens.$exitOpacitySmall;
+}
+
+.UseOpacityTransition-opacity0 {
+  opacity: 0;
+}
+
+.UseOpacityTransition-opacity1 {
+  opacity: 1;
+}

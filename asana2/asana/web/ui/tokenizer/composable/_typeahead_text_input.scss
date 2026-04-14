@@ -1,0 +1,41 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+
+.TypeaheadTextInput {
+  position: relative;
+}
+
+.TypeaheadTextInput-input,
+.TypeaheadTextInput-shadow {
+  border: 0;
+  box-sizing: border-box;
+  margin: 0 SpacingTokens.$spacing-4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.TypeaheadTextInput-input {
+  background-color: inherit;
+  height: 100%;
+  left: 0;
+  max-height: SpacingTokens.$spacing-24;
+  padding: SpacingTokens.$spacing-4 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+
+  &::placeholder {
+    color: ColorTokens.$text-weak;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.TypeaheadTextInput-shadow {
+  flex-shrink: 1;
+  
+  visibility: hidden;
+}

@@ -1,0 +1,14 @@
+@use "asana/web/ui/non_modal_dialog/popover_structure" as PopoverStructure;
+@use "asana/web/ui/date/due_date/due_date_container_button" as DueDateContainerButton;
+
+@mixin dateButtonMargin($margin) {
+  @include DueDateContainerButton.dateButtonMargin($margin);
+}
+
+@mixin longDateWrap {
+  @include DueDateContainerButton.longDateWrap;
+}
+
+.DueDateContainer-datePicker {
+  margin: -(PopoverStructure.$padding);
+}

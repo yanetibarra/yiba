@@ -1,0 +1,39 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/loading_indicator/loading_indicator" as LoadingIndicator;
+
+@use "asana/web/ui/layer_core/layer" as Layer;
+
+$vPadding: SpacingTokens.$spacing-4;
+$topBuffer: Variables.$spacing-bufferDeprecated;
+
+@mixin maxHeight($maxHeight) {
+  &.PaginatedSelectPresentation {
+    max-height: $maxHeight;
+  }
+}
+
+@mixin maxWidth($maxWidth) {
+  &.PaginatedSelectPresentation {
+    max-width: $maxWidth;
+  }
+}
+
+.PaginatedSelectPresentation {
+  @extend %LayerBox;
+  background-color: ColorTokens.$background-weak;
+  display: flex;
+  flex-direction: column;
+  margin-top: $topBuffer;
+  overflow: hidden;
+}
+.PaginatedSelectPresentation-loadingIndicator {
+  margin-bottom: 2 * $vPadding;
+  min-height: LoadingIndicator.$mediumSize; 
+}
+
+.PaginatedSelectPresentation-scrollable {
+  overflow-x: hidden;
+  padding: $vPadding 0;
+}

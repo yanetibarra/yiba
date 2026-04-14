@@ -1,0 +1,47 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/avatar/constants/avatar_constants" as AvatarConstants;
+
+$itemSpacing: SpacingTokens.$spacing-4;
+
+.FacepileStructure {
+  align-items: center;
+  display: inline-flex;
+  flex-direction: row-reverse;
+}
+
+.FacepileStructure-item {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  margin-left: -$itemSpacing;
+
+  &:last-of-type {
+    margin-left: 0;
+  }
+}
+
+@mixin addOverlapGap($color) {
+  .FacepileStructure-item.FacepileStructure-item--newAvatarsEnabled {
+    border-radius: 999px; 
+    box-shadow: 0 0 0 AvatarConstants.$compactShadowBorderWidth $color;
+    position: relative; 
+  }
+}
+
+@mixin onHover {
+  .FacepileStructure-item.FacepileStructure-item--newAvatarsEnabled {
+    position: relative;
+    z-index: 0; 
+    &::before {
+      background-color: rgba(0, 0, 0, 0.1);
+      border-radius: 999px;
+      content: "";
+      height: 100%;
+      left: 0;
+      position: absolute;
+      top: 0;
+      width: 100%;
+      z-index: 1;
+    }
+  }
+}

@@ -1,0 +1,21 @@
+@use "asana/web/ui/scss/tokens/sizing/avatar_sizing_tokens" as AvatarSizingTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+
+$compactShadowBorderWidth: 2px;
+
+$diameterXSmall: AvatarSizingTokens.$avatar-diameter-xsmall;
+$diameterSmall: AvatarSizingTokens.$avatar-diameter-small;
+$diameterMedium: AvatarSizingTokens.$avatar-diameter-medium;
+$diameterLarge: AvatarSizingTokens.$avatar-diameter-large;
+$diameterXLarge: AvatarSizingTokens.$avatar-diameter-xlarge;
+$diameterHuge: AvatarSizingTokens.$avatar-diameter-huge;
+$diameterMega: AvatarSizingTokens.$avatar-diameter-mega;
+$diameterXMega: AvatarSizingTokens.$avatar-diameter-xmega;
+
+$fontSizeSmall: Variables.$fontSize-small;
+$fontSizeMedium: Variables.$fontSize-small;
+$fontSizeLarge: Variables.$fontSize-base;
+$fontSizeXLarge: Variables.$fontSize-large;
+$fontSizeHuge: Variables.$fontSize-larger;
+$fontSizeMega: Variables.$fontSize-huge;
+$fontSizeXMega: 56px;

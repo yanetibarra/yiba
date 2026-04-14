@@ -1,0 +1,13 @@
+@use "asana/web/ui/illustrations/internal/base_compact_modal_image" as BaseCompactModalImage;
+
+.CompactAnnouncementModal-assetContainer {
+  height: BaseCompactModalImage.$height;
+  overflow: hidden;
+  width: BaseCompactModalImage.$width;
+
+  .CompactAnnouncementModal-videoAsset {
+    
+    
+    width: 100%;
+  }
+}

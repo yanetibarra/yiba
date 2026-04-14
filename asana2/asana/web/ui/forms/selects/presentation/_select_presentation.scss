@@ -1,0 +1,39 @@
+@use "asana/web/ui/forms/selects/presentation/select_item_themeable_presentation" as
+  SelectItemThemeablePresentation;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+
+@use "asana/web/ui/layer_core/layer" as Layer;
+
+$vPadding: SpacingTokens.$spacing-4;
+$topBuffer: Variables.$spacing-bufferDeprecated;
+
+$maxHeight: 15.5 * SelectItemThemeablePresentation.$defaultHeight + $vPadding;
+
+@mixin maxHeight($maxHeight) {
+  &.SelectPresentation {
+    max-height: $maxHeight;
+  }
+}
+
+@mixin maxWidth($maxWidth) {
+  &.SelectPresentation {
+    max-width: $maxWidth;
+  }
+}
+
+.SelectPresentation {
+  @extend %LayerBox;
+  background-color: ColorTokens.$background-weak;
+  display: flex;
+  flex-direction: column;
+  margin-top: $topBuffer;
+  max-height: $maxHeight;
+  overflow: hidden;
+}
+
+.SelectPresentation-scrollable {
+  overflow-x: hidden;
+  padding: $vPadding 0;
+}

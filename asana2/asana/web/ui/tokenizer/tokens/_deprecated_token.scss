@@ -1,0 +1,44 @@
+
+
+@use "asana/web/ui/scss/tokens/sizing/globule_sizing_tokens" as GlobuleSizingTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/customization/customization_color_tokens" as
+  CustomizationColorTokens;
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/scss/variables" as Variables;
+
+$_borderWidth: 1px;
+$height: SizingTokens.$sizing-24;
+$borderRadius: GlobuleSizingTokens.$globule-border-radius 0 0
+  GlobuleSizingTokens.$globule-border-radius;
+$labelMaxWidth: 180px;
+$fontSize: Variables.$fontSize-base;
+
+$token: ".DeprecatedToken";
+
+#{$token} {
+  align-items: center;
+  background-color: CustomizationColorTokens.$customization-background-weak;
+  border: $_borderWidth solid;
+  border-color: transparent;
+  border-radius: $borderRadius;
+  box-sizing: border-box;
+  color: CustomizationColorTokens.$customization-foreground-weak;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: $fontSize;
+  height: $height;
+  justify-content: center;
+  max-width: $labelMaxWidth;
+  padding-left: SpacingTokens.$spacing-8;
+  position: relative;
+  transition-duration: Variables.$timing-xxs;
+  transition-property: background, border, color, fill;
+  white-space: nowrap;
+
+  &:focus {
+    box-shadow: FocusStyle.A11y-focusBoxShadow();
+    outline: none;
+  }
+}

@@ -1,0 +1,46 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/forms/text_input/simple_textarea" as SimpleTextarea;
+@use "asana/web/ui/forms/text_input/autogrow_textarea" as AutogrowTextarea;
+@use "asana/web/ui/forms/text_input/text_input" as TextInput;
+@use "asana/web/ui/forms/text_input/text_input_base" as TextInputBase;
+
+.AutogrowTextareaWithCharacterCount {
+  @include SimpleTextarea.base;
+
+  &:hover {
+    @include TextInput.hovered;
+  }
+
+  &:focus-within {
+    @include TextInput.focused;
+  }
+
+  &.AutogrowTextareaWithCharacterCount--invalid {
+    @include TextInput.invalid;
+
+    &:focus-within {
+      @include TextInputBase.borderColor(ColorTokens.$danger-border-active);
+    }
+  }
+}
+
+.AutogrowTextareaWithCharacterCount-textarea {
+  @include AutogrowTextarea.noStyle;
+  @include AutogrowTextarea.minHeight(SimpleTextarea.$minHeight);
+}
+
+.AutogrowTextareaWithCharacterCount-disabled {
+  @include AutogrowTextarea.disabledColor;
+
+  background: TextInput.$disabledBackgroundColor;
+  border-color: ColorTokens.$border;
+
+  
+  &:hover {
+    @include TextInputBase.borderColor(ColorTokens.$border);
+  }
+
+  #autogrow_textarea_with_character_count_character_count {
+    color: ColorTokens.$text-disabled;
+  }
+}

@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const ChartAddIcon: IconType = defineIcon("ChartAddIcon", "M32,30v-2h-2V17c0-1.1-0.9-2-2-2h-3c-1.1,0-2,0.9-2,2v11h-3V12c0-1.1-0.9-2-2-2h-3c-1.1,0-2,0.9-2,2v16h-3V6c0-1.1-0.9-2-2-2H5C3.9,4,3,4.9,3,6v22H1v2H32z M5,28V6l3,0v22H5z M15,28V12l3,0v16H15z M25,28V17l3,0v11H25z M28,2c0-0.6-0.4-1-1-1s-1,0.4-1,1v3h-3c-0.6,0-1,0.4-1,1s0.4,1,1,1h3v3c0,0.6,0.4,1,1,1s1-0.4,1-1V7h3c0.6,0,1-0.4,1-1s-0.4-1-1-1h-3V2z");

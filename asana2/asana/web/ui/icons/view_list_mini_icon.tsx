@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const ViewListMiniIcon: MiniIconType = defineMiniIcon("ViewListMiniIcon", "M8 5v2c0 1.654-1.346 3-3 3H3c-1.654 0-3-1.346-3-3V5c0-1.654 1.346-3 3-3h2c1.654 0 3 1.346 3 3Zm-3 9H3c-1.654 0-3 1.346-3 3v2c0 1.654 1.346 3 3 3h2c1.654 0 3-1.346 3-3v-2c0-1.654-1.346-3-3-3Zm17.5-9h-11a1.5 1.5 0 1 0 0 3h11a1.5 1.5 0 1 0 0-3Zm0 12h-11a1.5 1.5 0 1 0 0 3h11a1.5 1.5 0 1 0 0-3Z");

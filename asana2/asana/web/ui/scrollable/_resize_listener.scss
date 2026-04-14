@@ -1,0 +1,31 @@
+.ResizeListener,
+.ResizeListener-expand,
+.ResizeListener-shrink {
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+  top: 0;
+  
+  visibility: hidden;
+}
+
+.ResizeListener-expandChild,
+.ResizeListener-shrinkChild {
+  left: 0;
+  position: absolute;
+  top: 0;
+}
+
+.ResizeListener-expandChild {
+  
+  height: 99999px;
+  width: 99999px;
+}
+
+.ResizeListener-shrinkChild {
+  height: 200%;
+  width: 200%;
+}

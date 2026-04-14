@@ -1,0 +1,34 @@
+@use "asana/web/ui/scss/tokens/design_token_theme_selectors" as DesignTokenThemeSelectors;
+
+$outlineWidth: 2px;
+
+.HighlightSol {
+  @include DesignTokenThemeSelectors.whenSunlightEnabled {
+    &.HighlightSol--core {
+      
+      outline: $outlineWidth solid #ffd700 !important;
+      
+      outline-offset: -1 * $outlineWidth !important;
+    }
+  }
+
+  @include DesignTokenThemeSelectors.whenBlacklightEnabled {
+    &.HighlightSol--deprecated {
+      
+      outline: $outlineWidth solid red !important;
+      
+      outline-offset: -1 * $outlineWidth !important;
+    }
+  }
+
+  @include DesignTokenThemeSelectors.whenPurplelightEnabled {
+    
+    
+    &.HighlightSol--buildingBlock:not(.HighlightSol--core) {
+      
+      outline: $outlineWidth solid rebeccapurple !important;
+      
+      outline-offset: -1 * $outlineWidth !important;
+    }
+  }
+}

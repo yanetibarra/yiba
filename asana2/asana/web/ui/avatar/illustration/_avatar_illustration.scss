@@ -1,0 +1,116 @@
+@use "asana/web/ui/avatar/constants/avatar_constants" as AvatarConstants;
+@use "asana/web/ui/scss/tokens/color/avatar_illustration/avatar_illustration_color_tokens" as
+  AvatarIllustrationColorTokens;
+@use "sass:list";
+@use "sass:map";
+
+@mixin _size($diameter) {
+  &.AvatarIllustration {
+    height: $diameter;
+    width: $diameter;
+  }
+}
+
+@mixin _applyTheme($theme) {
+  $expectedThemeKeys: ("background", "fill");
+  @each $key, $value in $theme {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @if (map.has-key($theme, "background")) {
+    &.AvatarIllustration {
+      background-color: map.get($theme, "background");
+    }
+  }
+
+  @if (map.has-key($theme, "fill")) {
+    & .AvatarIllustration-iconForeground {
+      fill: map.get($theme, "fill");
+      stroke: map.get($theme, "fill");
+    }
+  }
+}
+
+.AvatarIllustration {
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.AvatarIllustration--sizeXsmall {
+  @include _size(AvatarConstants.$diameterXSmall);
+}
+
+.AvatarIllustration--sizeSmall {
+  @include _size(AvatarConstants.$diameterSmall);
+}
+
+.AvatarIllustration--sizeMedium {
+  @include _size(AvatarConstants.$diameterMedium);
+}
+
+.AvatarIllustration--sizeLarge {
+  @include _size(AvatarConstants.$diameterLarge);
+}
+
+.AvatarIllustration--sizeXlarge {
+  @include _size(AvatarConstants.$diameterXLarge);
+}
+
+.AvatarIllustration--sizeHuge {
+  @include _size(AvatarConstants.$diameterHuge);
+}
+
+.AvatarIllustration--sizeMega {
+  @include _size(AvatarConstants.$diameterMega);
+}
+
+.AvatarIllustration--sizeXmega {
+  @include _size(AvatarConstants.$diameterXMega);
+}
+
+.AvatarIllustration--colorBlue {
+  @include _applyTheme(
+    (
+      background: AvatarIllustrationColorTokens.$avatar-illustration-blue-background,
+      fill: AvatarIllustrationColorTokens.$avatar-illustration-blue-foreground,
+    )
+  );
+}
+
+.AvatarIllustration--colorPurple {
+  @include _applyTheme(
+    (
+      background: AvatarIllustrationColorTokens.$avatar-illustration-purple-background,
+      fill: AvatarIllustrationColorTokens.$avatar-illustration-purple-foreground,
+    )
+  );
+}
+
+.AvatarIllustration--colorGray {
+  @include _applyTheme(
+    (
+      background: AvatarIllustrationColorTokens.$avatar-illustration-gray-background,
+      fill: AvatarIllustrationColorTokens.$avatar-illustration-gray-foreground,
+    )
+  );
+}
+
+.AvatarIllustration--colorGreen {
+  @include _applyTheme(
+    (
+      background: AvatarIllustrationColorTokens.$avatar-illustration-green-background,
+      fill: AvatarIllustrationColorTokens.$avatar-illustration-green-foreground,
+    )
+  );
+}
+
+.AvatarIllustration--colorOrange {
+  @include _applyTheme(
+    (
+      background: AvatarIllustrationColorTokens.$avatar-illustration-orange-background,
+      fill: AvatarIllustrationColorTokens.$avatar-illustration-orange-foreground,
+    )
+  );
+}

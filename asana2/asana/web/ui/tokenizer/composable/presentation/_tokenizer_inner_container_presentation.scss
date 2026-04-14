@@ -1,0 +1,13 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/forms/text_input/text_input" as TextInput;
+@use "asana/web/ui/forms/text_input/sized_text_input" as SizedTextInput;
+@use "asana/web/ui/tokenizer/composable/presentation/tokenizer_constants" as TokenizerConstants;
+
+$minHeight: SizedTextInput.$mediumHeight;
+$verticalSpacing: ($minHeight - (TokenizerConstants.$itemHeight + 2 * TextInput.$borderWidth)) * 0.5;
+$horizontalSpacing: SpacingTokens.$spacing-4 - TextInput.$borderWidth;
+
+.TokenizerInnerContainerPresentation {
+  overflow: hidden;
+  padding: $verticalSpacing $horizontalSpacing;
+}

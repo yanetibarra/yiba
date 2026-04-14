@@ -1,0 +1,73 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+
+$smallSize: SizingTokens.$sizing-12;
+$mediumSize: SizingTokens.$sizing-24;
+$trackStroke: ColorTokens.$border;
+$indeterminateSpinnerStroke: ColorTokens.$border-hover;
+$determinateSpinnerStroke: ColorTokens.$success-background-strong;
+
+@mixin applyTheme($spinnerColor: $indeterminateSpinnerStroke, $trackColor: $trackStroke) {
+  &.CircularLoadingIndicatorPresentation {
+    @include _applyTheme($spinnerColor, $trackColor);
+  }
+}
+
+@mixin _applyTheme($spinnerColor: $indeterminateSpinnerStroke, $trackColor: $trackStroke) {
+  .CircularLoadingIndicatorPresentation-track {
+    stroke: $trackColor;
+  }
+  .CircularLoadingIndicatorPresentation-spinnerCircle {
+    stroke: $spinnerColor;
+  }
+}
+
+@mixin spacingNone {
+  &.CircularLoadingIndicatorPresentation {
+    margin: 0 auto;
+  }
+}
+
+.CircularLoadingIndicatorPresentation {
+  @include _applyTheme($indeterminateSpinnerStroke, $trackStroke);
+  animation: Animations-fadeIn 0.5s linear;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+
+  &.CircularLoadingIndicatorPresentation--small {
+    height: $smallSize;
+    width: $smallSize;
+  }
+
+  &.CircularLoadingIndicatorPresentation--medium {
+    height: $mediumSize;
+    margin: SpacingTokens.$spacing-4 auto;
+    width: $mediumSize;
+  }
+
+  
+  &.CircularLoadingIndicatorPresentation--determinate {
+    @include _applyTheme($determinateSpinnerStroke, $trackStroke);
+  }
+}
+
+.CircularLoadingIndicatorPresentation-track {
+  fill: none;
+  position: absolute;
+}
+
+.CircularLoadingIndicatorPresentation-spinner {
+  fill: none;
+  position: absolute;
+  transform-origin: center;
+}
+
+.CircularLoadingIndicatorPresentation-spinnerCircle {
+  stroke-dashoffset: 0;
+}
+
+.CircularLoadingIndicatorPresentation-spinnerCircle--rounded {
+  stroke-linecap: round;
+}

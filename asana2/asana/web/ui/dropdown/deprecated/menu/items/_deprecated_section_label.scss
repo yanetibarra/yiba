@@ -1,0 +1,17 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/dropdown/deprecated/menu/items/deprecated_static_menu_item_base" as
+  DeprecatedStaticMenuItemBase;
+
+.MenuSectionLabel {
+  margin-bottom: SpacingTokens.$spacing-4;
+  padding: SpacingTokens.$spacing-8 SpacingTokens.$spacing-12 0;
+
+  .Menu--select & {
+    padding-left: DeprecatedStaticMenuItemBase.$selectStylePadding;
+  }
+}
+
+.MenuSectionLabel--select {
+  padding-left: DeprecatedStaticMenuItemBase.$selectStylePadding;
+}
+

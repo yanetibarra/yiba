@@ -1,0 +1,31 @@
+import type * as ObjectHierarchyModel from "luna/tools/data_model_types/object_hierarchy_model";
+import type { ObjectId } from "luna/tools/data_model_types/object_id_generic";
+import type * as TypeRecord from "luna/tools/data_model_types/type_record";
+export type { DbObjectPropertyValue, ComputedObjectPropertyValue, IObjectId, PropertyValue, } from "luna/tools/data_model_types/type_record";
+export type ObjectModel = ObjectHierarchyModel.ObjectHierarchyModel & {
+    Types: Record<string, TypeRecord.TypeRecord>;
+    Records: Record<string, Record<string, any>>;
+};
+export type Types<M extends ObjectModel> = ObjectHierarchyModel.Types<M>;
+export type DbObjectTypes<M extends ObjectModel> = ObjectHierarchyModel.DbObjectTypes<M>;
+export type ComputedObjectTypes<M extends ObjectModel> = ObjectHierarchyModel.ComputedObjectTypes<M>;
+export type UnionTypes<M extends ObjectModel> = ObjectHierarchyModel.UnionTypes<M>;
+export type AllObjectTypes<M extends ObjectModel> = ObjectHierarchyModel.AllObjectTypes<M>;
+export type AllTypes<M extends ObjectModel> = ObjectHierarchyModel.AllTypes<M>;
+export type Supertypes<ModelT extends ObjectModel, TypeT extends AllObjectTypes<ModelT>> = ObjectHierarchyModel.Supertypes<ModelT, TypeT>;
+export type Subtypes<ModelT extends ObjectModel, TypeT extends keyof ModelT["Types"]> = ObjectHierarchyModel.Subtypes<ModelT, TypeT>;
+export type ConcreteSubtypes<ModelT extends ObjectModel, TypeT extends keyof ModelT["Types"]> = ObjectHierarchyModel.ConcreteSubtypes<ModelT, TypeT>;
+type TypeRecordFromModel<ModelT extends ObjectModel, TypeT extends AllObjectTypes<ModelT>> = ModelT["Types"][TypeT];
+export type ScalarPropertyMap<M extends ObjectModel, ObjType extends AllObjectTypes<M>> = TypeRecord.ScalarPropertyMap<TypeRecordFromModel<M, ObjType>>;
+export type ScalarProperties<M extends ObjectModel, ObjType extends AllObjectTypes<M>> = TypeRecord.ScalarPropertyName<TypeRecordFromModel<M, ObjType>>;
+export type ScalarPropertyType<M extends ObjectModel, ObjType extends AllObjectTypes<M>, PropertyName extends ScalarProperties<M, ObjType>> = TypeRecord.ScalarPropertyType<TypeRecordFromModel<M, ObjType>, PropertyName>;
+export type ListProperties<M extends ObjectModel, ObjType extends AllObjectTypes<M>> = TypeRecord.ListPropertyName<TypeRecordFromModel<M, ObjType>>;
+export type ListElementType<M extends ObjectModel, ObjType extends AllObjectTypes<M>, PropertyName extends ListProperties<M, ObjType>> = TypeRecord.ListElementType<TypeRecordFromModel<M, ObjType>, PropertyName>;
+export type AllProperties<M extends ObjectModel, ObjType extends AllObjectTypes<M>> = ScalarProperties<M, ObjType> | ListProperties<M, ObjType>;
+export type ScvNamesForObject<M extends ObjectModel, T extends AllObjectTypes<M>> = TypeRecord.ScvPropertyName<TypeRecordFromModel<M, T>>;
+export type ScvPropertyType<M extends ObjectModel, T extends AllObjectTypes<M>, ScvName extends ScvNamesForObject<M, T>> = TypeRecord.ScvPropertyType<TypeRecordFromModel<M, T>, ScvName>;
+export type ScvParametersType<M extends ObjectModel, T extends AllObjectTypes<M>, ScvName extends ScvNamesForObject<M, T>> = TypeRecord.ScvParametersType<TypeRecordFromModel<M, T>, ScvName>;
+export type ObjectRecord<M extends ObjectModel, T extends AllObjectTypes<M> = AllObjectTypes<M>> = M["Records"][T] & {
+    id: ObjectId<T>;
+    typeName: T;
+};

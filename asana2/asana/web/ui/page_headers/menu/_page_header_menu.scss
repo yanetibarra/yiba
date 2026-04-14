@@ -1,0 +1,13 @@
+@use "asana/web/ui/menus/menu/menu" as Menu;
+
+@mixin maxHeight($maxHeight) {
+  &.PageHeaderMenu-menu {
+    @include Menu.maxHeight($maxHeight);
+  }
+}
+
+@mixin maxWidth($maxWidth) {
+  &.PageHeaderMenu-menu {
+    @include Menu.maxWidth($maxWidth);
+  }
+}

@@ -1,0 +1,59 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/icons/icon" as Icon;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "sass:list";
+@use "sass:map";
+
+$defaultFillStates: (
+  default: ColorTokens.$icon,
+  highlighted: ColorTokens.$icon-active,
+);
+
+@mixin iconFill($fillStates) {
+  $expectedFillStates: ("default", "highlighted");
+  @each $key, $value in $fillStates {
+    @if not list.index($expectedFillStates, $key) {
+      @error "Error! Invalid SCSS fill state key found: #{$key}. Valid & required fill states are: #{$expectedFillStates}";
+    }
+  }
+
+  &.DeprecatedSelectItemStructure {
+    @if (map.has-key($fillStates, "default")) {
+      fill: map.get($fillStates, "default");
+    } @else {
+      @error "Error! A required key of 'default' was not provided";
+    }
+
+    &.DeprecatedSelectItemStructure--isHighlighted {
+      @if (map.has-key($fillStates, "highlighted")) {
+        fill: map.get($fillStates, "highlighted");
+      } @else {
+        @error "Error! A required key of 'highlighted' was not provided";
+      }
+    }
+  }
+}
+
+.DeprecatedSelectItemStructure {
+  
+  @include iconFill($defaultFillStates);
+  align-items: start;
+  display: grid;
+  flex: 1;
+  gap: 0 SpacingTokens.$spacing-8;
+  grid-template-areas: "icon label";
+  grid-template-columns: Icon.$m auto;
+  grid-template-rows: auto min-content;
+  min-width: 1px;
+}
+
+.DeprecatedSelectItemStructure-icon {
+  display: flex;
+  grid-area: icon;
+  justify-content: center;
+  padding-top: SpacingTokens.$spacing-4;
+}
+
+.DeprecatedSelectItemStructure-label {
+  grid-area: label;
+}

@@ -1,0 +1,205 @@
+@use "asana/web/ui/scss/tokens/spacing/globule_spacing_tokens" as GlobuleSpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/globule_sizing_tokens" as GlobuleSizingTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+
+$smallHeight: SizingTokens.$sizing-20;
+$smallBorderRadius: GlobuleSizingTokens.$globule-border-radius-medium;
+$smallHPadding: GlobuleSpacingTokens.$globule-padding-small;
+$smallLineHeight: $smallHeight;
+$smallFontSize: Variables.$fontSize-small;
+
+$mediumHeight: SizingTokens.$sizing-24;
+$mediumBorderRadius: GlobuleSizingTokens.$globule-border-radius;
+$mediumHPadding: GlobuleSpacingTokens.$globule-padding-small;
+$mediumLineHeight: $mediumHeight;
+$mediumFontSize: Variables.$fontSize-base;
+
+$borderWidth: 1px;
+
+$defaultThemeAllowedKeys: ("background", "border", "color", "fill");
+$hoverThemeAllowedKeys: $defaultThemeAllowedKeys;
+$focusThemeAllowedKeys: list.join($defaultThemeAllowedKeys, ("outline", "innerOutline"));
+$selectedThemeAllowedKeys: $focusThemeAllowedKeys;
+
+$fallbackFocusTheme: (
+  outline: A11yColorTokens.$a11y-selected-border-active,
+  innerOutline: ColorTokens.$background-weak,
+);
+
+@mixin applyThemes($themes) {
+  $expectedThemeKeys: ("default", "hover", "focus", "selected");
+
+  @each $key, $value in $themes {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @if (map.has-key($themes, "default")) {
+    @include _defaultTheme(map.get($themes, "default"));
+  } @else {
+    @error "Must include a default theme";
+  }
+
+  @if (map.has-key($themes, "hover")) {
+    @include _hoverTheme(map.get($themes, "hover"));
+  }
+
+  @if (map.has-key($themes, "selected")) {
+    @include _selectedTheme(map.get($themes, "selected"));
+  }
+
+  @if (map.has-key($themes, "focus")) {
+    @include _focusTheme(map.get($themes, "focus"));
+  } @else {
+    @include _focusTheme($fallbackFocusTheme);
+  }
+}
+
+@mixin _validateTheme($theme, $expectedThemeKeys) {
+  @each $key, $value in $theme {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+}
+
+@mixin _defaultTheme($theme) {
+  @include _validateTheme($theme, $defaultThemeAllowedKeys);
+
+  &.PillThemeablePresentation {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin _hoverTheme($theme) {
+  @include _validateTheme($theme, $hoverThemeAllowedKeys);
+
+  cursor: pointer;
+
+  &.PillThemeablePresentation:hover {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin _selectedTheme($theme) {
+  @include _validateTheme($theme, $selectedThemeAllowedKeys);
+
+  &.PillThemeablePresentation--selected {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin _focusTheme($theme) {
+  @include _validateTheme($theme, $focusThemeAllowedKeys);
+
+  &.PillThemeablePresentation:focus-visible {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin _applyTheme($theme) {
+  @if (map.has-key($theme, "background")) {
+    background-color: map.get($theme, "background");
+  }
+
+  @if (map.has-key($theme, "color")) {
+    color: map.get($theme, "color");
+  }
+
+  @if (map.has-key($theme, "fill")) {
+    fill: map.get($theme, "fill");
+  } @else if (map.has-key($theme, "color")) {
+    fill: map.get($theme, "color");
+  }
+
+  @if (map.has-key($theme, "border")) {
+    border-color: map.get($theme, "border");
+    border-width: $borderWidth;
+  }
+
+  @if (map.has-key($theme, "outline")) {
+    @if (map.has-key($theme, "innerOutline")) {
+      box-shadow: FocusStyle.A11y-focusBoxShadow(
+        (
+          color: map.get($theme, "outline"),
+          innerColor: map.get($theme, "innerOutline"),
+        )
+      );
+    } @else {
+      box-shadow: FocusStyle.A11y-focusBoxShadow(
+        (
+          color: map.get($theme, "outline"),
+        )
+      );
+    }
+  }
+}
+
+@mixin paddingStart($padding) {
+  &.PillThemeablePresentation {
+    padding-left: $padding;
+  }
+}
+
+@mixin paddingEnd($padding) {
+  &.PillThemeablePresentation {
+    padding-right: $padding;
+  }
+}
+
+@mixin borderStyle($borderStyle) {
+  &.PillThemeablePresentation {
+    border-style: $borderStyle;
+  }
+}
+
+.PillThemeablePresentation {
+  
+  
+  border-style: solid;
+  
+  
+  border-width: 0;
+  box-sizing: border-box;
+  font-weight: Variables.$fontWeight-normal;
+  min-width: 0;
+  outline: none;
+  transition-duration: Variables.$timing-xs;
+  transition-property: background, border-color, fill;
+
+  &.PillThemeablePresentation--playgroundBorderRadiusSharp {
+    border-radius: 2px;
+  }
+
+  &.PillThemeablePresentation--small {
+    border-radius: $smallBorderRadius;
+    font-size: $smallFontSize;
+    height: $smallHeight;
+    line-height: $smallLineHeight;
+    padding: 0 $smallHPadding;
+
+    &.PillThemeablePresentation--playgroundBorderRadiusSoft {
+      border-radius: math.div($smallHeight, 2);
+    }
+  }
+
+  &.PillThemeablePresentation--medium {
+    border-radius: $mediumBorderRadius;
+    font-size: $mediumFontSize;
+    height: $mediumHeight;
+    line-height: $mediumLineHeight;
+    padding: 0 $mediumHPadding;
+
+    &.PillThemeablePresentation--playgroundBorderRadiusSoft {
+      border-radius: math.div($mediumHeight, 2);
+    }
+  }
+}

@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const MegaphoneIcon: IconType = defineIcon("MegaphoneIcon", "M31.584.189a1.004 1.004 0 0 0-.901-.138L12.837 6H4c-2.206 0-4 1.794-4 4v8c0 2.206 1.794 4 4 4h.218l2.395 8.54A2.006 2.006 0 0 0 8.539 32h3.462c1.103 0 2-.897 2-2v-7.612l16.684 5.561A.998.998 0 0 0 32.001 27V1a1 1 0 0 0-.415-.811h-.002ZM11.999 30H8.537l-2.243-8H12v8Zm0-10h-8c-1.103 0-2-.897-2-2v-8c0-1.103.897-2 2-2h8v12Zm18 5.613-16-5.333V7.721l16-5.333v23.226-.001Z");

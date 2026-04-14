@@ -1,0 +1,27 @@
+import { defineEnhancedIcon, type EnhancedIconComponent, } from "asana/web/ui/icons/enhanced_icons/enhanced_icon";
+export const SpreadsheetEnhancedIcon: EnhancedIconComponent = defineEnhancedIcon({
+    small: {
+        weakPaths: [
+            "M20 5.5H18.5V11.5H13V13H18.5V16.5H13V18H18.5V21.5H13V23H18.5V26.5H20V23H26.5V21.5H20V18H26.5V16.5H20V13H26.5V11.5H20V5.5Z",
+        ],
+        strongPaths: [
+            "M9 4C6.239 4 4 6.239 4 9V23C4 25.761 6.239 28 9 28H23C25.761 28 28 25.761 28 23V9C28 6.239 25.761 4 23 4H9ZM26.5 11.5V23C26.5 24.93 24.93 26.5 23 26.5H13V5.5H23C24.93 5.5 26.5 7.07 26.5 9V11.5Z",
+        ],
+    },
+    medium: {
+        weakPaths: [
+            "M30 8H28V16H19V18H28V24H19V26H28V32H19V34H28V40H30V34H40V32H30V26H40V24H30V18H40V16H30V8Z",
+        ],
+        strongPaths: [
+            "M13.55 6C9.38 6 6 9.38005 6 13.55V34.45C6 38.6199 9.38 42 13.55 42H34.45C38.62 42 42 38.6199 42 34.45V13.55C42 9.38005 38.62 6 34.45 6H13.55ZM40 16V34.45C40 37.51 37.51 40 34.45 40H19V8H34.45C37.51 8 40 10.49 40 13.55V16Z",
+        ],
+    },
+    large: {
+        weakPaths: [
+            "M40 10H38V23H25V25H38V33H25V35H38V43H25V45H38V54H40V45H54V43H40V35H54V33H40V25H54V23H40V10Z",
+        ],
+        strongPaths: [
+            "M46 56C51.523 56 56 51.523 56 46V18C56 12.477 51.523 8 46 8H18C12.477 8 8 12.477 8 18V46C8 51.523 12.477 56 18 56H46ZM54 23V46C54 50.411 50.411 54 46 54H25V10H46C50.411 10 54 13.589 54 18V23Z",
+        ],
+    },
+}, "SpreadsheetEnhancedIcon");

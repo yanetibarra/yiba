@@ -1,0 +1,37 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/avatar/constants/avatar_constants" as AvatarConstants;
+
+$diameterSmall: AvatarConstants.$diameterXSmall;
+$diameterMedium: AvatarConstants.$diameterSmall;
+$diameterLarge: AvatarConstants.$diameterMedium;
+
+$borderRadius: BorderRadiusTokens.$small 0 0 BorderRadiusTokens.$small;
+
+@mixin size($diameter) {
+  height: $diameter;
+  min-width: $diameter;
+  width: $diameter;
+}
+
+.AsanaPillAvatarPhoto {
+  background-color: ColorTokens.$logo-background-weak;
+  border-radius: $borderRadius;
+  box-sizing: border-box;
+}
+
+.AsanaPillAvatarPhoto-icon {
+  fill: ColorTokens.$logo-icon;
+}
+
+.AsanaPillAvatarPhoto--small {
+  @include size($diameterSmall);
+}
+
+.AsanaPillAvatarPhoto--medium {
+  @include size($diameterMedium);
+}
+
+.AsanaPillAvatarPhoto--large {
+  @include size($diameterLarge);
+}

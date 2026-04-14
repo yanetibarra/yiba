@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const ClockMiniIcon: MiniIconType = defineMiniIcon("ClockMiniIcon", "M18 13a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V7a1 1 0 0 1 2 0v5h5a1 1 0 0 1 1 1Zm6-1c0 6.617-5.384 12-12 12-6.618 0-12-5.383-12-12S5.381 0 12 0c6.616 0 12 5.383 12 12Zm-2 0c0-5.514-4.487-10-10-10C6.484 2 2 6.486 2 12s4.485 10 10 10c5.513 0 10-4.486 10-10Z");

@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const LockMiniIcon: MiniIconType = defineMiniIcon("LockMiniIcon", "M18.999 8h-1V6c0-3.309-2.691-6-6-6s-6 2.691-6 6v2h-1c-1.654 0-3 1.346-3 3v8c0 1.654 1.346 3 3 3h14c1.654 0 3-1.346 3-3v-8c0-1.654-1.346-3-3-3Zm-11-2c0-2.206 1.794-4 4-4s4 1.794 4 4v2h-8V6Zm12 13c0 .551-.448 1-1 1h-14c-.552 0-1-.449-1-1v-8c0-.551.448-1 1-1h14c.552 0 1 .449 1 1v8Z");

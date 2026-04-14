@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const ThumbsDownFillMiniIcon: MiniIconType = defineMiniIcon("ThumbsDownFillMiniIcon", "M15 2a1 1 0 0 1 1 1v12.793c0 .157-.037.311-.107.451l-2.912 5.77c-.561 1.201-1.57 1.939-2.604 1.939-.155 0-.312-.017-.468-.051C9.462 23.803 8 23.278 8 20.695V16H3.5C2.135 16 .865 15.192.28 13.855c-.285-.652-.328-1.387-.211-2.089l1.214-7.26A3.002 3.002 0 0 1 4.243 2H15Zm6.5 0H19a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2.5a2.5 2.5 0 0 0 2.5-2.5v-9A2.5 2.5 0 0 0 21.5 2Z");

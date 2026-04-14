@@ -1,0 +1,34 @@
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/banner/deprecated_message_banner" as DeprecatedMessageBanner;
+@use "asana/web/ui/modal/modal_scaffold/modal_variables" as ModalVariables;
+
+.ModalMessageBanner {
+  padding-left: 0;
+  padding-right: 0;
+
+  &.ModalMessageBanner--sizeSmall {
+    @include DeprecatedMessageBanner.hPaddingOverride(ModalVariables.$smallHorizontalPadding);
+  }
+
+  &.ModalMessageBanner--sizeMedium {
+    @include DeprecatedMessageBanner.hPaddingOverride(ModalVariables.$mediumHorizontalPadding);
+  }
+
+  &.ModalMessageBanner--sizeLarge {
+    @include DeprecatedMessageBanner.hPaddingOverride(ModalVariables.$largeHorizontalPadding);
+  }
+
+  &.ModalMessageBanner--sizeXlarge {
+    @include DeprecatedMessageBanner.hPaddingOverride(ModalVariables.$xlargeHorizontalPadding);
+  }
+
+  &.ModalMessageBanner--inHeaderlessModal {
+    @include DeprecatedMessageBanner.vPaddingOverride(
+      SpacingTokens.$spacing-12,
+      SpacingTokens.$spacing-12
+    );
+
+    border-radius: BorderRadiusTokens.$small;
+  }
+}

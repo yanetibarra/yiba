@@ -1,0 +1,43 @@
+@use "luna-ui/src/components/placeholders/placeholder_variables" as PlaceholderVariables;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+
+.LoadingAvatarThemeablePresentation {
+  &.LoadingAvatarThemeablePresentation--size16 {
+    height: SizingTokens.$sizing-16;
+    width: SizingTokens.$sizing-16;
+  }
+  &.LoadingAvatarThemeablePresentation--size20 {
+    height: SizingTokens.$sizing-20;
+    width: SizingTokens.$sizing-20;
+  }
+  &.LoadingAvatarThemeablePresentation--size24 {
+    height: SizingTokens.$sizing-24;
+    width: SizingTokens.$sizing-24;
+  }
+  &.LoadingAvatarThemeablePresentation--size28 {
+    height: SizingTokens.$sizing-28;
+    width: SizingTokens.$sizing-28;
+  }
+  &.LoadingAvatarThemeablePresentation--size36 {
+    height: SizingTokens.$sizing-36;
+    width: SizingTokens.$sizing-36;
+  }
+  &.LoadingAvatarThemeablePresentation--size48 {
+    height: SizingTokens.$sizing-48;
+    width: SizingTokens.$sizing-48;
+  }
+  &.LoadingAvatarThemeablePresentation--size120 {
+    height: SizingTokens.$sizing-120;
+    width: SizingTokens.$sizing-120;
+  }
+}
+
+.LoadingAvatarThemeablePresentation-svg {
+  display: block;
+}
+
+.LoadingAvatarThemeablePresentation-loadingIndicator {
+  @include PlaceholderVariables.PlaceholderShimmering;
+  height: 100%;
+  width: 100%;
+}

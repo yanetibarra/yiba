@@ -1,0 +1,7 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+
+$width: SizingTokens.$sizing-640;
+
+.DeprecatedEmptyState {
+  max-width: $width;
+}

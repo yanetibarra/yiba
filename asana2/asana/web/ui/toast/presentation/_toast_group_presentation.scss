@@ -1,0 +1,55 @@
+@use "asana/web/ui/colors/sentiment_helpers" as SentimentHelpers;
+@use "asana/web/ui/toast/presentation/toast_themeable_presentation" as ToastThemeablePresentation;
+@use "asana/web/ui/scss/text" as Text;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "sass:map";
+
+@mixin colorStyle($sentiment) {
+  $theme: (
+    background: SentimentHelpers.sentimentValue($sentiment, "background"),
+  );
+
+  &.ToastGroupPresentation--color#{SentimentHelpers.classNameForSentiment($sentiment)} {
+    @include ToastThemeablePresentation.applyTheme($theme);
+  }
+}
+
+.ToastGroupPresentation {
+  @each $sentiment in SentimentHelpers.$sentiments {
+    @include colorStyle($sentiment);
+  }
+
+  @include ToastThemeablePresentation.padding(0);
+}
+
+.ToastGroupPresentation-header {
+  padding: ToastThemeablePresentation.$padding;
+
+  &.ToastGroupPresentation-header--expanded {
+    border-bottom: 1px solid ColorTokens.$border;
+  }
+}
+
+$toastGroupMessageItem: calc(map.get(Text.$body, "line-height") + SpacingTokens.$spacing-16);
+
+$toastGroupMessageContainerHeight: $toastGroupMessageItem * 3.5;
+
+.ToastGroupPresentation-messageContainer {
+  max-height: 0;
+  min-height: 0;
+
+  &.ToastGroupPresentation-messageContainer--expanded {
+    max-height: $toastGroupMessageContainerHeight;
+    transition: max-height 300ms;
+  }
+
+  &.ToastGroupPresentation-messageContainer--collapsed {
+    transition: max-height 300ms;
+  }
+}
+
+.ToastGroupPresentation-messages {
+  list-style: none;
+  padding: SpacingTokens.$spacing-8 0;
+}

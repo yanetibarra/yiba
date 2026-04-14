@@ -1,0 +1,11 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/menus/presentation/menu_presentation" as MenuPresentation;
+
+$vMargin: MenuPresentation.$vPadding;
+$borderWidth: 1px;
+
+.MenuSeparator {
+  border: $borderWidth solid ColorTokens.$border;
+  border-bottom: 0;
+  margin: $vMargin 0;
+}

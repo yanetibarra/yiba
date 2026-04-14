@@ -1,0 +1,82 @@
+@use "asana/web/ui/buttons/presentation/button_themeable_presentation" as
+  ButtonThemeablePresentation;
+
+@mixin applyThemes($themes) {
+  @include ButtonThemeablePresentation.applyThemes($themes);
+}
+
+@mixin borderless {
+  @include ButtonThemeablePresentation.borderless;
+}
+
+@mixin borderRadius($borderRadius) {
+  @include ButtonThemeablePresentation.borderRadius($borderRadius);
+}
+
+@mixin smallFontSize($fontSize) {
+  @include ButtonThemeablePresentation.smallFontSize($fontSize);
+}
+
+@mixin mediumFontSize($fontSize) {
+  @include ButtonThemeablePresentation.mediumFontSize($fontSize);
+}
+
+@mixin largeFontSize($fontSize) {
+  @include ButtonThemeablePresentation.largeFontSize($fontSize);
+}
+
+@mixin xlargeFontSize($fontSize) {
+  @include ButtonThemeablePresentation.xlargeFontSize($fontSize);
+}
+
+@mixin smallHPadding($hPadding) {
+  @include ButtonThemeablePresentation.smallHPadding($hPadding);
+}
+
+@mixin mediumHPadding($hPadding) {
+  @include ButtonThemeablePresentation.mediumHPadding($hPadding);
+}
+
+@mixin largeHPadding($hPadding) {
+  @include ButtonThemeablePresentation.largeHPadding($hPadding);
+}
+
+@mixin xlargeHPadding($hPadding) {
+  @include ButtonThemeablePresentation.xlargeHPadding($hPadding);
+}
+
+@mixin smallPadding($padding) {
+  @include ButtonThemeablePresentation.smallPadding($padding);
+}
+
+@mixin mediumPadding($padding) {
+  @include ButtonThemeablePresentation.mediumPadding($padding);
+}
+
+@mixin largePadding($padding) {
+  @include ButtonThemeablePresentation.largePadding($padding);
+}
+
+@mixin xlargePadding($padding) {
+  @include ButtonThemeablePresentation.xlargePadding($padding);
+}
+
+@mixin fontFamily($fontFamily) {
+  @include ButtonThemeablePresentation.fontFamily($fontFamily);
+}
+
+@mixin smallFontWeight($fontWeight) {
+  @include ButtonThemeablePresentation.smallFontWeight($fontWeight);
+}
+
+@mixin mediumFontWeight($fontWeight) {
+  @include ButtonThemeablePresentation.mediumFontWeight($fontWeight);
+}
+
+@mixin largeFontWeight($fontWeight) {
+  @include ButtonThemeablePresentation.largeFontWeight($fontWeight);
+}
+
+@mixin xlargeFontWeight($fontWeight) {
+  @include ButtonThemeablePresentation.xlargeFontWeight($fontWeight);
+}

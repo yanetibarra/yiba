@@ -1,0 +1,7 @@
+@use "asana/web/ui/page_headers/container/presentation/page_header_themeable_presentation" as
+  PageHeaderThemeablePresentation;
+
+.PageHeaderWithoutBorder {
+  @include PageHeaderThemeablePresentation.boxShadow(none);
+  @include PageHeaderThemeablePresentation.noMinHeight;
+}

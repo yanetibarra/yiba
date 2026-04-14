@@ -1,0 +1,47 @@
+$xs: 12px;
+$xl: 24px;
+
+$miniIcon: ".MiniIcon";
+
+#{$miniIcon} {
+  
+  
+  flex: 0 0 auto;
+  height: $xs;
+  width: $xs;
+
+  &.MiniIcon--small {
+    height: $xs;
+    width: $xs;
+  }
+
+  &.MiniIcon--large {
+    height: $xl;
+    width: $xl;
+  }
+}
+
+@mixin customSizeDeprecated($Icon-size) {
+  .MiniIcon {
+    height: $Icon-size;
+    width: $Icon-size;
+  }
+}
+
+@mixin verticalAlign($alignment) {
+  .MiniIcon {
+    vertical-align: $alignment;
+  }
+}
+
+@mixin marginRight($margin) {
+  .MiniIcon {
+    margin-right: $margin;
+  }
+}
+
+@mixin fill($fill) {
+  .MiniIcon {
+    fill: $fill;
+  }
+}

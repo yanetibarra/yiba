@@ -1,0 +1,34 @@
+@mixin whenNotFirstChildSquareLeft {
+  .ButtonGroup &.ButtonGroup-button--notFirst {
+    border-bottom-left-radius: 0;
+    border-top-left-radius: 0;
+  }
+}
+
+@mixin whenNotLastChildSquareRight {
+  .ButtonGroup &.ButtonGroup-button--notLast {
+    border-bottom-right-radius: 0;
+    border-top-right-radius: 0;
+  }
+}
+
+@mixin whenNotFirstChildSpacingLeft($spacing) {
+  .ButtonGroup &.ButtonGroup-button--notFirst {
+    margin-left: $spacing;
+  }
+}
+
+@mixin whenChildElevate {
+  .ButtonGroup &.ButtonGroup-button {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+@mixin whenActiveChildElevate {
+  .ButtonGroup &.ButtonGroup-button:focus-visible,
+  .ButtonGroup &.ButtonGroup-button:active {
+    position: relative;
+    z-index: 2;
+  }
+}

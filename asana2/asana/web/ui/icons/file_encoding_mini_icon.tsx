@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const FileEncodingMiniIcon: MiniIconType = defineMiniIcon("FileEncodingMiniIcon", "M8.147 6.41 3.457 12l4.69 5.59a1.5 1.5 0 0 1-2.299 1.928l-5.5-6.555a1.5 1.5 0 0 1 0-1.929l5.5-6.555a1.5 1.5 0 0 1 2.3 1.928v.003Zm15.5 4.626-5.5-6.555a1.5 1.5 0 0 0-2.299 1.928l4.691 5.59-4.69 5.59a1.5 1.5 0 0 0 2.298 1.928l5.5-6.555a1.5 1.5 0 0 0 0-1.929v.003Z");

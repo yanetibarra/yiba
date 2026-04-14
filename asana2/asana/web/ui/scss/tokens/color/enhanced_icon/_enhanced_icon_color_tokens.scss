@@ -1,0 +1,81 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    enhanced-icon-strong: (
+      light: #636261,
+      dark: #b2b0af,
+    ),
+    enhanced-icon-weak: (
+      light: #b2b0af,
+      dark: #636261,
+    ),
+    enhanced-icon-purple-strong: (
+      light: #4a3dcf,
+      dark: #a49bfa,
+    ),
+    enhanced-icon-purple-weak: (
+      light: #a49bfa,
+      dark: #4a3dcf,
+    ),
+    enhanced-icon-blue-strong: (
+      light: #1e61e6,
+      dark: #92b7ff,
+    ),
+    enhanced-icon-blue-weak: (
+      light: #92b7ff,
+      dark: #1e61e6,
+    ),
+    enhanced-icon-green-strong: (
+      light: #238b5c,
+      dark: #8ed4b4,
+    ),
+    enhanced-icon-green-weak: (
+      light: #8ed4b4,
+      dark: #238b5c,
+    ),
+    enhanced-icon-orange-strong: (
+      light: #e05827,
+      dark: #ffae90,
+    ),
+    enhanced-icon-orange-weak: (
+      light: #ffae90,
+      dark: #e05827,
+    ),
+    enhanced-icon-yellow-strong: (
+      light: #ea9e06,
+      dark: #ffc966,
+    ),
+    enhanced-icon-yellow-weak: (
+      light: #ffc966,
+      dark: #ea9e06,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$enhanced-icon-strong: ColorTokenHelpers.defineColorToken($tokens, enhanced-icon-strong);
+$enhanced-icon-weak: ColorTokenHelpers.defineColorToken($tokens, enhanced-icon-weak);
+$enhanced-icon-purple-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  enhanced-icon-purple-strong
+);
+$enhanced-icon-purple-weak: ColorTokenHelpers.defineColorToken($tokens, enhanced-icon-purple-weak);
+$enhanced-icon-blue-strong: ColorTokenHelpers.defineColorToken($tokens, enhanced-icon-blue-strong);
+$enhanced-icon-blue-weak: ColorTokenHelpers.defineColorToken($tokens, enhanced-icon-blue-weak);
+$enhanced-icon-green-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  enhanced-icon-green-strong
+);
+$enhanced-icon-green-weak: ColorTokenHelpers.defineColorToken($tokens, enhanced-icon-green-weak);
+$enhanced-icon-orange-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  enhanced-icon-orange-strong
+);
+$enhanced-icon-orange-weak: ColorTokenHelpers.defineColorToken($tokens, enhanced-icon-orange-weak);
+$enhanced-icon-yellow-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  enhanced-icon-yellow-strong
+);
+$enhanced-icon-yellow-weak: ColorTokenHelpers.defineColorToken($tokens, enhanced-icon-yellow-weak);
+

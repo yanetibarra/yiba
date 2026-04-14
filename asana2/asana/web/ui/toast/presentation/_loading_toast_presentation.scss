@@ -1,0 +1,27 @@
+@use "asana/web/ui/buttons/presentation/button_constants" as ButtonConstants;
+@use "asana/web/ui/colors/sentiment_helpers" as SentimentHelpers;
+@use "asana/web/ui/toast/presentation/toast_themeable_presentation" as ToastThemeablePresentation;
+@use "asana/web/ui/scss/text" as Text;
+@use "sass:math";
+
+$messageTopPadding: math.div(ButtonConstants.$heightMedium - map-get(Text.$body, "line-height"), 2);
+
+@mixin colorStyle($sentiment) {
+  $theme: (
+    background: SentimentHelpers.sentimentValue($sentiment, "background"),
+  );
+
+  &.LoadingToastPresentation--color#{SentimentHelpers.classNameForSentiment($sentiment)} {
+    @include ToastThemeablePresentation.applyTheme($theme);
+  }
+}
+
+.LoadingToastPresentation {
+  @each $sentiment in SentimentHelpers.$sentiments {
+    @include colorStyle($sentiment);
+  }
+}
+
+.LoadingToastPresentation-message {
+  padding-top: $messageTopPadding;
+}

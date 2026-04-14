@@ -1,0 +1,16 @@
+@use "asana/web/ui/modal/modal_scaffold/modal_variables" as ModalVariables;
+.ModalContent {
+  box-sizing: border-box;
+  &.ModalContent--sizeSmall {
+    padding: ModalVariables.$smallHorizontalPadding;
+  }
+  &.ModalContent--sizeMedium {
+    padding: ModalVariables.$smallHorizontalPadding ModalVariables.$mediumHorizontalPadding;
+  }
+  &.ModalContent--sizeLarge {
+    padding: ModalVariables.$smallHorizontalPadding ModalVariables.$largeHorizontalPadding;
+  }
+  &.ModalContent--sizeXlarge {
+    padding: ModalVariables.$xlargeHorizontalPadding;
+  }
+}

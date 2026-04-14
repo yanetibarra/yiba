@@ -1,0 +1,900 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    home-text-light-accent: (
+      light: #fff,
+      dark: #f2f3f4,
+    ),
+    home-text-dark-accent: (
+      light: #626364,
+      dark: #9ea0a2,
+    ),
+    home-text-dark-accent-strong: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    home-text-dark-accent-classic: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+    home-icon-light-accent: (
+      light: #fff,
+      dark: #f2f3f4,
+    ),
+    home-icon-dark-accent: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    home-icon-dark-accent-strong: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    home-icon-dark-accent-classic: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    home-background-light-accent: (
+      light: rgba(255, 255, 255, 0.12),
+      dark: rgba(255, 255, 255, 0.12),
+    ),
+    home-background-dark-accent: (
+      light: #f2f3f4,
+      dark: #252728,
+    ),
+    home-background-weak-light-accent: (
+      light: rgba(255, 255, 255, 0.12),
+      dark: rgba(255, 255, 255, 0.12),
+    ),
+    home-background-weak-dark-accent: (
+      light: rgba(117, 118, 119, 0.15),
+      dark: rgba(255, 255, 255, 0.11),
+    ),
+    home-border-light-accent: (
+      light: rgba(255, 255, 255, 0.5),
+      dark: rgba(255, 255, 255, 0.5),
+    ),
+    home-border-dark-accent: (
+      light: #e0e1e3,
+      dark: #404244,
+    ),
+    home-classic-header: (
+      light: #fff,
+      dark: #1e1f21,
+    ),
+    home-classic-background: (
+      light: #fff,
+      dark: #1e1f21,
+    ),
+    home-classic-foreground: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    home-classic-border: (
+      light: #e0e1e3,
+      dark: #404244,
+    ),
+    home-maroon-header: (
+      light: #5b073a,
+      dark: #2d1927,
+    ),
+    home-maroon-background: (
+      light: #5b073a,
+      dark: #5b073a,
+    ),
+    home-maroon-foreground: (
+      light: #fff,
+      dark: #f2f3f4,
+    ),
+    home-maroon-border: (
+      light: #5b073a,
+      dark: #5b073a,
+    ),
+    home-setup-background: (
+      light: #fff3f0,
+      dark: #4c190a,
+    ),
+    home-setup-background-hover: (
+      light: #ffede8,
+      dark: #662511,
+    ),
+    home-setup-background-active: (
+      light: #fce5de,
+      dark: #803119,
+    ),
+    home-orange-yellow-header: (
+      light: #e2a039,
+      dark: #4f3f27,
+    ),
+    home-orange-yellow-background: (
+      light: #e2a039,
+      dark: #e2a039,
+    ),
+    home-orange-yellow-foreground: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    home-orange-yellow-border: (
+      light: #e2a039,
+      dark: #e2a039,
+    ),
+    home-tutorial-background: (
+      light: #fff9f0,
+      dark: #4c330a,
+    ),
+    home-tutorial-background-hover: (
+      light: #fff5e5,
+      dark: #664611,
+    ),
+    home-tutorial-background-active: (
+      light: #fcf0dc,
+      dark: #805819,
+    ),
+    home-yellow-green-header: (
+      light: #aecf55,
+      dark: #424b2e,
+    ),
+    home-yellow-green-background: (
+      light: #aecf55,
+      dark: #aecf55,
+    ),
+    home-yellow-green-foreground: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    home-yellow-green-border: (
+      light: #aecf55,
+      dark: #aecf55,
+    ),
+    home-workflow-background: (
+      light: #ebfaf3,
+      dark: #062618,
+    ),
+    home-workflow-background-hover: (
+      light: #dff5eb,
+      dark: #0a3622,
+    ),
+    home-workflow-background-active: (
+      light: #d1ede0,
+      dark: #10422c,
+    ),
+    home-tips-and-tricks-background: (
+      light: #ebfaf9,
+      dark: #062625,
+    ),
+    home-tips-and-tricks-background-hover: (
+      light: #dff5f4,
+      dark: #0a3633,
+    ),
+    home-tips-and-tricks-background-active: (
+      light: #d1edec,
+      dark: #104240,
+    ),
+    home-forest-header: (
+      light: #285b52,
+      dark: #212e2d,
+    ),
+    home-forest-background: (
+      light: #285b52,
+      dark: #285b52,
+    ),
+    home-forest-foreground: (
+      light: #fff,
+      dark: #f2f3f4,
+    ),
+    home-forest-border: (
+      light: #285b52,
+      dark: #285b52,
+    ),
+    home-blue-green-header: (
+      light: #36b8b1,
+      dark: #244545,
+    ),
+    home-blue-green-background: (
+      light: #36b8b1,
+      dark: #36b8b1,
+    ),
+    home-blue-green-foreground: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    home-blue-green-border: (
+      light: #36b8b1,
+      dark: #36b8b1,
+    ),
+    home-aqua-header: (
+      light: #a9dcd9,
+      dark: #414e4f,
+    ),
+    home-aqua-background: (
+      light: #a9dcd9,
+      dark: #a9dcd9,
+    ),
+    home-aqua-foreground: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    home-aqua-border: (
+      light: #a9dcd9,
+      dark: #a9dcd9,
+    ),
+    home-integration-background: (
+      light: #f0f5ff,
+      dark: #0a204c,
+    ),
+    home-integration-background-hover: (
+      light: #e6edfc,
+      dark: #112e66,
+    ),
+    home-integration-background-active: (
+      light: #dee8fc,
+      dark: #193b80,
+    ),
+    home-blue-header: (
+      light: #4573d2,
+      dark: #28344d,
+    ),
+    home-blue-background: (
+      light: #4573d2,
+      dark: #4573d2,
+    ),
+    home-blue-foreground: (
+      light: #fff,
+      dark: #f2f3f4,
+    ),
+    home-blue-border: (
+      light: #4573d2,
+      dark: #4573d2,
+    ),
+    home-collaboration-background: (
+      light: #fff0f3,
+      dark: #4c0a19,
+    ),
+    home-collaboration-background-hover: (
+      light: #fce6eb,
+      dark: #661024,
+    ),
+    home-collaboration-background-active: (
+      light: #fcdee5,
+      dark: #80172f,
+    ),
+    home-apps-background: (
+      light: #f3f2ff,
+      dark: #211c54,
+    ),
+    home-apps-background-hover: (
+      light: #eae8fc,
+      dark: #2c2669,
+    ),
+    home-apps-background-active: (
+      light: #e1defc,
+      dark: #362f7d,
+    ),
+    home-purple-header: (
+      light: #938ce1,
+      dark: #3b3a51,
+    ),
+    home-purple-background: (
+      light: #938ce1,
+      dark: #938ce1,
+    ),
+    home-purple-foreground: (
+      light: #fff,
+      dark: #f2f3f4,
+    ),
+    home-purple-border: (
+      light: #938ce1,
+      dark: #938ce1,
+    ),
+    home-pink-purple-header: (
+      light: #ad7cc4,
+      dark: #42364a,
+    ),
+    home-pink-purple-background: (
+      light: #ad7cc4,
+      dark: #ad7cc4,
+    ),
+    home-pink-purple-foreground: (
+      light: #fff,
+      dark: #f2f3f4,
+    ),
+    home-pink-purple-border: (
+      light: #ad7cc4,
+      dark: #ad7cc4,
+    ),
+    home-pink-header: (
+      light: #f6a0a3,
+      dark: #543f42,
+    ),
+    home-pink-background: (
+      light: #f6a0a3,
+      dark: #f6a0a3,
+    ),
+    home-pink-foreground: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    home-pink-border: (
+      light: #f6a0a3,
+      dark: #f6a0a3,
+    ),
+    home-oat-header: (
+      light: #e0dedc,
+      dark: #525253,
+    ),
+    home-oat-background: (
+      light: #e0dedc,
+      dark: #e0dedc,
+    ),
+    home-oat-foreground: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    home-oat-border: (
+      light: #e0dedc,
+      dark: #e0dedc,
+    ),
+  ),
+  maroon: (
+    home-text-light-accent: (
+      light: #fff,
+      dark: #fbf5f7,
+    ),
+    home-text-dark-accent: (
+      light: #715c66,
+      dark: #b29fa7,
+    ),
+
+    home-text-dark-accent-classic: (
+      light: #271b21,
+      dark: #fbf5f7,
+    ),
+    home-icon-light-accent: (
+      light: #fff,
+      dark: #fbf5f7,
+    ),
+    home-icon-dark-accent: (
+      light: #715c66,
+      dark: #b29fa7,
+    ),
+
+    home-icon-dark-accent-classic: (
+      light: #715c66,
+      dark: #b29fa7,
+    ),
+
+    home-background-dark-accent: (
+      light: #fbf5f7,
+      dark: #2e2328,
+    ),
+    home-background-weak-light-accent: (
+      light: rgba(255, 255, 255, 0.11),
+      dark: rgba(255, 255, 255, 0.06),
+    ),
+
+    home-border-dark-accent: (
+      light: #ede1e6,
+      dark: #3d2e35,
+    ),
+  ),
+  forest: (
+    home-text-light-accent: (
+      light: #fff,
+      dark: #f2f8f6,
+    ),
+    home-text-dark-accent: (
+      light: #526962,
+      dark: #95aaa4,
+    ),
+
+    home-text-dark-accent-classic: (
+      light: #15221f,
+      dark: #f2f8f6,
+    ),
+    home-icon-light-accent: (
+      light: #fff,
+      dark: #f2f8f6,
+    ),
+    home-icon-dark-accent: (
+      light: #526962,
+      dark: #95aaa4,
+    ),
+
+    home-icon-dark-accent-classic: (
+      light: #526962,
+      dark: #95aaa4,
+    ),
+
+    home-background-dark-accent: (
+      light: #f2f8f6,
+      dark: #1c2a26,
+    ),
+    home-background-weak-light-accent: (
+      light: rgba(255, 255, 255, 0.11),
+      dark: rgba(255, 255, 255, 0.06),
+    ),
+
+    home-border-dark-accent: (
+      light: #dbe8e4,
+      dark: #253732,
+    ),
+  ),
+  midnight: (
+    home-text-light-accent: (
+      light: #fff,
+      dark: #f5f7fc,
+    ),
+    home-text-dark-accent: (
+      light: #5b6375,
+      dark: #9da5b5,
+    ),
+
+    home-text-dark-accent-classic: (
+      light: #1b1f29,
+      dark: #f5f7fc,
+    ),
+    home-icon-light-accent: (
+      light: #fff,
+      dark: #f5f7fc,
+    ),
+    home-icon-dark-accent: (
+      light: #5b6375,
+      dark: #9da5b5,
+    ),
+
+    home-icon-dark-accent-classic: (
+      light: #5b6375,
+      dark: #9da5b5,
+    ),
+
+    home-background-dark-accent: (
+      light: #f5f7fc,
+      dark: #222630,
+    ),
+    home-background-weak-light-accent: (
+      light: rgba(255, 255, 255, 0.11),
+      dark: rgba(255, 255, 255, 0.06),
+    ),
+
+    home-border-dark-accent: (
+      light: #e0e5ef,
+      dark: #2d3340,
+    ),
+  ),
+  homeBackgroundUpdate: (
+    home-classic-background: (
+      light: #fff,
+      dark: #1d1f21,
+    ),
+    home-classic-foreground: (
+      light: #1d1f21,
+      dark: #fff,
+    ),
+
+    home-maroon-background: (
+      light: #630f40,
+      dark: #3b0c26,
+    ),
+    home-maroon-foreground: (
+      light: #fff,
+      dark: #fff,
+    ),
+    home-maroon-border: (
+      light: #630f40,
+      dark: #4a1a34,
+    ),
+
+    home-orange-yellow-background: (
+      light: #f7bd51,
+      dark: #371500,
+    ),
+    home-orange-yellow-foreground: (
+      light: #1d1f21,
+      dark: #fff,
+    ),
+    home-orange-yellow-border: (
+      light: #f7bd51,
+      dark: #3c2800,
+    ),
+
+    home-yellow-green-background: (
+      light: #c3e684,
+      dark: #192204,
+    ),
+    home-yellow-green-foreground: (
+      light: #1d1f21,
+      dark: #fff,
+    ),
+    home-yellow-green-border: (
+      light: #c3e684,
+      dark: #232f07,
+    ),
+
+    home-forest-background: (
+      light: #155b36,
+      dark: #042412,
+    ),
+    home-forest-foreground: (
+      light: #fff,
+      dark: #fff,
+    ),
+    home-forest-border: (
+      light: #155b36,
+      dark: #06321b,
+    ),
+
+    home-blue-green-background: (
+      light: #77d3e9,
+      dark: #002229,
+    ),
+    home-blue-green-foreground: (
+      light: #1d1f21,
+      dark: #fff,
+    ),
+    home-blue-green-border: (
+      light: #77d3e9,
+      dark: #00303a,
+    ),
+
+    home-aqua-background: (
+      light: #a1e7dd,
+      dark: #002320,
+    ),
+    home-aqua-foreground: (
+      light: #1d1f21,
+      dark: #fff,
+    ),
+    home-aqua-border: (
+      light: #a1e7dd,
+      dark: #00312d,
+    ),
+
+    home-blue-background: (
+      light: #79abff,
+      dark: #0b1e3e,
+    ),
+    home-blue-foreground: (
+      light: #1d1f21,
+      dark: #fff,
+    ),
+    home-blue-border: (
+      light: #79abff,
+      dark: #142b51,
+    ),
+
+    home-purple-background: (
+      light: #b8acff,
+      dark: #211841,
+    ),
+    home-purple-foreground: (
+      light: #1d1f21,
+      dark: #fff,
+    ),
+    home-purple-border: (
+      light: #b8acff,
+      dark: #2d2452,
+    ),
+
+    home-pink-purple-background: (
+      light: #e39ef2,
+      dark: #311138,
+    ),
+    home-pink-purple-foreground: (
+      light: #1d1f21,
+      dark: #fff,
+    ),
+    home-pink-purple-border: (
+      light: #e39ef2,
+      dark: #3f1f47,
+    ),
+
+    home-pink-background: (
+      light: #ffafc1,
+      dark: #3e0b1c,
+    ),
+    home-pink-foreground: (
+      light: #1d1f21,
+      dark: #fff,
+    ),
+    home-pink-border: (
+      light: #ffafc1,
+      dark: #4e1929,
+    ),
+
+    home-oat-background: (
+      light: #f2f3f4,
+      dark: #2a2c2e,
+    ),
+    home-oat-foreground: (
+      light: #1d1f21,
+      dark: #fff,
+    ),
+    home-oat-border: (
+      light: #e8e9ea,
+      dark: #404244,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$home-text-light-accent: ColorTokenHelpers.defineColorToken($tokens, home-text-light-accent);
+$home-text-dark-accent: ColorTokenHelpers.defineColorToken($tokens, home-text-dark-accent);
+$home-text-dark-accent-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-text-dark-accent-strong
+    
+);
+$home-text-dark-accent-classic: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-text-dark-accent-classic
+);
+$home-icon-light-accent: ColorTokenHelpers.defineColorToken($tokens, home-icon-light-accent);
+$home-icon-dark-accent: ColorTokenHelpers.defineColorToken($tokens, home-icon-dark-accent);
+$home-icon-dark-accent-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-icon-dark-accent-strong
+    
+);
+$home-icon-dark-accent-classic: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-icon-dark-accent-classic
+);
+$home-background-light-accent: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-background-light-accent
+);
+$home-background-dark-accent: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-background-dark-accent
+);
+$home-background-weak-light-accent: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-background-weak-light-accent
+);
+$home-background-weak-dark-accent: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-background-weak-dark-accent
+);
+$home-border-light-accent: ColorTokenHelpers.defineColorToken($tokens, home-border-light-accent);
+$home-border-dark-accent: ColorTokenHelpers.defineColorToken($tokens, home-border-dark-accent);
+$home-classic-header: ColorTokenHelpers.defineColorToken($tokens, home-classic-header);
+$home-classic-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-classic-background 
+);
+$home-classic-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-classic-foreground
+    
+);
+$home-classic-border: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-classic-border 
+);
+$home-maroon-header: ColorTokenHelpers.defineColorToken($tokens, home-maroon-header);
+$home-maroon-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-maroon-background 
+);
+$home-maroon-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-maroon-foreground
+    
+);
+$home-maroon-border: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-maroon-border 
+);
+$home-setup-background: ColorTokenHelpers.defineColorToken($tokens, home-setup-background);
+$home-setup-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-setup-background-hover
+);
+$home-setup-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-setup-background-active
+);
+$home-orange-yellow-header: ColorTokenHelpers.defineColorToken($tokens, home-orange-yellow-header);
+$home-orange-yellow-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-orange-yellow-background 
+);
+$home-orange-yellow-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-orange-yellow-foreground
+    
+);
+$home-orange-yellow-border: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-orange-yellow-border 
+);
+$home-tutorial-background: ColorTokenHelpers.defineColorToken($tokens, home-tutorial-background);
+$home-tutorial-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-tutorial-background-hover
+);
+$home-tutorial-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-tutorial-background-active
+);
+$home-yellow-green-header: ColorTokenHelpers.defineColorToken($tokens, home-yellow-green-header);
+$home-yellow-green-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-yellow-green-background 
+);
+$home-yellow-green-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-yellow-green-foreground
+    
+);
+$home-yellow-green-border: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-yellow-green-border 
+);
+$home-workflow-background: ColorTokenHelpers.defineColorToken($tokens, home-workflow-background);
+$home-workflow-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-workflow-background-hover
+);
+$home-workflow-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-workflow-background-active
+);
+$home-tips-and-tricks-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-tips-and-tricks-background
+);
+$home-tips-and-tricks-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-tips-and-tricks-background-hover
+);
+$home-tips-and-tricks-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-tips-and-tricks-background-active
+);
+$home-forest-header: ColorTokenHelpers.defineColorToken($tokens, home-forest-header);
+$home-forest-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-forest-background 
+);
+$home-forest-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-forest-foreground
+    
+);
+$home-forest-border: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-forest-border 
+);
+$home-blue-green-header: ColorTokenHelpers.defineColorToken($tokens, home-blue-green-header);
+$home-blue-green-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-blue-green-background 
+);
+$home-blue-green-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-blue-green-foreground
+    
+);
+$home-blue-green-border: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-blue-green-border 
+);
+$home-aqua-header: ColorTokenHelpers.defineColorToken($tokens, home-aqua-header);
+$home-aqua-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-aqua-background 
+);
+$home-aqua-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-aqua-foreground
+    
+);
+$home-aqua-border: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-aqua-border 
+);
+$home-integration-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-integration-background
+);
+$home-integration-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-integration-background-hover
+);
+$home-integration-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-integration-background-active
+);
+$home-blue-header: ColorTokenHelpers.defineColorToken($tokens, home-blue-header);
+$home-blue-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-blue-background 
+);
+$home-blue-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-blue-foreground
+    
+);
+$home-blue-border: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-blue-border 
+);
+$home-collaboration-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-collaboration-background
+);
+$home-collaboration-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-collaboration-background-hover
+);
+$home-collaboration-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-collaboration-background-active
+);
+$home-apps-background: ColorTokenHelpers.defineColorToken($tokens, home-apps-background);
+$home-apps-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-apps-background-hover
+);
+$home-apps-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-apps-background-active
+);
+$home-purple-header: ColorTokenHelpers.defineColorToken($tokens, home-purple-header);
+$home-purple-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-purple-background 
+);
+$home-purple-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-purple-foreground
+    
+);
+$home-purple-border: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-purple-border 
+);
+$home-pink-purple-header: ColorTokenHelpers.defineColorToken($tokens, home-pink-purple-header);
+$home-pink-purple-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-pink-purple-background 
+);
+$home-pink-purple-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-pink-purple-foreground
+    
+);
+$home-pink-purple-border: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-pink-purple-border 
+);
+$home-pink-header: ColorTokenHelpers.defineColorToken($tokens, home-pink-header);
+$home-pink-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-pink-background 
+);
+$home-pink-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-pink-foreground
+    
+);
+$home-pink-border: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-pink-border 
+);
+$home-oat-header: ColorTokenHelpers.defineColorToken($tokens, home-oat-header);
+$home-oat-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-oat-background 
+);
+$home-oat-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-oat-foreground
+    
+);
+$home-oat-border: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  home-oat-border 
+);
+

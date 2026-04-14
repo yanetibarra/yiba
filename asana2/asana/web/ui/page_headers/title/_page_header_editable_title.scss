@@ -1,0 +1,63 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+
+@mixin inputFontSize($size) {
+  .PageHeaderEditableTitle-input,
+  .PageHeaderEditableTitle-shadow {
+    font-size: $size;
+  }
+}
+
+.PageHeaderEditableTitle {
+  min-width: 0;
+
+  
+  overflow: visible;
+}
+
+.PageHeaderEditableTitle-container {
+  position: relative;
+}
+
+.PageHeaderEditableTitle-input,
+.PageHeaderEditableTitle-shadow {
+  font-size: Variables.$fontSize-xlarge;
+  min-height: SizingTokens.$sizing-28;
+  overflow: hidden;
+  padding-left: SpacingTokens.$spacing-4;
+  padding-right: SpacingTokens.$spacing-4;
+  text-overflow: ellipsis;
+
+  
+  
+  
+  
+  text-rendering: optimizeSpeed;
+
+  vertical-align: top;
+  white-space: pre;
+
+  @media screen and (max-width: SizingTokens.$sizing-720) {
+    min-width: SizingTokens.$sizing-72;
+  }
+}
+
+.PageHeaderEditableTitle-input {
+  height: 100%;
+
+  position: absolute;
+  top: 0;
+
+  
+  width: calc(100% + #{SpacingTokens.$spacing-4});
+
+  &:not(:hover, :focus) {
+    border-color: transparent;
+  }
+}
+
+.PageHeaderEditableTitle-shadow {
+  
+  visibility: hidden;
+}

@@ -1,0 +1,18 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+
+.BasePortraitModalImage {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  width: SizingTokens.$sizing-240;
+
+  &.BasePortraitModalImage--small {
+    height: SizingTokens.$sizing-480;
+  }
+  &.BasePortraitModalImage--medium {
+    height: SizingTokens.$sizing-560;
+  }
+  &.BasePortraitModalImage--large {
+    height: SizingTokens.$sizing-640;
+  }
+}

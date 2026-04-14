@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const TranscriptIcon: IconType = defineIcon("TranscriptIcon", "M26 4H6c-3.309 0-6 2.691-6 6v12c0 3.309 2.691 6 6 6h20c3.309 0 6-2.691 6-6V10c0-3.309-2.691-6-6-6Zm4 18c0 2.206-1.794 4-4 4H6c-2.206 0-4-1.794-4-4V10c0-2.206 1.794-4 4-4h20c2.206 0 4 1.794 4 4v12ZM6 13a1 1 0 0 1 1-1h4a1 1 0 1 1 0 2H7a1 1 0 0 1-1-1Zm20 0a1 1 0 0 1-1 1H15a1 1 0 1 1 0-2h10a1 1 0 0 1 1 1Zm0 6a1 1 0 0 1-1 1h-4a1 1 0 1 1 0-2h4a1 1 0 0 1 1 1Zm-8 0a1 1 0 0 1-1 1H7a1 1 0 1 1 0-2h10a1 1 0 0 1 1 1Z");

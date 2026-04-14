@@ -1,0 +1,117 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    multi-color-icon-weak: (
+      light: #fff,
+      dark: #f2f3f4,
+    ),
+    multi-color-icon-medium: (
+      light: rgba(255, 255, 255, 0.6),
+      dark: rgba(255, 255, 255, 0.6),
+    ),
+    multi-color-icon-strong: (
+      light: rgba(29, 31, 33, 0.75),
+      dark: rgba(29, 31, 33, 0.75),
+    ),
+    multi-color-icon-unselected-weak: (
+      light: #a9abad,
+      dark: #9ea0a2,
+    ),
+    multi-color-icon-unselected-medium: (
+      light: #757677,
+      dark: #626364,
+    ),
+    multi-color-icon-unselected-strong: (
+      light: #1d1f21,
+      dark: #404244,
+    ),
+  ),
+  maroon: (
+    multi-color-icon-weak: (
+      light: #fff,
+      dark: #fff,
+    ),
+
+    multi-color-icon-strong: (
+      light: rgba(39, 27, 33, 0.75),
+      dark: rgba(39, 27, 33, 0.75),
+    ),
+    multi-color-icon-unselected-weak: (
+      light: #b29fa7,
+      dark: #b29fa7,
+    ),
+    multi-color-icon-unselected-medium: (
+      light: #86707a,
+      dark: #715c66,
+    ),
+    multi-color-icon-unselected-strong: (
+      light: #271b21,
+      dark: #3d2e35,
+    ),
+  ),
+  forest: (
+    multi-color-icon-weak: (
+      light: #fff,
+      dark: #fff,
+    ),
+
+    multi-color-icon-strong: (
+      light: rgba(21, 34, 31, 0.75),
+      dark: rgba(21, 34, 31, 0.75),
+    ),
+    multi-color-icon-unselected-weak: (
+      light: #95aaa4,
+      dark: #95aaa4,
+    ),
+    multi-color-icon-unselected-medium: (
+      light: #657d76,
+      dark: #526962,
+    ),
+    multi-color-icon-unselected-strong: (
+      light: #15221f,
+      dark: #253732,
+    ),
+  ),
+  midnight: (
+    multi-color-icon-weak: (
+      light: #fff,
+      dark: #fff,
+    ),
+
+    multi-color-icon-strong: (
+      light: rgba(21, 34, 31, 0.75),
+      dark: rgba(21, 34, 31, 0.75),
+    ),
+    multi-color-icon-unselected-weak: (
+      light: #9da5b5,
+      dark: #9da5b5,
+    ),
+    multi-color-icon-unselected-medium: (
+      light: #6f778a,
+      dark: #5b6375,
+    ),
+    multi-color-icon-unselected-strong: (
+      light: #1b1f29,
+      dark: #2d3340,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$multi-color-icon-weak: ColorTokenHelpers.defineColorToken($tokens, multi-color-icon-weak);
+$multi-color-icon-medium: ColorTokenHelpers.defineColorToken($tokens, multi-color-icon-medium);
+$multi-color-icon-strong: ColorTokenHelpers.defineColorToken($tokens, multi-color-icon-strong);
+$multi-color-icon-unselected-weak: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  multi-color-icon-unselected-weak
+);
+$multi-color-icon-unselected-medium: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  multi-color-icon-unselected-medium
+);
+$multi-color-icon-unselected-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  multi-color-icon-unselected-strong
+);
+

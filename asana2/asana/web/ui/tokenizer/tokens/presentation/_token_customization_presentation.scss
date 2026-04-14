@@ -1,0 +1,21 @@
+@use "asana/web/ui/tokenizer/tokens/presentation/token_themeable_presentation" as
+  TokenThemeablePresentation;
+@use "asana/web/ui/scss/variables" as Variables;
+
+@function themes-for-color($colorName) {
+  @return (
+    default: (
+      background: Variables.customizationPaletteValue($colorName, "core"),
+      color: Variables.customizationPaletteValue($colorName, "text"),
+    )
+  );
+}
+
+.TokenCustomizationPresentation {
+  
+  @each $colorName in Variables.$customizationPaletteOptions {
+    &.TokenCustomizationPresentation--color#{Variables.classNameForCustomizationPaletteColorName($colorName)} {
+      @include TokenThemeablePresentation.applyThemes(themes-for-color($colorName));
+    }
+  }
+}

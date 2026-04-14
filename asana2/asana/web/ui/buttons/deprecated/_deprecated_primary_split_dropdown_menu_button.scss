@@ -1,0 +1,39 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/buttons/primary_button" as PrimaryButton;
+@use "asana/web/ui/buttons/presentation/button_constants" as ButtonConstants;
+@use "asana/web/ui/buttons/presentation/themeable_button" as ThemeableButton;
+@use "asana/web/ui/buttons/presentation/button_themeable_presentation" as
+  ButtonThemeablePresentation;
+
+.DeprecatedPrimarySplitDropdownMenuButton {
+  align-items: center;
+  display: flex;
+}
+
+.DeprecatedPrimarySplitDropdownMenuButton-leftButton,
+.DeprecatedPrimarySplitDropdownMenuButton-rightButton {
+  @include ThemeableButton.applyThemes(PrimaryButton.$themes);
+}
+
+.DeprecatedPrimarySplitDropdownMenuButton-leftButton {
+  @include ButtonThemeablePresentation.onVisibleFocus {
+    z-index: 0;
+  }
+  @include ThemeableButton.borderRadius(
+    ButtonConstants.$borderRadius 0 0 ButtonConstants.$borderRadius
+  );
+}
+
+.DeprecatedPrimarySplitDropdownMenuButton-rightButton {
+  @include ThemeableButton.mediumHPadding(SpacingTokens.$spacing-4);
+  @include ThemeableButton.largeHPadding(SpacingTokens.$spacing-4);
+  @include ThemeableButton.borderRadius(
+    0 ButtonConstants.$borderRadius ButtonConstants.$borderRadius 0
+  );
+  margin-left: 1px;
+  .DeprecatedPrimarySplitDropdownMenuButton--isDisabled & {
+    @include ThemeableButton.mediumHPadding(SpacingTokens.$spacing-4 + 1px);
+    @include ThemeableButton.largeHPadding(SpacingTokens.$spacing-4 + 1px);
+    margin-left: -1px;
+  }
+}

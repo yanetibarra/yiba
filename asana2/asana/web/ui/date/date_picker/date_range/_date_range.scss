@@ -1,0 +1,15 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+
+$dateInputMinWidth: 92px;
+
+.DateRange {
+  &.DateRange--withStartTimeAvailable {
+    display: grid;
+    grid-column-gap: SpacingTokens.$spacing-16;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.DateRange-startDateButtonLabel {
+  flex: 1 1 auto;
+}

@@ -1,0 +1,64 @@
+@use "asana/web/ui/scss/tokens/color/storytelling_illustration/storytelling_illustration_color_tokens"
+  as StorytellingIllustrationColorTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+
+.StorytellingIllustration--width80 {
+  height: SizingTokens.$sizing-80;
+  width: SizingTokens.$sizing-80;
+}
+
+.StorytellingIllustration--width96 {
+  height: SizingTokens.$sizing-96;
+  width: SizingTokens.$sizing-96;
+}
+
+.StorytellingIllustration--width120 {
+  height: SizingTokens.$sizing-120;
+  width: SizingTokens.$sizing-120;
+}
+
+.StorytellingIllustration--width160 {
+  height: SizingTokens.$sizing-160;
+  width: SizingTokens.$sizing-160;
+}
+
+.StorytellingIllustration--width200 {
+  height: SizingTokens.$sizing-200;
+  width: SizingTokens.$sizing-200;
+}
+
+.StorytellingIllustration--width400 {
+  height: SizingTokens.$sizing-400;
+  width: SizingTokens.$sizing-400;
+}
+
+.StorytellingIllustration {
+  fill: StorytellingIllustrationColorTokens.$storytelling-illustration-empty-fill;
+}
+
+.StorytellingIllustration-path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-miterlimit: 10;
+  vector-effect: non-scaling-stroke;
+}
+
+.StorytellingIllustration-path--strokeDefault {
+  stroke: StorytellingIllustrationColorTokens.$storytelling-illustration-stroke;
+}
+
+.StorytellingIllustration-path--strokeAccent {
+  stroke: StorytellingIllustrationColorTokens.$storytelling-illustration-stroke-accent;
+}
+
+.StorytellingIllustration-path--fillDefault {
+  fill: StorytellingIllustrationColorTokens.$storytelling-illustration-fill;
+}
+
+.StorytellingIllustration-path--fillWeak {
+  fill: StorytellingIllustrationColorTokens.$storytelling-illustration-fill-weak;
+}
+
+.StorytellingIllustration-path--fillPrimary {
+  fill: StorytellingIllustrationColorTokens.$storytelling-illustration-fill-primary;
+}

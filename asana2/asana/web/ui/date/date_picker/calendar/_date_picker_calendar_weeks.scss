@@ -1,0 +1,11 @@
+@mixin inFirstWeek {
+  .DatePickerCalendarWeeks-week:first-child & {
+    @content;
+  }
+}
+
+@mixin inLastWeek {
+  .DatePickerCalendarWeeks-week:last-child & {
+    @content;
+  }
+}

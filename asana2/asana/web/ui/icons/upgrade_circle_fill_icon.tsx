@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const UpgradeCircleFillIcon: IconType = defineIcon("UpgradeCircleFillIcon", "M16,0C7.163,0,0,7.163,0,16s7.163,16,16,16,16-7.163,16-16S24.837,0,16,0zM23.612,16.75H20v5.637c0,0.753-0.61,1.363-1.363,1.363h-5.274C12.61,23.75,12,23.14,12,22.387V16.75H8.388c-0.79,0-1.185-0.979-0.627-1.552L16,6.75l8.239,8.448C24.797,15.771,24.401,16.75,23.612,16.75z");

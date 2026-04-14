@@ -1,0 +1,7 @@
+@use "asana/web/ui/forms/checkable_inputs/checkbox" as Checkbox;
+@use "luna-ui/src/components/placeholders/placeholder_variables" as PlaceholderVariables;
+.CheckboxPlaceholder {
+  @include Checkbox.shape;
+  @include PlaceholderVariables.PlaceholderShimmering;
+  border-radius: 2px;
+}

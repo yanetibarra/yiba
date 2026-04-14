@@ -1,0 +1,31 @@
+@use "asana/web/ui/drawers/constants/drawer_constants" as DrawerConstants;
+
+.SlidingDrawerLayout {
+  position: relative;
+}
+
+.SlidingDrawerLayout-drawerPositioner {
+  bottom: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+
+  
+  
+  
+
+  &.SlidingDrawerLayout-drawerPositioner--enter {
+    
+  }
+  &.SlidingDrawerLayout-drawerPositioner--enterActive {
+    
+    transition: right DrawerConstants.$drawerOpenDuration DrawerConstants.$drawerOpenEasing;
+  }
+  &.SlidingDrawerLayout-drawerPositioner--exit {
+    
+  }
+  &.SlidingDrawerLayout-drawerPositioner--exitActive {
+    
+    transition: right DrawerConstants.$drawerCloseDuration DrawerConstants.$drawerCloseEasing;
+  }
+}

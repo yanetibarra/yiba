@@ -1,0 +1,8 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/typeahead3/items/typeahead_item_structure" as TypeaheadItemStructure;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+.TypeaheadDropdownSection-heading {
+  background-color: ColorTokens.$background-weak;
+  padding: SpacingTokens.$spacing-16 TypeaheadItemStructure.$hPadding SpacingTokens.$spacing-4;
+}

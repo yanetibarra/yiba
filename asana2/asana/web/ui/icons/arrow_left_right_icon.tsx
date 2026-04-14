@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const ArrowLeftRightIcon: IconType = defineIcon("ArrowLeftRightIcon", "M23.061 6.939A1.5 1.5 0 1 0 20.94 9.06L26.879 15H5.121l5.939-5.94A1.5 1.5 0 1 0 8.939 6.94l-8.5 8.5a1.5 1.5 0 0 0 0 2.121l8.5 8.5c.293.293.677.44 1.061.44a1.5 1.5 0 0 0 1.061-2.56l-5.939-5.94H26.88l-5.939 5.939a1.5 1.5 0 1 0 2.122 2.121l8.5-8.5a1.5 1.5 0 0 0 0-2.121l-8.5-8.5h-.002Z");

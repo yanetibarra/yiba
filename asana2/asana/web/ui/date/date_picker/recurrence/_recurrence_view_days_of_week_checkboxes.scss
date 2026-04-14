@@ -1,0 +1,13 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+
+.RecurrenceViewDaysOfWeekCheckboxes-field {
+  margin-top: SpacingTokens.$spacing-12;
+}
+
+.RecurrenceViewDaysOfWeekCheckboxes-weeklyDayCheckboxWrapper {
+  margin-right: SpacingTokens.$spacing-4;
+}
+
+.RecurrenceViewDaysOfWeekCheckboxes-onTheseDaysLabel {
+  margin: SpacingTokens.$spacing-4 0 SpacingTokens.$spacing-8;
+}

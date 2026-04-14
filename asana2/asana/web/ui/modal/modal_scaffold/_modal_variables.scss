@@ -1,0 +1,40 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+
+$borderColor: ColorTokens.$border;
+
+$horizontalBuffer: SpacingTokens.$spacing-16;
+
+$panelWidth: SizingTokens.$sizing-240;
+
+$xsmallWidth: SizingTokens.$sizing-480;
+
+$smallWidth: SizingTokens.$sizing-560;
+$smallHorizontalPadding: SpacingTokens.$spacing-24;
+$smallFixedHeight: SizingTokens.$sizing-480;
+$smallMaxHeight: SizingTokens.$sizing-560;
+
+$mediumWidth: SizingTokens.$sizing-720;
+$mediumHorizontalPadding: SpacingTokens.$spacing-32;
+$mediumFixedHeight: SizingTokens.$sizing-560;
+
+$largeWidth: 960px;
+$largeHorizontalPadding: SpacingTokens.$spacing-32;
+$largeFixedHeight: SizingTokens.$sizing-640;
+
+$xlargeWidth: 1200px;
+$xlargeHorizontalPadding: SpacingTokens.$spacing-32;
+
+$breakpointMediumWidth: ($horizontalBuffer * 2) + $mediumWidth; 
+$breakpointLargeWidthWithPanel: ($horizontalBuffer * 2) + $largeWidth; 
+$breakpointXlargeWidthWithPanel: ($horizontalBuffer * 2) + $xlargeWidth; 
+
+@mixin modalResponsiveWidth($newWidth, $breakpoint) {
+  transition: width Variables.$timing-s ease-out;
+
+  @media (max-width: $breakpoint) {
+    width: $newWidth;
+  }
+}

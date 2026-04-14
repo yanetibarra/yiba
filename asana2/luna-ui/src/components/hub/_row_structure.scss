@@ -1,0 +1,140 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "luna-ui/src/components/widgets/item_row/item_row" as ItemRow;
+@use "luna-ui/src/components/widgets/multiline_row_metadata_structure/multiline_row_metadata_structure"
+  as MultilineRowMetadataStructure;
+@use "asana/web/ui/scss/tokens/color/box_shadow/box_shadow_color_tokens" as BoxShadowColorTokens;
+
+$gutterWidth: SpacingTokens.$spacing-48;
+$chipRadius: SizingTokens.$sizing-12;
+$chipSize: SizingTokens.$sizing-48;
+$borderRadius: ItemRow.$borderRadius;
+$userProfileBorderRadius: 0;
+
+@mixin cardBase {
+  margin: SpacingTokens.$spacing-4 MultilineRowMetadataStructure.$rightChildrenHMargin
+    SpacingTokens.$spacing-4 0;
+}
+
+@mixin separatingLines($gutterWidth: $gutterWidth) {
+  .RowStructure {
+    @include ItemRow.separatingLines($gutterWidth, ColorTokens.$border);
+    position: relative;
+  }
+}
+
+@mixin hovered {
+  @include ItemRow.applyGrayBackground;
+
+  .RowStructure-leftGutter,
+  .RowStructure-rightGutter {
+    opacity: 1;
+  }
+}
+
+@mixin dragPreview {
+  .RowStructure {
+    @include ItemRow.hideSeparatingLines;
+    background-color: ColorTokens.$background-weak;
+    box-shadow: BoxShadowColorTokens.$box-shadow-large;
+  }
+}
+
+@mixin gutterWidth($gutterWidthLeft: $gutterWidth, $gutterWidthRight: $gutterWidth) {
+  .RowStructure-leftGutter {
+    width: $gutterWidthLeft;
+  }
+
+  .RowStructure-rightGutter {
+    width: $gutterWidthRight;
+  }
+}
+
+@mixin rightGutterOpacityTransition($duration) {
+  .RowStructure-rightGutter {
+    transition: opacity $duration ease-in-out;
+  }
+}
+
+@mixin borderlessWithBorderRadius($borderRadius) {
+  .RowStructure {
+    @include ItemRow.borderlessHover($borderRadius);
+  }
+}
+
+@mixin autoHeightWithTopAndBottomPadding($topAndBottomPadding) {
+  .RowStructure {
+    @include ItemRow.autoHeight;
+    padding: $topAndBottomPadding 0;
+  }
+}
+
+.RowStructure {
+  @include ItemRow.tall;
+  &:not(.RowStructure--userProfile) {
+    @include ItemRow.borderlessHover;
+  }
+  &:is(.RowStructure--clickable) {
+    @include ItemRow.clickToOpen;
+  }
+  @include ItemRow.gutterWidth(0);
+  @include gutterWidth;
+
+  &:not(.RowStructure--disabled) {
+    &:hover {
+      @include hovered;
+    }
+  }
+
+  
+  .is-dragging & {
+    @include ItemRow.applyGrayBackground;
+    @include ItemRow.hideSeparatingLines;
+    & > * {
+      
+      visibility: hidden;
+    }
+  }
+}
+
+.RowStructure--userProfile {
+  @include ItemRow.borderlessHover($userProfileBorderRadius);
+}
+
+@mixin rightGutterContent {
+  .RowStructure-rightGutter {
+    @content;
+  }
+}
+
+.RowStructure-leftGutter,
+.RowStructure-rightGutter {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  height: 100%;
+  justify-content: center;
+  opacity: 0;
+  &--shown {
+    opacity: 1;
+  }
+}
+
+.RowStructure-leftChildren,
+.RowStructure-rightChildren {
+  display: flex;
+  margin-bottom: SpacingTokens.$spacing-4;
+  margin-top: SpacingTokens.$spacing-4;
+}
+
+@mixin rightChildrenContent {
+  .RowStructure-rightChildren {
+    @content;
+  }
+}
+
+.RowStructure-leftChildren {
+  margin-right: SpacingTokens.$spacing-16;
+  min-width: 1px;
+}

@@ -1,0 +1,5 @@
+@use "asana/web/ui/menus/presentation/menu_presentation" as MenuPresentation;
+
+.Submenu {
+  transform: translateY(-(MenuPresentation.$vPadding) - MenuPresentation.$topBuffer);
+}

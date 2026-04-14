@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const GuestIcon: IconType = defineIcon("GuestIcon", "M30,28.6V20c0-1.1-0.9-2-2-2h-8V4c0-1.1-0.9-2-2-2L3.4,2L1.7,0.3L0.3,1.7l30,30l1.4-1.4L30,28.6z M15,10h-3.6 l-2-2H15c0.6,0,1,0.4,1,1C16,9.6,15.6,10,15,10z M23,28l2,2H1c-0.6,0-1-0.4-1-1s0.4-1,1-1h1V7l2,2v19h14v-5l2,2v3H23z M6,15 c0-0.6,0.4-1,1-1h2l2,2H7C6.4,16,6,15.6,6,15z M6,21c0-0.6,0.4-1,1-1h8l1,1c0,0.6-0.4,1-1,1H7C6.4,22,6,21.6,6,21z");

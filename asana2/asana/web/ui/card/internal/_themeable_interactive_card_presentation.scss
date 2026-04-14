@@ -1,0 +1,209 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "sass:list";
+@use "sass:map";
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/card/internal/themeable_card_presentation" as ThemeableCardPresentation;
+@use "asana/web/ui/scss/tokens/color/card/card_color_tokens" as CardColorTokens;
+
+$notSelectedDefaultTheme: (
+  "background": ThemeableCardPresentation.$defaultBackground,
+  "borderColor": ThemeableCardPresentation.$defaultBorderColor,
+);
+$notSelectedHoverTheme: (
+  "background": CardColorTokens.$card-background,
+  "borderColor": ColorTokens.$border-hover,
+);
+$notSelectedActiveTheme: (
+  "background": CardColorTokens.$card-background,
+  "borderColor": ColorTokens.$border-active,
+);
+$notSelectedDisabledTheme: (
+  "background": ColorTokens.$background-medium,
+  "borderColor": ColorTokens.$border,
+);
+$selectedDefaultTheme: (
+  "background": ColorTokens.$selected-background,
+  "borderColor": ColorTokens.$selected-border,
+);
+$selectedHoverTheme: (
+  "background": ColorTokens.$selected-background-hover,
+  "borderColor": ColorTokens.$selected-border-hover,
+);
+$selectedActiveTheme: (
+  "background": ColorTokens.$selected-background-active,
+  "borderColor": ColorTokens.$selected-border-hover,
+);
+$selectedDisabledTheme: (
+  "background": ColorTokens.$selected-background,
+  "borderColor": ColorTokens.$selected-border,
+);
+
+@mixin notSelectedTheme($themes) {
+  &.ThemeableInteractiveCardPresentation--isNotSelected {
+    @include _applyThemes($themes);
+  }
+}
+
+@mixin selectedTheme($themes) {
+  &.ThemeableInteractiveCardPresentation--isSelected {
+    @include _applyThemes($themes);
+  }
+}
+
+@mixin cursor($cursor) {
+  &.ThemeableInteractiveCardPresentation--isEnabled {
+    cursor: $cursor;
+  }
+}
+
+@mixin whenHovered {
+  .ThemeableInteractiveCardPresentation:hover &,
+  .ThemeableInteractiveCardPresentation:focus-within & {
+    @content;
+  }
+}
+
+@mixin whenActive {
+  .ThemeableInteractiveCardPresentation:active & {
+    @content;
+  }
+}
+
+@mixin _focusTheme($theme) {
+  outline: none;
+  
+  &.ThemeableInteractiveCardPresentation:focus {
+    &:not(:focus-visible) {
+      @if (map.has-key($theme, "background") and map.has-key($theme, "borderColor")) {
+        &:not(:hover) {
+          @include ThemeableCardPresentation.customTheme(
+            map.remove($theme, "outline", "innerOutline")
+          );
+        }
+      }
+      box-shadow: none;
+    }
+  }
+
+  &:focus-visible,
+  
+  &.ThemeableInteractiveCardPresentation--isFocused {
+    @if (map.has-key($theme, "outline")) {
+      @if (map.has-key($theme, "innerOutline")) {
+        
+        
+        box-shadow: FocusStyle.A11y-focusBoxShadow(
+          (
+            color: map.get($theme, "outline"),
+            innerColor: map.get($theme, "innerOutline"),
+          )
+        );
+      } @else {
+        box-shadow: FocusStyle.A11y-focusBoxShadow(
+          (
+            color: map.get($theme, "outline"),
+          )
+        );
+      }
+    } @else {
+      box-shadow: FocusStyle.A11y-focusBoxShadow();
+    }
+    @if (map.has-key($theme, "background") and map.has-key($theme, "borderColor")) {
+      &:not(:hover) {
+        @include ThemeableCardPresentation.customTheme(
+          map.remove($theme, "outline", "innerOutline")
+        );
+      }
+    }
+  }
+}
+
+@mixin _applyThemes($themes) {
+  $expectedThemeKeys: ("default", "hover", "active", "focus", "disabled");
+  @each $key, $value in $themes {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  &.ThemeableInteractiveCardPresentation--isEnabled {
+    @if (map.has-key($themes, "default")) {
+      @include ThemeableCardPresentation.customTheme(map.get($themes, "default"));
+    } @else {
+      @error "Must pass a default theme";
+    }
+
+    &:hover {
+      @if (map.has-key($themes, "hover")) {
+        @include ThemeableCardPresentation.customTheme(map.get($themes, "hover"));
+      } @else {
+        @error "Must pass a hover theme";
+      }
+    }
+
+    &:active,
+    &.ThemeableInteractiveCardPresentation--isActive {
+      @if (map.has-key($themes, "active")) {
+        @include ThemeableCardPresentation.customTheme(map.get($themes, "active"));
+      } @else {
+        @error "Must pass an active theme";
+      }
+    }
+
+    @if (map.has-key($themes, "focus")) {
+      @include _focusTheme(map.get($themes, "focus"));
+    }
+  }
+  @if (map.has-key($themes, "disabled")) {
+    &.ThemeableInteractiveCardPresentation--isDisabled {
+      @include ThemeableCardPresentation.customTheme(map.get($themes, "disabled"));
+    }
+  }
+}
+
+.ThemeableInteractiveCardPresentation {
+  &:focus-visible,
+  &.ThemeableInteractiveCardPresentation--isFocused {
+    box-shadow: FocusStyle.A11y-focusBoxShadow();
+  }
+
+  outline: none;
+  &.ThemeableInteractiveCardPresentation--isEnabled {
+    cursor: pointer;
+  }
+}
+
+.ThemeableInteractiveCardPresentation--isEnabled {
+  &.ThemeableInteractiveCardPresentation--isNotSelected {
+    &:hover {
+      @include ThemeableCardPresentation.customTheme($notSelectedHoverTheme);
+    }
+
+    &:active,
+    &.ThemeableInteractiveCardPresentation--isActive {
+      @include ThemeableCardPresentation.customTheme($notSelectedActiveTheme);
+    }
+  }
+
+  &.ThemeableInteractiveCardPresentation--isSelected {
+    @include ThemeableCardPresentation.customTheme($selectedDefaultTheme);
+
+    &:hover {
+      @include ThemeableCardPresentation.customTheme($selectedHoverTheme);
+    }
+
+    &:active,
+    &.ThemeableInteractiveCardPresentation--isActive {
+      @include ThemeableCardPresentation.customTheme($selectedActiveTheme);
+    }
+  }
+}
+
+.ThemeableInteractiveCardPresentation--isDisabled {
+  &.ThemeableInteractiveCardPresentation--isNotSelected {
+    @include ThemeableCardPresentation.customTheme($notSelectedDisabledTheme);
+  }
+  &.ThemeableInteractiveCardPresentation--isSelected {
+    @include ThemeableCardPresentation.customTheme($selectedDisabledTheme);
+  }
+}

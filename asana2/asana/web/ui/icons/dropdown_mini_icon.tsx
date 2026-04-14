@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const DropdownMiniIcon: MiniIconType = defineMiniIcon("DropdownMiniIcon", "M11.998 0c-6.617 0-12 5.383-12 12s5.383 12 12 12 12-5.383 12-12-5.383-12-12-12Zm0 22c-5.514 0-10-4.486-10-10s4.486-10 10-10 10 4.486 10 10-4.486 10-10 10Zm6.13-12.143a1 1 0 0 1-.124 1.409l-5.363 4.5a.998.998 0 0 1-1.286 0l-5.363-4.5a1 1 0 1 1 1.285-1.533l4.721 3.961 4.721-3.961a.999.999 0 0 1 1.408.124Z");

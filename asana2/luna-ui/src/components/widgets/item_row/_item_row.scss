@@ -1,0 +1,224 @@
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/deprecated/deprecated_color_tokens" as DeprecatedColorTokens;
+@use "asana/web/ui/scss/tokens/color/box_shadow/box_shadow_color_tokens" as BoxShadowColorTokens;
+
+$grayBackground: ColorTokens.$background-hover;
+$height: 34px;
+$compactHeight: 26px;
+$gutterWidth: SpacingTokens.$spacing-32;
+$separatorWidth: 1px;
+$tallHeight: 60px - $separatorWidth;
+$ItemRowSpreadsheetTaskPane-gutterWidth: SpacingTokens.$spacing-24;
+$borderRadius: BorderRadiusTokens.$medium;
+
+$separatingLineColor: ColorTokens.$border;
+
+$standardGradient: linear-gradient(
+  to right,
+  DeprecatedColorTokens.$deprecated-brightGreen,
+  DeprecatedColorTokens.$deprecated-brightGreen 33%,
+  DeprecatedColorTokens.$deprecated-brightTeal 83%,
+  ColorTokens.$background-weak
+);
+$rainbowGradient: linear-gradient(
+  to right,
+  DeprecatedColorTokens.$deprecated-coral,
+  DeprecatedColorTokens.$deprecated-darkGold,
+  DeprecatedColorTokens.$deprecated-brightGold,
+  DeprecatedColorTokens.$deprecated-green,
+  DeprecatedColorTokens.$deprecated-teal,
+  DeprecatedColorTokens.$deprecated-purple,
+  ColorTokens.$background-weak
+);
+
+@mixin completionGradient($gradient: $standardGradient) {
+  
+  background-image: $gradient;
+  bottom: 0;
+  content: "";
+  left: 0;
+  opacity: 1;
+  position: absolute;
+  right: -20%; 
+  top: 0;
+  transform: translateX(-100%);
+}
+
+@mixin autoHeight {
+  height: auto;
+  min-height: $height;
+}
+
+@mixin tall {
+  height: $tallHeight;
+}
+
+@mixin borderlessHover($borderRadius: $borderRadius) {
+  border-radius: $borderRadius;
+
+  &.ItemRow--enabled:hover {
+    border-color: transparent;
+  }
+}
+
+@mixin multiline {
+  @include autoHeight;
+  align-items: flex-start;
+}
+
+@mixin verticalSize {
+  border-bottom: 1px solid transparent;
+  border-top: 1px solid transparent;
+  height: $height;
+
+  
+  .is-compactMode & {
+    height: $compactHeight;
+  }
+}
+
+@mixin removeHoverStyling {
+  
+  &.ItemRow--enabled:not(.ItemRow--focused):not(.ItemRow--highlighted):hover {
+    background: none;
+  }
+}
+
+@mixin removeFocusStyling {
+  &.ItemRow--enabled.ItemRow--focused {
+    background-color: transparent;
+    border-color: transparent;
+    padding: 0 SpacingTokens.$spacing-24;
+  }
+  &::before {
+    display: none;
+  }
+}
+
+@mixin line($gutterWidth: $gutterWidth, $color: $separatingLineColor) {
+  border-bottom: $separatorWidth solid $color;
+  
+  color: $color;
+  content: "";
+  display: block;
+  left: $gutterWidth;
+  pointer-events: none;
+  position: absolute;
+  right: $gutterWidth;
+}
+
+@mixin separatingLines($gutterWidth: $gutterWidth, $color: $separatingLineColor) {
+  &::after {
+    @include line($gutterWidth, $color);
+    bottom: -2px;
+  }
+
+  &.ItemRow--enabled {
+    &:hover::after,
+    &.ItemRow--focused::after,
+    &.ItemRow--highlighted::after {
+      
+      visibility: hidden;
+    }
+  }
+}
+
+@mixin overrideLeftPadding($leftPadding) {
+  &.ItemRow {
+    padding-left: $leftPadding;
+
+    &::after {
+      left: $leftPadding;
+    }
+  }
+}
+
+@mixin overrideRightPadding($rightPadding) {
+  &.ItemRow {
+    padding-right: $rightPadding;
+
+    &::after {
+      right: $rightPadding;
+    }
+  }
+}
+
+@mixin hideSeparatingLines {
+  &::after {
+    
+    visibility: hidden;
+  }
+}
+
+@mixin gutterWidth($gutterWidth: $gutterWidth) {
+  &.ItemRow {
+    padding: 0 $gutterWidth;
+  }
+}
+
+@mixin negativeLeftMargin($gutterWidth: $gutterWidth) {
+  margin-left: -$gutterWidth;
+}
+
+@mixin applyGrayBackground {
+  background-color: $grayBackground;
+}
+
+@mixin applyBorderColor {
+  border-color: $separatingLineColor;
+}
+
+@mixin clickToOpen {
+  &.ItemRow--enabled:not(.ItemRow--focused):not(.ItemRow--highlighted) {
+    cursor: pointer;
+    &:hover {
+      @include applyGrayBackground;
+    }
+  }
+}
+
+@mixin ItemRow {
+  @include verticalSize;
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  
+  
+  
+  overflow: visible;
+  padding: 0 $gutterWidth;
+  position: relative;
+  transition: box-shadow 0s ease-in;
+  white-space: nowrap;
+}
+
+@mixin hoverStyle {
+  .ItemRow {
+    @include applyGrayBackground;
+    @include applyBorderColor;
+  }
+}
+
+.ItemRow {
+  @include ItemRow;
+}
+
+.ItemRow--enabled {
+  transition: box-shadow Variables.$timing-xxs ease-in-out;
+  &:hover {
+    border-color: $separatingLineColor;
+  }
+  &.ItemRow--highlighted {
+    background-color: ColorTokens.$selected-background;
+  }
+  &.ItemRow--focused {
+    background-color: ColorTokens.$background-weak;
+    border-color: ColorTokens.$selected-border;
+  }
+  &.ItemRow--boxShadow {
+    box-shadow: BoxShadowColorTokens.$box-shadow-large;
+  }
+}

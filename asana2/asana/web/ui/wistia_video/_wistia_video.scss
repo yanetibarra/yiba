@@ -1,0 +1,5 @@
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+
+.WistiaVideo-iframe {
+  border-radius: BorderRadiusTokens.$medium;
+}

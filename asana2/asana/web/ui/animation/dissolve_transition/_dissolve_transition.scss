@@ -1,0 +1,64 @@
+@use "asana/web/ui/animation/easing_functions" as EasingFunctions;
+@use "asana/web/ui/animation/duration_tokens" as DurationTokens;
+
+$enterDuration: DurationTokens.$enterLarge;
+$exitDuration: DurationTokens.$exitLarge;
+$enterEase: EasingFunctions.$enter;
+$exitEase: EasingFunctions.$exit;
+$enterBlur: 28px;
+$exitBlur: 28px;
+$scaleFactor: 0.2;
+
+.DissolveTransition {
+  position: relative;
+  transition-property: filter, opacity, transform;
+  z-index: 0; 
+}
+
+.DissolveTransition-transition--exit,
+.DissolveTransition-transition--exitActive {
+  left: 0;
+  position: absolute;
+  top: 0;
+  z-index: 1; 
+}
+
+.DissolveTransition-transition--enter {
+  filter: blur($enterBlur);
+  opacity: 0;
+  transition-duration: $enterDuration;
+  transition-timing-function: $enterEase;
+
+  &.DissolveTransition-transition--withScale {
+    transform: scale($scaleFactor);
+  }
+
+  &.DissolveTransition-transition--enterActive {
+    filter: blur(0);
+    opacity: 1;
+
+    &.DissolveTransition-transition--withScale {
+      transform: scale(1);
+    }
+  }
+}
+
+.DissolveTransition-transition--exit {
+  filter: blur(0);
+  opacity: 1;
+  transition-duration: $exitDuration;
+  transition-timing-function: $exitEase;
+
+  &.DissolveTransition-transition--withScale {
+    transform: scale(1);
+  }
+
+  &.DissolveTransition-transition--exitActive {
+    filter: blur($exitBlur);
+    opacity: 0;
+
+    &.DissolveTransition-transition--withScale {
+      transform: scale($scaleFactor);
+    }
+  }
+}

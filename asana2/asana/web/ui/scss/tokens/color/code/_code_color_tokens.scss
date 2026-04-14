@@ -1,0 +1,14 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    code-text: (
+      light: #9f6b20,
+      dark: #ecbd85,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$code-text: ColorTokenHelpers.defineColorToken($tokens, code-text );
+

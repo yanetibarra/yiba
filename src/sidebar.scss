@@ -1,0 +1,365 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/navigation/navigation_color_tokens" as NavigationColorTokens;
+@use "asana/web/ui/scss/tokens/color/customization/customization_color_tokens" as CustomizationColorTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/animation/duration_tokens" as DurationTokens;
+@use "asana/web/ui/animation/easing_functions" as EasingFunctions;
+// ─── Sidebar root ────────────────────────────────────────────────────────────
+.Sidebar {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+  flex-shrink: 0;
+  min-height: 0;
+  width: calc(#{SizingTokens.$sizing-64} + var(--sidebar-panel-width, 220px));
+  transform: translateX(0);
+  transition:
+    transform DurationTokens.$enterSmall EasingFunctions.$enter,
+    margin-left DurationTokens.$enterSmall EasingFunctions.$enter;
+  z-index: 1;
+}
+
+.Sidebar--collapsed {
+  transform: translateX(-100%);
+  margin-left: calc(-1 * (#{SizingTokens.$sizing-64} + var(--sidebar-panel-width, 220px)));
+  transition:
+    transform DurationTokens.$exitSmall EasingFunctions.$exit,
+    margin-left DurationTokens.$exitSmall EasingFunctions.$exit;
+}
+
+// ─── Icon Rail ───────────────────────────────────────────────────────────────
+.SidebarRail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: SizingTokens.$sizing-64;
+  min-height: 0;
+  background-color: NavigationColorTokens.$navigation-background-weak;
+  border-top: 1px solid NavigationColorTokens.$navigation-background-weak;
+  margin-top: -1px;
+  flex-shrink: 0;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+.SidebarRail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: SizingTokens.$sizing-64;
+  min-height: SizingTokens.$sizing-64;
+  gap: SpacingTokens.$spacing-4;
+}
+
+.SidebarRail-item:first-child {
+  padding-top: SpacingTokens.$spacing-4;
+}
+
+.SidebarRail-iconButton {
+  width: SizingTokens.$sizing-32;
+  height: SizingTokens.$sizing-32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: BorderRadiusTokens.$medium;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.SidebarRail-iconButton:hover {
+  background-color: NavigationColorTokens.$navigation-background-hover;
+}
+
+.SidebarRail-iconButton--active {
+  background-color: NavigationColorTokens.$navigation-background-active;
+}
+
+.SidebarRail-iconSvg {
+  fill: NavigationColorTokens.$navigation-icon;
+}
+
+.SidebarRail-iconButton:hover .SidebarRail-iconSvg,
+.SidebarRail-iconButton--active .SidebarRail-iconSvg {
+  fill: NavigationColorTokens.$navigation-icon-hover;
+}
+
+.SidebarRail-bottom {
+  margin-top: auto;
+  padding: SpacingTokens.$spacing-12;
+}
+
+.SidebarRail-avatar {
+  cursor: pointer;
+}
+
+// ─── Sidebar Panel ───────────────────────────────────────────────────────────
+.SidebarPanelContainer {
+  position: relative;
+  z-index: 1;
+  margin-top: -1px;
+  min-height: 0;
+}
+
+.SidebarPanelContainer-backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: NavigationColorTokens.$navigation-background-medium;
+}
+
+.SidebarPanel {
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-panel-width, 220px);
+  min-height: 0;
+  background-color: NavigationColorTokens.$navigation-background-medium;
+  border-left: 1px solid NavigationColorTokens.$navigation-border-strong;
+  border-right: 1px solid NavigationColorTokens.$navigation-border-strong;
+  border-top: 1px solid NavigationColorTokens.$navigation-border-strong;
+  border-top-left-radius: BorderRadiusTokens.$large;
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+.SidebarPanel-resizeHandle {
+  position: absolute;
+  right: -3px;
+  top: 0;
+  bottom: 0;
+  width: SpacingTokens.$spacing-4;
+  cursor: col-resize;
+  z-index: 2;
+}
+
+.SidebarPanel-resizeHandle:hover,
+.SidebarPanel-resizeHandle--dragging {
+  background-color: ColorTokens.$primary-background-strong;
+}
+
+.SidebarPanel-scrollable {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding-bottom: SpacingTokens.$spacing-8;
+}
+
+.SidebarPanel-scrollable--dark {
+  color-scheme: dark;
+}
+
+.SidebarPanel-top {
+  padding-top: SpacingTokens.$spacing-4;
+}
+
+.SidebarPanel-bottom {
+  padding: SpacingTokens.$spacing-4 SpacingTokens.$spacing-8 SpacingTokens.$spacing-12;
+  display: flex;
+  flex-direction: column;
+  gap: SpacingTokens.$spacing-4;
+  flex-shrink: 0;
+}
+
+.SidebarPanel-divider {
+  height: 1px;
+  background-color: NavigationColorTokens.$navigation-border-strong;
+  margin: SpacingTokens.$spacing-8 0;
+}
+
+.SidebarPanel-divider--inset {
+  margin-left: SpacingTokens.$spacing-8;
+  margin-right: SpacingTokens.$spacing-8;
+}
+
+.SidebarPanel-divider--noTopMargin {
+  margin-top: 0;
+}
+
+.SidebarPanel-inviteButton {
+  width: 100%;
+}
+
+// ─── Nav Items ────────────────────────────────────────────────────────────────
+.SidebarNavItem {
+  display: flex;
+  align-items: center;
+  gap: SpacingTokens.$spacing-8;
+  padding: 0 SpacingTokens.$spacing-8;
+  height: SizingTokens.$sizing-32;
+  cursor: pointer;
+  border-radius: BorderRadiusTokens.$medium;
+  margin: 0 SpacingTokens.$spacing-4 0 SpacingTokens.$spacing-4;
+
+  &:hover {
+    background-color: NavigationColorTokens.$navigation-background-hover;
+  }
+
+  &--active {
+    background-color: NavigationColorTokens.$navigation-background-active;
+  }
+
+  &--indent {
+    margin-left: SpacingTokens.$spacing-4;
+  }
+}
+
+.SidebarNavItem-icon {
+  width: SizingTokens.$sizing-16;
+  height: SizingTokens.$sizing-16;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: BorderRadiusTokens.$small;
+
+  &--square::before {
+    content: "";
+    border-radius: BorderRadiusTokens.$small;
+    width: SizingTokens.$sizing-16;
+    height: SizingTokens.$sizing-16;
+    background-color: var(--sidebar-nav-item-color-dot);
+  }
+
+  &--circle::before {
+    content: "";
+    border-radius: 50%;
+    width: SizingTokens.$sizing-16;
+    height: SizingTokens.$sizing-16;
+    background-color: var(--sidebar-nav-item-color-dot);
+  }
+
+  &--none {
+    background-color: transparent;
+  }
+}
+
+.SidebarNavItem-iconSvg {
+  width: SizingTokens.$sizing-16;
+  height: SizingTokens.$sizing-16;
+  fill: NavigationColorTokens.$navigation-icon;
+}
+
+.SidebarNavItem:hover .SidebarNavItem-iconSvg,
+.SidebarNavItem--active .SidebarNavItem-iconSvg {
+  fill: NavigationColorTokens.$navigation-icon-hover;
+}
+
+.SidebarNavItem-icon--red { --sidebar-nav-item-color-dot: #{CustomizationColorTokens.$customization-red-background}; }
+.SidebarNavItem-icon--orange { --sidebar-nav-item-color-dot: #{CustomizationColorTokens.$customization-orange-background}; }
+.SidebarNavItem-icon--yellow-orange { --sidebar-nav-item-color-dot: #{CustomizationColorTokens.$customization-yellow-orange-background}; }
+.SidebarNavItem-icon--yellow { --sidebar-nav-item-color-dot: #{CustomizationColorTokens.$customization-yellow-background}; }
+.SidebarNavItem-icon--yellow-green { --sidebar-nav-item-color-dot: #{CustomizationColorTokens.$customization-yellow-green-background}; }
+.SidebarNavItem-icon--green { --sidebar-nav-item-color-dot: #{CustomizationColorTokens.$customization-green-background}; }
+.SidebarNavItem-icon--blue-green { --sidebar-nav-item-color-dot: #{CustomizationColorTokens.$customization-blue-green-background}; }
+.SidebarNavItem-icon--aqua { --sidebar-nav-item-color-dot: #{CustomizationColorTokens.$customization-aqua-background}; }
+.SidebarNavItem-icon--blue { --sidebar-nav-item-color-dot: #{CustomizationColorTokens.$customization-blue-background}; }
+.SidebarNavItem-icon--indigo { --sidebar-nav-item-color-dot: #{CustomizationColorTokens.$customization-indigo-background}; }
+.SidebarNavItem-icon--purple { --sidebar-nav-item-color-dot: #{CustomizationColorTokens.$customization-purple-background}; }
+.SidebarNavItem-icon--magenta { --sidebar-nav-item-color-dot: #{CustomizationColorTokens.$customization-magenta-background}; }
+.SidebarNavItem-icon--hot-pink { --sidebar-nav-item-color-dot: #{CustomizationColorTokens.$customization-hot-pink-background}; }
+.SidebarNavItem-icon--pink { --sidebar-nav-item-color-dot: #{CustomizationColorTokens.$customization-pink-background}; }
+.SidebarNavItem-icon--cool-gray { --sidebar-nav-item-color-dot: #{CustomizationColorTokens.$customization-cool-gray-background}; }
+
+.SidebarNavItem-label {
+  flex: 1;
+
+  .SidebarNavItem:hover &,
+  .SidebarNavItem--active & {
+    color: NavigationColorTokens.$navigation-text;
+  }
+}
+
+// ─── Sections ────────────────────────────────────────────────────────────────
+.SidebarSection {
+  margin-top: SpacingTokens.$spacing-8;
+}
+
+.SidebarSection-header {
+  display: flex;
+  align-items: center;
+  gap: SpacingTokens.$spacing-8;
+  padding: SpacingTokens.$spacing-4 SpacingTokens.$spacing-12;
+  cursor: pointer;
+  margin: 0 SpacingTokens.$spacing-4 0 SpacingTokens.$spacing-4;
+  border-radius: BorderRadiusTokens.$medium;
+
+  &:hover {
+    background-color: NavigationColorTokens.$navigation-background-hover;
+  }
+}
+
+.SidebarSection-chevron {
+  fill: NavigationColorTokens.$navigation-icon;
+  flex-shrink: 0;
+  transition: transform 0.15s;
+  transform: rotate(90deg);
+
+  &--collapsed {
+    transform: rotate(0deg);
+  }
+}
+
+.SidebarSection-title {
+  color: NavigationColorTokens.$navigation-text-weak;
+  flex: 1;
+}
+
+.SidebarSection-addButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: SizingTokens.$sizing-16;
+  height: SizingTokens.$sizing-16;
+  opacity: 0;
+  border-radius: BorderRadiusTokens.$small;
+
+  .SidebarSection-header:hover & {
+    opacity: 1;
+  }
+}
+
+.SidebarSection-addButtonIcon {
+  width: SizingTokens.$sizing-12;
+  height: SizingTokens.$sizing-12;
+  fill: NavigationColorTokens.$navigation-icon;
+}
+
+.SidebarSection-addButton:hover .SidebarSection-addButtonIcon {
+  fill: NavigationColorTokens.$navigation-icon-hover;
+}
+
+.SidebarSection-items {
+  margin-top: SpacingTokens.$spacing-4;
+}
+
+// ─── Settings Modal ───────────────────────────────────────────────────────────
+.SettingsModalNavList {
+  margin-top: SpacingTokens.$spacing-8;
+}
+
+.SettingsModalNavItem {
+  display: flex;
+  align-items: center;
+  gap: SpacingTokens.$spacing-8;
+  padding: SpacingTokens.$spacing-4 SpacingTokens.$spacing-8;
+}
+
+.SettingsModalNavItem-label {
+  flex: 1;
+}
+
+// ─── Invite Modal ─────────────────────────────────────────────────────────────
+.InviteModal-emailInput {
+  width: 100%;
+}

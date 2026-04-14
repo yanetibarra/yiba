@@ -1,0 +1,11 @@
+@use "asana/web/ui/link/secondary_link" as SecondaryLink;
+@use "asana/web/ui/link/link_base" as LinkBase;
+@use "asana/web/ui/link/inverse_link" as InverseLink;
+
+.SecondaryLinkButton--standardTheme {
+  @include LinkBase.secondaryLinkStructure(SecondaryLink.$theme);
+}
+
+.SecondaryLinkButton--inverseTheme {
+  @include LinkBase.secondaryLinkStructure(InverseLink.$themeColors);
+}

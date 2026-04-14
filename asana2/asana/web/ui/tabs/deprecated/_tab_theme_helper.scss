@@ -1,0 +1,55 @@
+@use "sass:list";
+@use "sass:map";
+
+@mixin applyTheme($theme) {
+  $expectedThemeKeys: ("boxShadow", "color");
+  @each $key, $value in $theme {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @if (map.has-key($theme, "boxShadow")) {
+    box-shadow: map.get($theme, "boxShadow");
+  }
+
+  @if (map.has-key($theme, "color")) {
+    color: map.get($theme, "color");
+  }
+}
+
+@mixin defaultTheme($theme) {
+  &.TabThemeHelper {
+    @include applyTheme($theme);
+  }
+}
+
+@mixin hoverTheme($theme) {
+  &.TabThemeHelper:hover {
+    @include applyTheme($theme);
+  }
+}
+
+@mixin selectedTheme($theme) {
+  &.TabThemeHelper.TabThemeHelper--isSelected,
+  &.TabThemeHelper:active {
+    @include applyTheme($theme);
+  }
+}
+
+@mixin paddingBottom($padding) {
+  &.TabThemeHelper {
+    padding-bottom: $padding;
+  }
+}
+
+@mixin transition($duration) {
+  &.TabThemeHelper {
+    transition-duration: $duration;
+    transition-property: box-shadow, color;
+  }
+}
+
+.TabThemeHelper {
+  cursor: pointer;
+}

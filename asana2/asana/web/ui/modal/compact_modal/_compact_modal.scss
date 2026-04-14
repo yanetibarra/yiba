@@ -1,0 +1,44 @@
+@use "asana/web/ui/scss/tokens/z_index/z_index_tokens" as ZIndexTokens;
+@use "asana/web/ui/loading_indicator/circular_loading_indicator_presentation" as
+  CircularLoadingIndicatorPresentation;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+.CompactModal {
+  
+  
+  position: relative;
+}
+
+.CompactModal-content {
+  background: ColorTokens.$background-weak;
+}
+
+.CompactModal-closeButton {
+  
+  position: absolute;
+  right: SpacingTokens.$spacing-24;
+  top: SpacingTokens.$spacing-24;
+  z-index: ZIndexTokens.$level-1;
+}
+
+.CompactModal-heading {
+  margin-bottom: SpacingTokens.$spacing-8;
+}
+
+.CompactModal-buttons {
+  margin-top: SpacingTokens.$spacing-32;
+}
+
+.CompactModal-button {
+  & + & {
+    margin: 0 0 0 SpacingTokens.$spacing-12;
+  }
+}
+
+.CompactModal-loadingIndicator {
+  @include CircularLoadingIndicatorPresentation.applyTheme(
+    $spinnerColor: ColorTokens.$icon-disabled,
+    $trackColor: transparent
+  );
+}

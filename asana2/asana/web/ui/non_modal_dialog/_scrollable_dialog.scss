@@ -1,0 +1,13 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+
+.ScrollableDialog-layerBox {
+  display: flex;
+  flex-direction: column;
+  max-height: SizingTokens.$sizing-240;
+  max-width: SizingTokens.$sizing-320;
+}
+
+.ScrollableDialog-scrollable {
+  padding: SpacingTokens.$spacing-16;
+}

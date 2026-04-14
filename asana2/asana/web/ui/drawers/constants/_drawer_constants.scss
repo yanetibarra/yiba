@@ -1,0 +1,21 @@
+@use "asana/web/ui/animation/duration_tokens" as DurationTokens;
+@use "asana/web/ui/animation/easing_functions" as EasingFunctions;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+
+$drawerOpenDuration: DurationTokens.$enterLarge;
+$drawerCloseDuration: DurationTokens.$exitLarge;
+$stepForwardDuration: DurationTokens.$enterSmall;
+$stepBackwardDuration: DurationTokens.$exitSmall;
+$stepOpacityForwardDuration: DurationTokens.$enterOpacitySmall;
+$stepOpacityBackwardDuration: DurationTokens.$exitOpacitySmall;
+
+$drawerOpenEasing: EasingFunctions.$enter;
+$drawerCloseEasing: EasingFunctions.$exit;
+$stepForwardEasing: EasingFunctions.$enter;
+$stepBackwardEasing: EasingFunctions.$exit;
+$stepOpacityEasing: EasingFunctions.$opacity;
+
+$horizontalPadding: SpacingTokens.$spacing-24;
+
+$dockedSmartChatWidth: SizingTokens.$sizing-400;

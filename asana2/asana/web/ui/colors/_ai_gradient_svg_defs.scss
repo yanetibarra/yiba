@@ -1,0 +1,17 @@
+@use "asana/web/ui/scss/tokens/color/ai/ai_color_tokens" as AiColorTokens;
+
+.AiGradientSvgDefs-stop1 {
+  stop-color: AiColorTokens.$ai-copilot-icon-1;
+}
+
+.AiGradientSvgDefs-stop2 {
+  stop-color: AiColorTokens.$ai-copilot-icon-2;
+}
+
+.AiGradientSvgDefs-legacyStop1 {
+  stop-color: AiColorTokens.$ai-copilot-icon-legacy-1;
+}
+
+.AiGradientSvgDefs-legacyStop2 {
+  stop-color: AiColorTokens.$ai-copilot-icon-legacy-2;
+}

@@ -1,0 +1,16 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$padding: SpacingTokens.$spacing-8 0;
+
+.ModalVerticalTabListPresentation {
+  background-color: ColorTokens.$background-weak;
+  border-right: 1px solid ColorTokens.$border;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ModalVerticalTabListPresentation-scrollable {
+  padding: $padding;
+}

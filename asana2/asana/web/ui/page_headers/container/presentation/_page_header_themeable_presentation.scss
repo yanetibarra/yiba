@@ -1,0 +1,77 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/z_index/z_index_tokens" as ZIndexTokens;
+@use "asana/web/ui/scss/tokens/color/box_shadow/box_shadow_color_tokens" as BoxShadowColorTokens;
+
+$pageHeaderHeight: 82px;
+
+@mixin noZIndex() {
+  &.PageHeaderThemeablePresentation {
+    z-index: 0;
+  }
+}
+
+@mixin boxShadow($boxShadow) {
+  &.PageHeaderThemeablePresentation {
+    box-shadow: $boxShadow;
+  }
+}
+
+@mixin noMinHeight() {
+  &.PageHeaderThemeablePresentation {
+    min-height: 0;
+  }
+}
+
+@mixin avatarGap($gap) {
+  .PageHeaderThemeablePresentation-avatarAndTitle {
+    gap: $gap;
+  }
+}
+
+@mixin boxShadowBottomSmall() {
+  &.PageHeaderThemeablePresentation {
+    @include boxShadow(BoxShadowColorTokens.$box-shadow-bottom-small);
+  }
+}
+
+.PageHeaderThemeablePresentation {
+  background: ColorTokens.$background-weak;
+  box-shadow: 0 1px 0 0 ColorTokens.$border;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  min-height: $pageHeaderHeight;
+  padding: SpacingTokens.$spacing-12 SpacingTokens.$spacing-24;
+  width: 100%;
+  z-index: ZIndexTokens.$level-2;
+
+  &.PageHeaderThemeablePresentation--withNavigation {
+    padding-bottom: 0;
+  }
+}
+
+.PageHeaderThemeablePresentation-breadcrumbsContainer {
+  height: SizingTokens.$sizing-28;
+  margin-bottom: SpacingTokens.$spacing-4;
+}
+
+.PageHeaderThemeablePresentation-avatarAndTitle {
+  min-width: 0;
+}
+
+.PageHeaderThemeablePresentation-title {
+  min-width: 0;
+}
+
+.PageHeaderThemeablePresentation-titleGroup {
+  min-width: 0;
+}
+
+.PageHeaderThemeablePresentation-breadcrumbs {
+  min-width: 0;
+}
+
+.PageHeaderThemeablePresentation .PageHeaderThemeablePresentation-navigation {
+  margin-top: SpacingTokens.$spacing-8;
+}

@@ -1,0 +1,26 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/buttons/button_group/button_group" as ButtonGroup;
+@use "asana/web/ui/buttons/presentation/themeable_button" as ThemeableButton;
+@use "asana/web/ui/buttons/subtle_toggle_button" as SubtleToggleButton;
+
+.FilterTrain-textButton {
+  @include ButtonGroup.whenNotLastChildSquareRight;
+  @include ThemeableButton.mediumFontWeight(Variables.$fontWeight-medium);
+
+  &.FilterTrain-textButton--isNotPressed {
+    @include ThemeableButton.applyThemes(SubtleToggleButton.$isNotPressedThemes);
+  }
+
+  &.FilterTrain-textButton--isPressed {
+    @include ThemeableButton.applyThemes(SubtleToggleButton.$isPressedThemes);
+    @include ThemeableButton.mediumPadding(0 SpacingTokens.$spacing-4 0 SpacingTokens.$spacing-8);
+  }
+}
+
+.FilterTrain-iconButton {
+  @include ButtonGroup.whenNotFirstChildSquareLeft;
+  @include ThemeableButton.mediumFontWeight(Variables.$fontWeight-medium);
+  @include ThemeableButton.mediumPadding(0 SpacingTokens.$spacing-8 0 SpacingTokens.$spacing-4);
+  @include ThemeableButton.applyThemes(SubtleToggleButton.$isPressedThemes);
+}

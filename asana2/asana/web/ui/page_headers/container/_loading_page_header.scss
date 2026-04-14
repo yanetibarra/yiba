@@ -1,0 +1,57 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/page_headers/container/presentation/page_header_themeable_presentation" as
+  PageHeaderThemeablePresentation;
+@use "luna-ui/src/components/placeholders/placeholder_variables" as PlaceholderVariables;
+@use "asana/web/ui/page_headers/static_chip_icon/static_chip_icon" as StaticChipIcon;
+
+.LoadingPageHeader {
+  &.LoadingPageHeader--boxShadow {
+    @include PageHeaderThemeablePresentation.boxShadowBottomSmall;
+  }
+
+  &.LoadingPageHeader--none {
+    @include PageHeaderThemeablePresentation.boxShadow(none);
+  }
+}
+
+.LoadingPageHeader-shimmer {
+  @include PlaceholderVariables.PlaceholderShimmering;
+  border-radius: BorderRadiusTokens.$small;
+}
+
+.LoadingPageHeader-breadcrumbs {
+  height: SizingTokens.$sizing-16;
+  margin: calc(SpacingTokens.$spacing-4 * 1.5) 0;
+  width: SizingTokens.$sizing-96;
+}
+
+.LoadingPageHeader-avatar {
+  border-radius: StaticChipIcon.$borderRadius;
+  height: SizingTokens.$sizing-28;
+  width: SizingTokens.$sizing-28;
+}
+
+.LoadingPageHeader-title {
+  height: SizingTokens.$sizing-20;
+  margin: SpacingTokens.$spacing-4 0;
+  width: SizingTokens.$sizing-200;
+}
+
+.LoadingPageHeader-titleActions {
+  height: SizingTokens.$sizing-20;
+  margin: SpacingTokens.$spacing-4 0;
+  width: SizingTokens.$sizing-64;
+}
+
+.LoadingPageHeader-actionsButtons {
+  height: SizingTokens.$sizing-28;
+  width: SizingTokens.$sizing-96;
+}
+
+.LoadingPageHeader-navigationTab {
+  height: SizingTokens.$sizing-20;
+  margin: SpacingTokens.$spacing-4 0;
+  width: SizingTokens.$sizing-80;
+}

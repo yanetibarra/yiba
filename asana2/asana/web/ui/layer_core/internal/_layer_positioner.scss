@@ -1,0 +1,90 @@
+@use "asana/web/ui/scss/tokens/z_index/z_index_tokens" as ZIndexTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+$width: 100vw;
+
+@mixin zIndex($zIndex) {
+  &.LayerPositioner {
+    
+    z-index: $zIndex;
+  }
+}
+
+@mixin sideBelow() {
+  .LayerPositioner--below & {
+    @content;
+  }
+}
+
+@mixin sideAbove() {
+  .LayerPositioner--above & {
+    @content;
+  }
+}
+
+@mixin alignRight() {
+  .LayerPositioner--alignRight & {
+    @content;
+  }
+}
+
+@mixin alignLeft() {
+  .LayerPositioner--alignLeft & {
+    @content;
+  }
+}
+
+.LayerPositioner {
+  @include zIndex(ZIndexTokens.$level-layer);
+
+  align-items: flex-start;
+  display: flex;
+  font-size: Variables.$fontSize-base;
+  height: 0;
+  position: fixed;
+  
+  
+  width: $width;
+
+  
+  
+  
+  
+  
+
+  &.LayerPositioner--left,
+  &.LayerPositioner--alignRight {
+    justify-content: flex-end;
+    margin-left: -$width;
+  }
+  &.LayerPositioner--alignCenter {
+    justify-content: center;
+    margin-left: -$width * 0.5;
+  }
+
+  &.LayerPositioner--alignMiddle {
+    align-items: center;
+  }
+}
+
+.LayerPositioner-layer {
+  pointer-events: none;
+  position: relative; 
+
+  .LayerPositioner--above &,
+  .LayerPositioner--alignBottom & {
+    transform: translateY(-100%);
+  }
+}
+
+.LayerPositioner-layer > * {
+  pointer-events: auto;
+}
+
+.LayerPositioner-transitioner {
+  height: 100%;
+}
+
+.LayerPositioner--animatePositionChanges {
+  transition-duration: Variables.$timing-xs;
+  transition-property: top, left;
+}

@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const MobileIcon: IconType = defineIcon("MobileIcon", "M26 28V4c0-2.206-1.794-4-4-4H10C7.794 0 6 1.794 6 4v24c0 2.206 1.794 4 4 4h12c2.206 0 4-1.794 4-4ZM8 28V4c0-1.103.897-2 2-2h4.275c.122.847.844 1.5 1.725 1.5.881 0 1.603-.653 1.725-1.5H22c1.103 0 2 .897 2 2v24c0 1.103-.897 2-2 2H10c-1.103 0-2-.897-2-2Zm10.5-1a1 1 0 0 1-1 1h-3a1 1 0 1 1 0-2h3a1 1 0 0 1 1 1Z");

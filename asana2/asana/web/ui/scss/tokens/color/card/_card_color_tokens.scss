@@ -1,0 +1,85 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    card-background: (
+      light: #fff,
+      dark: #2a2c2e,
+    ),
+    card-background-rgb: (
+      static: #fff,
+      light: (
+        255,
+        255,
+        255,
+      ),
+      dark: (
+        42,
+        44,
+        46,
+      ),
+    ),
+  ),
+  maroon: (
+    card-background: (
+      light: #fff,
+      dark: #33272d,
+    ),
+    card-background-rgb: (
+      static: #fff,
+      light: (
+        255,
+        255,
+        255,
+      ),
+      dark: (
+        51,
+        39,
+        45,
+      ),
+    ),
+  ),
+  forest: (
+    card-background: (
+      light: #fff,
+      dark: #212f2b,
+    ),
+    card-background-rgb: (
+      static: #fff,
+      light: (
+        255,
+        255,
+        255,
+      ),
+      dark: (
+        33,
+        47,
+        43,
+      ),
+    ),
+  ),
+  midnight: (
+    card-background: (
+      light: #fff,
+      dark: #272b36,
+    ),
+    card-background-rgb: (
+      static: #fff,
+      light: (
+        255,
+        255,
+        255,
+      ),
+      dark: (
+        39,
+        43,
+        54,
+      ),
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$card-background: ColorTokenHelpers.defineColorToken($tokens, card-background);
+$card-background-rgb: ColorTokenHelpers.defineColorToken($tokens, card-background-rgb);
+

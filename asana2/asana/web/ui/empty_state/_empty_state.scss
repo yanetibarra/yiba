@@ -1,0 +1,9 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+
+.EmptyState {
+  max-width: SizingTokens.$sizing-640;
+}
+
+.EmptyState-ctaButtons {
+  max-width: 100%;
+}

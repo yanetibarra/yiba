@@ -1,0 +1,102 @@
+@use "asana/web/ui/scss/tokens/color/customization/customization_color_tokens" as
+  CustomizationColorTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/icons/compound/compound_icon" as CompoundIcon;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "sass:list";
+@use "sass:map";
+
+@mixin _applyTheme($theme) {
+  $expectedKeys: ("innerColor", "backgroundColor");
+  @each $key, $value in $theme {
+    @if not list.index($expectedKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedKeys}";
+    }
+  }
+
+  .TokenRemoveButton-icon {
+    @include CompoundIcon.color(
+      map.get($theme, "innerColor"),
+      map.get($theme, "backgroundColor"),
+      map.get($theme, "backgroundColor")
+    );
+  }
+}
+
+@mixin applyThemes($themes) {
+  $expectedThemes: ("default", "hover");
+  @each $key, $value in $themes {
+    @if not list.index($expectedThemes, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemes}";
+    }
+  }
+
+  &.TokenRemoveButton {
+    @if (map.has-key($themes, "default")) {
+      @include _applyTheme(map.get($themes, "default"));
+    }
+  }
+
+  &.TokenRemoveButton:hover {
+    @if (map.has-key($themes, "hover")) {
+      @include _applyTheme(map.get($themes, "hover"));
+    }
+  }
+}
+
+@mixin colorStyle($colorName) {
+  @include _applyTheme(
+    (
+      innerColor: Variables.customizationPaletteValue($colorName, "text"),
+      backgroundColor: transparent,
+    )
+  );
+  &:hover {
+    @include _applyTheme(
+      (
+        innerColor: Variables.customizationPaletteValue($colorName, "core"),
+        backgroundColor: Variables.customizationPaletteValue($colorName, "text"),
+      )
+    );
+  }
+}
+
+.TokenRemoveButton {
+  cursor: pointer;
+
+  &.TokenRemoveButton--default {
+    @include applyThemes(
+      (
+        default: (
+          innerColor: CustomizationColorTokens.$customization-foreground-weak,
+          backgroundColor: transparent,
+        ),
+        hover: (
+          innerColor: CustomizationColorTokens.$customization-background-weak,
+          backgroundColor: CustomizationColorTokens.$customization-foreground-weak,
+        ),
+      )
+    );
+  }
+
+  &.TokenRemoveButton--invalid {
+    @include applyThemes(
+      (
+        default: (
+          innerColor: ColorTokens.$danger-icon,
+          backgroundColor: transparent,
+        ),
+        hover: (
+          innerColor: ColorTokens.$background-weak,
+          backgroundColor: ColorTokens.$danger-icon,
+        ),
+      )
+    );
+  }
+
+  @each $colorName in Variables.$customizationPaletteOptions {
+    &.TokenRemoveButton--#{Variables.classNameForCustomizationPaletteColorName($colorName)} {
+      @include colorStyle($colorName);
+    }
+  }
+}

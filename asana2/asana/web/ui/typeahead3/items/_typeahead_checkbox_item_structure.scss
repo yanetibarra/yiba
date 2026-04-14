@@ -1,0 +1,155 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/icons/icon" as Icon;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/text" as Text;
+@use "sass:map";
+@use "asana/web/ui/avatar/avatar_photo" as AvatarPhoto;
+@use "asana/web/ui/typeahead3/items/typeahead_item_blue_highlight" as TypeaheadItemBlueHighlight;
+
+$vPadding: SpacingTokens.$spacing-8;
+$hPadding: SpacingTokens.$spacing-16;
+$iconWidth: AvatarPhoto.$diameterSmall;
+$lineHeight: map.get(Text.$body, line-height);
+$dividingSpacing: SpacingTokens.$spacing-8;
+
+@mixin whenHighlighted {
+  .TypeaheadCheckboxItemStructure--highlighted & {
+    @content;
+  }
+}
+
+@mixin whenDisabled {
+  .TypeaheadCheckboxItemStructure--disabled & {
+    @content;
+  }
+}
+
+@mixin subtitleIcon {
+  height: Icon.$xs;
+  vertical-align: text-bottom;
+  width: Icon.$xs;
+}
+
+@mixin fullSubtitle {
+  & .TypeaheadCheckboxItemStructure-subtitle {
+    flex-shrink: 0;
+  }
+}
+
+.TypeaheadCheckboxItemStructure {
+  @include TypeaheadItemBlueHighlight.defaultLeftBorder;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: $vPadding $hPadding $vPadding ($hPadding - TypeaheadItemBlueHighlight.$borderWidth);
+}
+
+.TypeaheadCheckboxItemStructure--enabled {
+  background: ColorTokens.$background-weak;
+  cursor: pointer;
+
+  &.TypeaheadCheckboxItemStructure--highlighted {
+    @include TypeaheadItemBlueHighlight.hasBlueLeftBorderOnHighlight;
+    background-color: ColorTokens.$background-hover;
+    
+    color: ColorTokens.$text;
+  }
+}
+
+.TypeaheadCheckboxItemStructure--disabled {
+  background: ColorTokens.$background-weak;
+  color: ColorTokens.$text-disabled;
+  fill: ColorTokens.$icon-disabled;
+}
+
+.TypeaheadCheckboxItemStructure-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0;
+
+  &.TypeaheadCheckboxItemStructure-body--subtitleOnRight {
+    flex-direction: row;
+  }
+}
+
+.TypeaheadCheckboxItemStructure-checkboxContainer {
+  align-items: center;
+  display: flex;
+  height: $lineHeight;
+  margin-right: $dividingSpacing;
+}
+
+.TypeaheadCheckboxItemStructure-iconLeftContainer {
+  align-items: center;
+  display: flex;
+  fill: ColorTokens.$icon;
+  flex-shrink: 0;
+  
+  height: $lineHeight;
+  justify-content: center;
+  margin-right: $dividingSpacing;
+  width: $iconWidth;
+
+  .TypeaheadCheckboxItemStructure--disabled & {
+    fill: ColorTokens.$icon-disabled;
+  }
+}
+
+.TypeaheadCheckboxItemStructure-iconRightContainer {
+  align-items: center;
+  display: flex;
+  fill: ColorTokens.$icon;
+  flex-shrink: 0;
+  height: $lineHeight;
+  margin-left: $dividingSpacing;
+
+  .TypeaheadCheckboxItemStructure--disabled & {
+    fill: ColorTokens.$icon-disabled;
+  }
+}
+
+.TypeaheadCheckboxItemStructure-title {
+  line-height: $lineHeight;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.TypeaheadCheckboxItemStructure-title--allowMultiline {
+  
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; 
+  max-height: 2 * $lineHeight;
+  white-space: normal;
+}
+
+.TypeaheadCheckboxItemStructure-title--noAllowMultiline {
+  white-space: nowrap;
+}
+
+.TypeaheadCheckboxItemStructure-subtitle {
+  color: ColorTokens.$text-weak;
+  fill: ColorTokens.$icon;
+  font-size: Variables.$fontSize-small;
+  line-height: $lineHeight;
+  
+  min-width: 50px;
+  white-space: nowrap;
+
+  .TypeaheadCheckboxItemStructure--disabled & {
+    color: ColorTokens.$text-disabled;
+    fill: ColorTokens.$icon-disabled;
+  }
+}
+
+.TypeaheadCheckboxItemStructure-subtitleOnRight {
+  margin-left: $dividingSpacing;
+}
+
+.TypeaheadCheckboxItemStructure-subtitleBelow {
+  display: flex;
+  
+  min-width: 0;
+}

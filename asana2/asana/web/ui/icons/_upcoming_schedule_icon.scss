@@ -1,0 +1,11 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+
+@mixin UpcomingScheduleIcon {
+  $lineSize: Variables.$spacing-bufferDeprecated;
+  $size: 10px;
+  border: solid $lineSize ColorTokens.$border;
+  border-radius: 50%;
+  height: $size;
+  width: $size;
+}

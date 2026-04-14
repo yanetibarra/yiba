@@ -1,0 +1,371 @@
+@use "asana/web/ui/scss/tokens/color/deprecated/deprecated_color_tokens" as DeprecatedColorTokens;
+@use "asana/web/ui/scss/tokens/color/customization/customization_color_tokens" as
+  CustomizationColorTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "sass:map";
+
+$white: #fff;
+$_lightGray-1: #f6f8f9;
+$_lightGray-2: #e8ecee;
+$black: #000;
+
+$green: #25e8c8;
+$darkGreen: #00bf9c;
+$brightGreen: #58f5d9;
+$medGreen: #b0fff1;
+$lightGreen: #e2fffa;
+$fadedGreen: #b2ebe1;
+
+$teal: #14aaf5;
+$darkTeal: #008ce3;
+$brightTeal: #32c1ff;
+$medTeal: #caeeff;
+$lightTeal: #edf8ff;
+
+$purple: #796eff;
+$darkPurple: #635ac7;
+$brightPurple: #9287ff;
+$medPurple: #aba3ff;
+$lightPurple: #f0f0ff;
+
+$gold: #fcbd01;
+$darkGold: #f2a100;
+$brightGold: #ffe01b;
+$medGold: #fff78f;
+$lightGold: #fffede;
+
+$darkCoral: #ed4758;
+$brightCoral: #ff7381;
+$medCoral: #ff9ca5;
+$lightCoral: #ffedef;
+
+$palette-colorCustomization: (
+  "red": (
+    core: CustomizationColorTokens.$customization-red-background,
+    core-rgb: CustomizationColorTokens.$customization-red-background-rgb,
+    core-hover: CustomizationColorTokens.$customization-red-background-hover,
+    core-higherContrast: CustomizationColorTokens.$customization-red-text-deprecated,
+    text: CustomizationColorTokens.$customization-red-foreground,
+    text-hover: CustomizationColorTokens.$customization-red-foreground-hover,
+    prototype-background: CustomizationColorTokens.$customization-red-background-prototype,
+    prototype-icon: CustomizationColorTokens.$customization-red-icon-prototype,
+    prototype-border: CustomizationColorTokens.$customization-red-border-prototype,
+    inverse-prototype-background:
+      CustomizationColorTokens.$customization-red-background-inverse-prototype,
+    inverse-prototype-icon: CustomizationColorTokens.$customization-red-icon-inverse-prototype,
+    inverse-prototype-border: CustomizationColorTokens.$customization-red-border-inverse-prototype,
+  ),
+  "orange": (
+    core: CustomizationColorTokens.$customization-orange-background,
+    core-rgb: CustomizationColorTokens.$customization-orange-background-rgb,
+    core-hover: CustomizationColorTokens.$customization-orange-background-hover,
+    core-higherContrast: CustomizationColorTokens.$customization-orange-text-deprecated,
+    text: CustomizationColorTokens.$customization-orange-foreground,
+    text-hover: CustomizationColorTokens.$customization-orange-foreground-hover,
+    prototype-background: CustomizationColorTokens.$customization-orange-background-prototype,
+    prototype-icon: CustomizationColorTokens.$customization-orange-icon-prototype,
+    prototype-border: CustomizationColorTokens.$customization-orange-border-prototype,
+    inverse-prototype-background:
+      CustomizationColorTokens.$customization-orange-background-inverse-prototype,
+    inverse-prototype-icon: CustomizationColorTokens.$customization-orange-icon-inverse-prototype,
+    inverse-prototype-border:
+      CustomizationColorTokens.$customization-orange-border-inverse-prototype,
+  ),
+  "yellow-orange": (
+    core: CustomizationColorTokens.$customization-yellow-orange-background,
+    core-rgb: CustomizationColorTokens.$customization-yellow-orange-background-rgb,
+    core-hover: CustomizationColorTokens.$customization-yellow-orange-background-hover,
+    core-higherContrast: CustomizationColorTokens.$customization-yellow-orange-text-deprecated,
+    text: CustomizationColorTokens.$customization-yellow-orange-foreground,
+    text-hover: CustomizationColorTokens.$customization-yellow-orange-foreground-hover,
+    prototype-background: CustomizationColorTokens.$customization-yellow-orange-background-prototype,
+    prototype-icon: CustomizationColorTokens.$customization-yellow-orange-icon-prototype,
+    prototype-border: CustomizationColorTokens.$customization-yellow-orange-border-prototype,
+    inverse-prototype-background:
+      CustomizationColorTokens.$customization-yellow-orange-background-inverse-prototype,
+    inverse-prototype-icon:
+      CustomizationColorTokens.$customization-yellow-orange-icon-inverse-prototype,
+    inverse-prototype-border:
+      CustomizationColorTokens.$customization-yellow-orange-border-inverse-prototype,
+  ),
+  "yellow": (
+    core: CustomizationColorTokens.$customization-yellow-background,
+    core-rgb: CustomizationColorTokens.$customization-yellow-background-rgb,
+    core-hover: CustomizationColorTokens.$customization-yellow-background-hover,
+    core-higherContrast: CustomizationColorTokens.$customization-yellow-text-deprecated,
+    text: CustomizationColorTokens.$customization-yellow-foreground,
+    text-hover: CustomizationColorTokens.$customization-yellow-foreground-hover,
+    prototype-background: CustomizationColorTokens.$customization-yellow-background-prototype,
+    prototype-icon: CustomizationColorTokens.$customization-yellow-icon-prototype,
+    prototype-border: CustomizationColorTokens.$customization-yellow-border-prototype,
+    inverse-prototype-background:
+      CustomizationColorTokens.$customization-yellow-background-inverse-prototype,
+    inverse-prototype-icon: CustomizationColorTokens.$customization-yellow-icon-inverse-prototype,
+    inverse-prototype-border:
+      CustomizationColorTokens.$customization-yellow-border-inverse-prototype,
+  ),
+  "yellow-green": (
+    core: CustomizationColorTokens.$customization-yellow-green-background,
+    core-rgb: CustomizationColorTokens.$customization-yellow-green-background-rgb,
+    core-hover: CustomizationColorTokens.$customization-yellow-green-background-hover,
+    core-higherContrast: CustomizationColorTokens.$customization-yellow-green-text-deprecated,
+    text: CustomizationColorTokens.$customization-yellow-green-foreground,
+    text-hover: CustomizationColorTokens.$customization-yellow-green-foreground-hover,
+    prototype-background: CustomizationColorTokens.$customization-yellow-green-background-prototype,
+    prototype-icon: CustomizationColorTokens.$customization-yellow-green-icon-prototype,
+    prototype-border: CustomizationColorTokens.$customization-yellow-green-border-prototype,
+    inverse-prototype-background:
+      CustomizationColorTokens.$customization-yellow-green-background-inverse-prototype,
+    inverse-prototype-icon:
+      CustomizationColorTokens.$customization-yellow-green-icon-inverse-prototype,
+    inverse-prototype-border:
+      CustomizationColorTokens.$customization-yellow-green-border-inverse-prototype,
+  ),
+  "green": (
+    core: CustomizationColorTokens.$customization-green-background,
+    core-rgb: CustomizationColorTokens.$customization-green-background-rgb,
+    core-hover: CustomizationColorTokens.$customization-green-background-hover,
+    core-higherContrast: CustomizationColorTokens.$customization-green-text-deprecated,
+    text: CustomizationColorTokens.$customization-green-foreground,
+    text-hover: CustomizationColorTokens.$customization-green-foreground-hover,
+    prototype-background: CustomizationColorTokens.$customization-green-background-prototype,
+    prototype-icon: CustomizationColorTokens.$customization-green-icon-prototype,
+    prototype-border: CustomizationColorTokens.$customization-green-border-prototype,
+    inverse-prototype-background:
+      CustomizationColorTokens.$customization-green-background-inverse-prototype,
+    inverse-prototype-icon: CustomizationColorTokens.$customization-green-icon-inverse-prototype,
+    inverse-prototype-border: CustomizationColorTokens.$customization-green-border-inverse-prototype,
+  ),
+  "blue-green": (
+    core: CustomizationColorTokens.$customization-blue-green-background,
+    core-rgb: CustomizationColorTokens.$customization-blue-green-background-rgb,
+    core-hover: CustomizationColorTokens.$customization-blue-green-background-hover,
+    core-higherContrast: CustomizationColorTokens.$customization-blue-green-text-deprecated,
+    text: CustomizationColorTokens.$customization-blue-green-foreground,
+    text-hover: CustomizationColorTokens.$customization-blue-green-foreground-hover,
+    prototype-background: CustomizationColorTokens.$customization-blue-green-background-prototype,
+    prototype-icon: CustomizationColorTokens.$customization-blue-green-icon-prototype,
+    prototype-border: CustomizationColorTokens.$customization-blue-green-border-prototype,
+    inverse-prototype-background:
+      CustomizationColorTokens.$customization-blue-green-background-inverse-prototype,
+    inverse-prototype-icon:
+      CustomizationColorTokens.$customization-blue-green-icon-inverse-prototype,
+    inverse-prototype-border:
+      CustomizationColorTokens.$customization-blue-green-border-inverse-prototype,
+  ),
+  "aqua": (
+    core: CustomizationColorTokens.$customization-aqua-background,
+    core-rgb: CustomizationColorTokens.$customization-aqua-background-rgb,
+    core-hover: CustomizationColorTokens.$customization-aqua-background-hover,
+    core-higherContrast: CustomizationColorTokens.$customization-aqua-text-deprecated,
+    text: CustomizationColorTokens.$customization-aqua-foreground,
+    text-hover: CustomizationColorTokens.$customization-aqua-foreground-hover,
+    prototype-background: CustomizationColorTokens.$customization-aqua-background-prototype,
+    prototype-icon: CustomizationColorTokens.$customization-aqua-icon-prototype,
+    prototype-border: CustomizationColorTokens.$customization-aqua-border-prototype,
+    inverse-prototype-background:
+      CustomizationColorTokens.$customization-aqua-background-inverse-prototype,
+    inverse-prototype-icon: CustomizationColorTokens.$customization-aqua-icon-inverse-prototype,
+    inverse-prototype-border: CustomizationColorTokens.$customization-aqua-border-inverse-prototype,
+  ),
+  "blue": (
+    core: CustomizationColorTokens.$customization-blue-background,
+    core-rgb: CustomizationColorTokens.$customization-blue-background-rgb,
+    core-hover: CustomizationColorTokens.$customization-blue-background-hover,
+    core-higherContrast: CustomizationColorTokens.$customization-blue-text-deprecated,
+    text: CustomizationColorTokens.$customization-blue-foreground,
+    text-hover: CustomizationColorTokens.$customization-blue-foreground-hover,
+    prototype-background: CustomizationColorTokens.$customization-blue-background-prototype,
+    prototype-icon: CustomizationColorTokens.$customization-blue-icon-prototype,
+    prototype-border: CustomizationColorTokens.$customization-blue-border-prototype,
+    inverse-prototype-background:
+      CustomizationColorTokens.$customization-blue-background-inverse-prototype,
+    inverse-prototype-icon: CustomizationColorTokens.$customization-blue-icon-inverse-prototype,
+    inverse-prototype-border: CustomizationColorTokens.$customization-blue-border-inverse-prototype,
+  ),
+  "indigo": (
+    core: CustomizationColorTokens.$customization-indigo-background,
+    core-rgb: CustomizationColorTokens.$customization-indigo-background-rgb,
+    core-hover: CustomizationColorTokens.$customization-indigo-background-hover,
+    core-higherContrast: CustomizationColorTokens.$customization-indigo-text-deprecated,
+    text: CustomizationColorTokens.$customization-indigo-foreground,
+    text-hover: CustomizationColorTokens.$customization-indigo-foreground-hover,
+    prototype-background: CustomizationColorTokens.$customization-indigo-background-prototype,
+    prototype-icon: CustomizationColorTokens.$customization-indigo-icon-prototype,
+    prototype-border: CustomizationColorTokens.$customization-indigo-border-prototype,
+    inverse-prototype-background:
+      CustomizationColorTokens.$customization-indigo-background-inverse-prototype,
+    inverse-prototype-icon: CustomizationColorTokens.$customization-indigo-icon-inverse-prototype,
+    inverse-prototype-border:
+      CustomizationColorTokens.$customization-indigo-border-inverse-prototype,
+  ),
+  "purple": (
+    core: CustomizationColorTokens.$customization-purple-background,
+    core-rgb: CustomizationColorTokens.$customization-purple-background-rgb,
+    core-hover: CustomizationColorTokens.$customization-purple-background-hover,
+    core-higherContrast: CustomizationColorTokens.$customization-purple-text-deprecated,
+    text: CustomizationColorTokens.$customization-purple-foreground,
+    text-hover: CustomizationColorTokens.$customization-purple-foreground-hover,
+    prototype-background: CustomizationColorTokens.$customization-purple-background-prototype,
+    prototype-icon: CustomizationColorTokens.$customization-purple-icon-prototype,
+    prototype-border: CustomizationColorTokens.$customization-purple-border-prototype,
+    inverse-prototype-background:
+      CustomizationColorTokens.$customization-purple-background-inverse-prototype,
+    inverse-prototype-icon: CustomizationColorTokens.$customization-purple-icon-inverse-prototype,
+    inverse-prototype-border:
+      CustomizationColorTokens.$customization-purple-border-inverse-prototype,
+  ),
+  "magenta": (
+    core: CustomizationColorTokens.$customization-magenta-background,
+    core-rgb: CustomizationColorTokens.$customization-magenta-background-rgb,
+    core-hover: CustomizationColorTokens.$customization-magenta-background-hover,
+    core-higherContrast: CustomizationColorTokens.$customization-magenta-text-deprecated,
+    text: CustomizationColorTokens.$customization-magenta-foreground,
+    text-hover: CustomizationColorTokens.$customization-magenta-foreground-hover,
+    prototype-background: CustomizationColorTokens.$customization-magenta-background-prototype,
+    prototype-icon: CustomizationColorTokens.$customization-magenta-icon-prototype,
+    prototype-border: CustomizationColorTokens.$customization-magenta-border-prototype,
+    inverse-prototype-background:
+      CustomizationColorTokens.$customization-magenta-background-inverse-prototype,
+    inverse-prototype-icon: CustomizationColorTokens.$customization-magenta-icon-inverse-prototype,
+    inverse-prototype-border:
+      CustomizationColorTokens.$customization-magenta-border-inverse-prototype,
+  ),
+  "hot-pink": (
+    core: CustomizationColorTokens.$customization-hot-pink-background,
+    core-rgb: CustomizationColorTokens.$customization-hot-pink-background-rgb,
+    core-hover: CustomizationColorTokens.$customization-hot-pink-background-hover,
+    core-higherContrast: CustomizationColorTokens.$customization-hot-pink-text-deprecated,
+    text: CustomizationColorTokens.$customization-hot-pink-foreground,
+    text-hover: CustomizationColorTokens.$customization-hot-pink-foreground-hover,
+    prototype-background: CustomizationColorTokens.$customization-hot-pink-background-prototype,
+    prototype-icon: CustomizationColorTokens.$customization-hot-pink-icon-prototype,
+    prototype-border: CustomizationColorTokens.$customization-hot-pink-border-prototype,
+    inverse-prototype-background:
+      CustomizationColorTokens.$customization-hot-pink-background-inverse-prototype,
+    inverse-prototype-icon: CustomizationColorTokens.$customization-hot-pink-icon-inverse-prototype,
+    inverse-prototype-border:
+      CustomizationColorTokens.$customization-hot-pink-border-inverse-prototype,
+  ),
+  "pink": (
+    core: CustomizationColorTokens.$customization-pink-background,
+    core-rgb: CustomizationColorTokens.$customization-pink-background-rgb,
+    core-hover: CustomizationColorTokens.$customization-pink-background-hover,
+    core-higherContrast: CustomizationColorTokens.$customization-pink-text-deprecated,
+    text: CustomizationColorTokens.$customization-pink-foreground,
+    text-hover: CustomizationColorTokens.$customization-pink-foreground-hover,
+    prototype-background: CustomizationColorTokens.$customization-pink-background-prototype,
+    prototype-icon: CustomizationColorTokens.$customization-pink-icon-prototype,
+    prototype-border: CustomizationColorTokens.$customization-pink-border-prototype,
+    inverse-prototype-background:
+      CustomizationColorTokens.$customization-pink-background-inverse-prototype,
+    inverse-prototype-icon: CustomizationColorTokens.$customization-pink-icon-inverse-prototype,
+    inverse-prototype-border: CustomizationColorTokens.$customization-pink-border-inverse-prototype,
+  ),
+  "cool-gray": (
+    core: CustomizationColorTokens.$customization-cool-gray-background,
+    core-rgb: CustomizationColorTokens.$customization-cool-gray-background-rgb,
+    core-hover: CustomizationColorTokens.$customization-cool-gray-background-hover,
+    core-higherContrast: CustomizationColorTokens.$customization-cool-gray-text-deprecated,
+    text: CustomizationColorTokens.$customization-cool-gray-foreground,
+    text-hover: CustomizationColorTokens.$customization-cool-gray-foreground-hover,
+    prototype-background: CustomizationColorTokens.$customization-cool-gray-background-prototype,
+    prototype-icon: CustomizationColorTokens.$customization-cool-gray-icon-prototype,
+    prototype-border: CustomizationColorTokens.$customization-cool-gray-border-prototype,
+    inverse-prototype-background:
+      CustomizationColorTokens.$customization-cool-gray-background-inverse-prototype,
+    inverse-prototype-icon: CustomizationColorTokens.$customization-cool-gray-icon-inverse-prototype,
+    inverse-prototype-border:
+      CustomizationColorTokens.$customization-cool-gray-border-inverse-prototype,
+  ),
+);
+
+$prototype-none: (
+  prototype-background: CustomizationColorTokens.$customization-background-prototype,
+  prototype-icon: CustomizationColorTokens.$customization-icon-prototype,
+  prototype-border: CustomizationColorTokens.$customization-border-prototype,
+  inverse-prototype-background: CustomizationColorTokens.$customization-background-inverse-prototype,
+  inverse-prototype-icon: CustomizationColorTokens.$customization-icon-inverse-prototype,
+  inverse-prototype-border: CustomizationColorTokens.$customization-border-inverse-prototype,
+);
+
+@function customizationPaletteValue($colorName, $colorVariant) {
+  @return map.get(map.get($palette-colorCustomization, $colorName), $colorVariant);
+}
+
+$customizationPaletteOptions: map.keys($palette-colorCustomization);
+
+@function classNameForCustomizationPaletteColorName($color) {
+  $colorToStyleName: (
+    "none": "None",
+    "red": "Red",
+    "orange": "Orange",
+    "yellow-orange": "YellowOrange",
+    "yellow": "Yellow",
+    "yellow-green": "YellowGreen",
+    "green": "Green",
+    "blue-green": "BlueGreen",
+    "aqua": "Aqua",
+    "blue": "Blue",
+    "indigo": "Indigo",
+    "purple": "Purple",
+    "magenta": "Magenta",
+    "hot-pink": "HotPink",
+    "pink": "Pink",
+    "cool-gray": "CoolGray",
+  );
+
+  @return map.get($colorToStyleName, $color);
+}
+
+$spacing-bufferDeprecated: 2px;
+
+$appMinWidth: SizingTokens.$sizing-320;
+$appMinHeight-tablet: SizingTokens.$sizing-720;
+$appMinHeight-mobile: SizingTokens.$sizing-320;
+
+$fontFamily-base:
+  -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial,
+  sans-serif;
+$fontFamily-monospace:
+  SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+$fontSize-xhuge: 90px;
+$fontSize-huge: 48px;
+$fontSize-jumbo: 32px;
+$fontSize-larger: 24px; 
+$fontSize-xlarge: 20px; 
+$fontSize-large: 16px; 
+$fontSize-base: 14px; 
+$fontSize-small: 12px; 
+
+$fontWeight-thin: 200;
+$fontWeight-light: 300;
+$fontWeight-normal: 400;
+$fontWeight-medium: 500;
+$fontWeight-bold: 700;
+
+$fontWeight-base: $fontWeight-normal;
+$fontWeight-title: $fontWeight-medium;
+
+$timing-xxs: 100ms;
+$timing-xs: 200ms;
+$timing-s: 250ms;
+
+$backgroundTransitionSettings: $timing-xs ease-in-out;
+
+@mixin gradient-corange(
+  $percent: 0%,
+  $brightCoralPercent: 50%,
+  $angle: to top right,
+  $goldDistance: 100%,
+  $opacity: 1
+) {
+  background: linear-gradient(
+    $angle,
+    rgba(DeprecatedColorTokens.$deprecated-coral, $opacity) $percent,
+    rgba($brightCoral, $opacity) $brightCoralPercent,
+    rgba($gold, $opacity) $goldDistance
+  );
+}
+

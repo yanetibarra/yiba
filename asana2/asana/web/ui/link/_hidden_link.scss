@@ -1,0 +1,7 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$theme: (
+  defaultColor: inherit,
+  hoverColor: ColorTokens.$primary-text-hover,
+  activeColor: ColorTokens.$primary-text-hover,
+);

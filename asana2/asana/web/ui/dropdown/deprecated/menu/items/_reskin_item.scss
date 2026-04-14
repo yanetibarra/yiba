@@ -1,0 +1,45 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/icons/icon" as Icon;
+@use "asana/web/ui/dropdown/deprecated/menu/items/deprecated_static_menu_item" as
+  DeprecatedStaticMenuItem;
+@use "asana/web/ui/dropdown/deprecated/menu/items/deprecated_static_menu_item_base" as
+  DeprecatedStaticMenuItemBase;
+
+@mixin MenuItem-label {
+  > .DeprecatedMenuItem-label {
+    @content;
+  }
+}
+
+$MenuItem-selectedItemMargin: (
+    DeprecatedStaticMenuItemBase.$selectStylePadding - DeprecatedStaticMenuItem.$selectedIconSize
+  ) *
+  0.5;
+
+.DeprecatedMenuItem-selectedIcon {
+  fill: ColorTokens.$icon;
+  flex-shrink: 0;
+  height: DeprecatedStaticMenuItem.$selectedIconSize;
+  margin-left: $MenuItem-selectedItemMargin - DeprecatedStaticMenuItemBase.$selectStylePadding;
+  margin-right: $MenuItem-selectedItemMargin;
+  width: DeprecatedStaticMenuItem.$selectedIconSize;
+}
+
+.DeprecatedMenuItem-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.DeprecatedMenuItem-itemIcon {
+  fill: inherit;
+  height: Icon.$m;
+  margin-right: SpacingTokens.$spacing-8;
+  width: Icon.$m;
+}
+
+.DeprecatedMenuItemBase {
+  cursor: pointer;
+}
+

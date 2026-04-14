@@ -1,0 +1,89 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/avatar/avatar_photo" as AvatarPhoto;
+@use "asana/web/ui/avatar/avatar_button" as AvatarButton;
+@use "asana/web/ui/avatar/facepile/facepile_button/facepile_button" as FacepileButton;
+
+@mixin _whenAncestorHovered {
+  @include AvatarButton.whenHovered {
+    @content;
+  }
+  @include FacepileButton.whenHovered {
+    @content;
+  }
+}
+
+@mixin _whenAncestorActive {
+  @include AvatarButton.whenActive {
+    @content;
+  }
+}
+
+@mixin structure($color: ColorTokens.$icon) {
+  background: transparent;
+  background-position: center center;
+  border: 1px dashed $color;
+  fill: $color;
+}
+
+@mixin size($size) {
+  &.AvatarPlaceholder {
+    height: $size;
+    width: $size;
+  }
+}
+
+@mixin noBorder {
+  &.AvatarPlaceholder {
+    border: unset;
+  }
+}
+
+.AvatarPlaceholder {
+  @include _whenAncestorHovered {
+    @include structure(ColorTokens.$icon-hover);
+    background-color: ColorTokens.$background-hover;
+  }
+  @include _whenAncestorActive {
+    @include structure(ColorTokens.$icon-active);
+    background-color: ColorTokens.$background-active;
+  }
+  @include structure;
+
+  align-items: center;
+  border-radius: 50%;
+  box-sizing: border-box;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.AvatarPlaceholder--xsmall {
+  @include size(AvatarPhoto.$diameterXSmall);
+}
+
+.AvatarPlaceholder--small {
+  @include size(AvatarPhoto.$diameterSmall);
+}
+
+.AvatarPlaceholder--medium {
+  @include size(AvatarPhoto.$diameterMedium);
+}
+
+.AvatarPlaceholder--large {
+  @include size(AvatarPhoto.$diameterLarge);
+}
+
+.AvatarPlaceholder--xlarge {
+  @include size(AvatarPhoto.$diameterXLarge);
+}
+
+.AvatarPlaceholder--huge {
+  @include size(AvatarPhoto.$diameterHuge);
+}
+
+.AvatarPlaceholder--mega {
+  @include size(AvatarPhoto.$diameterMega);
+}
+
+.AvatarPlaceholder--xmega {
+  @include size(AvatarPhoto.$diameterXMega);
+}

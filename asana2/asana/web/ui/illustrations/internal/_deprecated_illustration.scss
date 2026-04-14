@@ -1,0 +1,41 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+$sizeXSmall: SizingTokens.$sizing-72;
+$sizeSmall: SizingTokens.$sizing-96;
+$sizeMedium: SizingTokens.$sizing-160;
+$sizeLarge: SizingTokens.$sizing-200;
+$sizeXLarge: SizingTokens.$sizing-280;
+
+@mixin height($height) {
+  height: $height;
+  min-height: $height;
+  &.DeprecatedIllustration--scene {
+    min-width: 2 * $height;
+    width: 2 * $height;
+  }
+  &.DeprecatedIllustration--spot {
+    min-width: $height;
+    width: $height;
+  }
+}
+
+.DeprecatedIllustration {
+  &.DeprecatedIllustration--xsmall {
+    @include height($sizeXSmall);
+  }
+
+  &.DeprecatedIllustration--small {
+    @include height($sizeSmall);
+  }
+
+  &.DeprecatedIllustration--medium {
+    @include height($sizeMedium);
+  }
+
+  &.DeprecatedIllustration--large {
+    @include height($sizeLarge);
+  }
+
+  &.DeprecatedIllustration--xlarge {
+    @include height($sizeXLarge);
+  }
+}

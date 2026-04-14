@@ -1,0 +1,68 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+
+@use "asana/web/ui/scss/animations" as Animations;
+$smallSize: 16px;
+$mediumSize: 32px;
+$mediumMarginH: SpacingTokens.$spacing-4;
+
+@mixin spacingLarge {
+  margin: SpacingTokens.$spacing-24 auto;
+}
+
+@mixin spacingNone {
+  &.LoadingIndicator {
+    margin: 0 auto;
+  }
+}
+
+.LoadingIndicator {
+  animation: Animations-fadeIn 0.5s linear;
+  flex-shrink: 0;
+  overflow: hidden;
+
+  &--small {
+    height: $smallSize;
+    width: $smallSize;
+  }
+  &--medium {
+    height: $mediumSize;
+    margin: $mediumMarginH auto;
+    width: $mediumSize;
+  }
+}
+
+.LoadingIndicator-circle {
+  animation: LoadingIndicator-rotation 0.67s linear infinite;
+  
+  
+  
+  
+  
+  
+  
+  
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+CjxsaW5lYXJHcmFkaWVudCBpZD0nRmFzdExvYWRpbmdJbmRpY2F0b3ItbGluZWFyR3JhZGllbnQnIGdyYWRpZW50VW5pdHM9J3VzZXJTcGFjZU9uVXNlJyB4MT0nMy41NDQ5JyB5MT0nMTYnIHgyPScyOC4zODg4JyB5Mj0nMTYnPgo8c3RvcCBvZmZzZXQ9JzAuNDE2OScgc3RvcC1jb2xvcj0nIzlDQTZBRicvPgo8c3RvcCBvZmZzZXQ9JzAuOTM3Nicgc3RvcC1jb2xvcj0ncmdiYSgyNDYsMjQ4LDI0OSwwKScvPgo8L2xpbmVhckdyYWRpZW50Pgo8Y2lyY2xlIGN4PScxNicgY3k9JzE2JyByPScxMScgc3R5bGU9J2ZpbGw6IG5vbmU7IHN0cm9rZTogdXJsKCNGYXN0TG9hZGluZ0luZGljYXRvci1saW5lYXJHcmFkaWVudCk7IHN0cm9rZS13aWR0aDogMjsnPjwvY2lyY2xlPjwvc3ZnPg==");
+  height: 100%;
+  width: 100%;
+
+  &.LoadingIndicator-circle--inverse {
+    
+    
+    
+    
+    
+    
+    
+    
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+CiAgPGxpbmVhckdyYWRpZW50IGlkPSdGYXN0TG9hZGluZ0luZGljYXRvci1saW5lYXJHcmFkaWVudCcgZ3JhZGllbnRVbml0cz0ndXNlclNwYWNlT25Vc2UnIHgxPSczLjU0NDknIHkxPScxNicgeDI9JzI4LjM4ODgnIHkyPScxNic+CiAgICA8c3RvcCBvZmZzZXQ9JzAuNDE2OScgc3RvcC1jb2xvcj0ncmdiYSgyNTYsMjU2LDI1NiwwLjg4KScvPgogICAgPHN0b3Agb2Zmc2V0PScwLjkzNzYnIHN0b3AtY29sb3I9J3JnYmEoMjU2LDI1NiwyNTYsMCknLz4KICA8L2xpbmVhckdyYWRpZW50PgogIDxjaXJjbGUgY3g9JzE2JyBjeT0nMTYnIHI9JzExJyBzdHlsZT0nZmlsbDogbm9uZTsgc3Ryb2tlOiB1cmwoI0Zhc3RMb2FkaW5nSW5kaWNhdG9yLWxpbmVhckdyYWRpZW50KTsgc3Ryb2tlLXdpZHRoOiAyOyc+PC9jaXJjbGU+Cjwvc3ZnPg==");
+  }
+}
+
+@keyframes LoadingIndicator-rotation {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

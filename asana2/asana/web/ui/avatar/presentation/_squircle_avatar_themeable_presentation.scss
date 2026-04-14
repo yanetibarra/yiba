@@ -1,0 +1,5 @@
+@use "asana/web/ui/avatar/presentation/avatar_themeable_presentation" as AvatarThemeablePresentation;
+
+@mixin applyThemes($themes) {
+  @include AvatarThemeablePresentation.applyThemes($themes);
+}

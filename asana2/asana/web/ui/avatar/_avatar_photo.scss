@@ -1,0 +1,228 @@
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/avatar/avatar_button" as AvatarButton;
+@use "asana/web/ui/avatar/constants/avatar_constants" as AvatarConstants;
+@use "asana/web/ui/scss/tokens/color/customization/customization_color_tokens" as
+  CustomizationColorTokens;
+
+$diameterXSmall: AvatarConstants.$diameterXSmall;
+$diameterSmall: AvatarConstants.$diameterSmall;
+$diameterMedium: AvatarConstants.$diameterMedium;
+$diameterLarge: AvatarConstants.$diameterLarge;
+$diameterXLarge: AvatarConstants.$diameterXLarge;
+$diameterHuge: AvatarConstants.$diameterHuge;
+$diameterMega: AvatarConstants.$diameterMega;
+$diameterXMega: AvatarConstants.$diameterXMega;
+
+$fontSizeSmall: AvatarConstants.$fontSizeSmall;
+$fontSizeMedium: AvatarConstants.$fontSizeMedium;
+$fontSizeLarge: AvatarConstants.$fontSizeLarge;
+$fontSizeXLarge: AvatarConstants.$fontSizeXLarge;
+$fontSizeHuge: AvatarConstants.$fontSizeHuge;
+$fontSizeMega: AvatarConstants.$fontSizeMega;
+$fontSizeXMega: AvatarConstants.$fontSizeXMega;
+
+$borderWidth: 1px;
+$boxShadow: inset 0 0 0 $borderWidth rgba(Variables.$black, 0.07);
+
+@mixin size($fontSize, $diameter) {
+  font-size: $fontSize;
+  height: $diameter;
+  line-height: $diameter;
+  min-width: $diameter;
+  width: $diameter;
+}
+
+@mixin colorRevamp($color) {
+  &.AvatarPhoto {
+    background-color: Variables.customizationPaletteValue($color, "core");
+    color: Variables.customizationPaletteValue($color, "text");
+  }
+}
+
+@mixin onHover($size) {
+  & .AvatarPhoto-image {
+    box-shadow: inset 0 0 0 calc($size / 2) rgba(Variables.$black, 0.1);
+  }
+}
+
+@mixin _whenAncestorHovered {
+  @include AvatarButton.whenHovered {
+    @content;
+  }
+}
+
+@mixin _hoverImageShadow($diameter) {
+  .AvatarPhoto-image {
+    @include _whenAncestorHovered {
+      box-shadow: inset 0 0 0 calc($diameter / 2) rgba(Variables.$black, 0.1);
+    }
+  }
+}
+
+@mixin _aiShadowOnHover($diameter, $borderWidth) {
+  $surfaceDiameter: calc($diameter - 2 * $borderWidth);
+  @include _hoverImageShadow($surfaceDiameter);
+}
+
+@mixin aiAvatarBorder($aiBorderWidth: $borderWidth) {
+  &.AvatarPhoto--ai {
+    border-radius: 50%;
+    box-sizing: border-box;
+
+    .AvatarPhoto-image {
+      bottom: calc(-1 * $aiBorderWidth);
+      box-shadow: inset 0 0 0 $aiBorderWidth ColorTokens.$background-weak;
+      left: calc(-1 * $aiBorderWidth);
+      right: calc(-1 * $aiBorderWidth);
+      top: calc(-1 * $aiBorderWidth);
+    }
+
+    &.AvatarPhoto--xsmall {
+      @include _aiShadowOnHover($diameterXSmall, $aiBorderWidth);
+    }
+
+    &.AvatarPhoto--small {
+      @include _aiShadowOnHover($diameterSmall, $aiBorderWidth);
+    }
+
+    &.AvatarPhoto--medium {
+      @include _aiShadowOnHover($diameterMedium, $aiBorderWidth);
+    }
+
+    &.AvatarPhoto--large {
+      @include _aiShadowOnHover($diameterLarge, $aiBorderWidth);
+    }
+
+    &.AvatarPhoto--xlarge {
+      @include _aiShadowOnHover($diameterXLarge, $aiBorderWidth);
+    }
+
+    &.AvatarPhoto--huge {
+      @include _aiShadowOnHover($diameterHuge, $aiBorderWidth);
+    }
+
+    &.AvatarPhoto--mega {
+      @include _aiShadowOnHover($diameterMega, $aiBorderWidth);
+    }
+
+    &.AvatarPhoto--xmega {
+      @include _aiShadowOnHover($diameterXMega, $aiBorderWidth);
+    }
+  }
+}
+
+.AvatarPhoto {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  overflow: hidden;
+  
+  position: relative;
+  vertical-align: top;
+  white-space: nowrap;
+
+  &.AvatarPhoto--default {
+    background: center / cover CustomizationColorTokens.$customization-background;
+    border-radius: 50%;
+    box-sizing: border-box;
+    color: CustomizationColorTokens.$customization-foreground;
+  }
+}
+
+.AvatarPhoto-image {
+  background-position: center;
+  background-size: cover;
+  border-radius: 50%;
+  box-shadow: $boxShadow;
+  box-sizing: border-box;
+  position: absolute;
+
+  .AvatarPhoto--default & {
+    height: inherit;
+    min-height: inherit;
+    min-width: inherit;
+    width: inherit;
+  }
+}
+
+.AvatarPhoto-initials {
+  &::after {
+    content: attr(aria-label);
+  }
+
+  .AvatarPhoto--ai & {
+    color: ColorTokens.$text;
+  }
+}
+
+.AvatarPhoto--xsmall {
+  @include size($fontSizeSmall, $diameterXSmall);
+  @include _hoverImageShadow($diameterXSmall);
+}
+
+.AvatarPhoto--small {
+  @include size($fontSizeSmall, $diameterSmall);
+  @include _hoverImageShadow($diameterSmall);
+}
+
+.AvatarPhoto--medium {
+  @include size($fontSizeMedium, $diameterMedium);
+  @include _hoverImageShadow($diameterMedium);
+}
+
+.AvatarPhoto--large {
+  @include size($fontSizeLarge, $diameterLarge);
+  @include _hoverImageShadow($diameterLarge);
+}
+
+.AvatarPhoto--xlarge {
+  @include size($fontSizeXLarge, $diameterXLarge);
+  @include _hoverImageShadow($diameterXLarge);
+}
+
+.AvatarPhoto--huge {
+  @include size($fontSizeHuge, $diameterHuge);
+  @include _hoverImageShadow($diameterHuge);
+}
+
+.AvatarPhoto--mega {
+  @include size($fontSizeMega, $diameterMega);
+  @include _hoverImageShadow($diameterMega);
+}
+
+.AvatarPhoto--xmega {
+  @include size($fontSizeXMega, $diameterXMega);
+  @include _hoverImageShadow($diameterXMega);
+}
+
+.AvatarPhoto--color0 {
+  @include colorRevamp("purple");
+}
+.AvatarPhoto--color1 {
+  @include colorRevamp("blue-green");
+}
+.AvatarPhoto--color2 {
+  @include colorRevamp("magenta");
+}
+.AvatarPhoto--color3 {
+  @include colorRevamp("pink");
+}
+.AvatarPhoto--color4 {
+  @include colorRevamp("blue");
+}
+.AvatarPhoto--color5 {
+  @include colorRevamp("yellow");
+}
+.AvatarPhoto--color6 {
+  @include colorRevamp("yellow-orange");
+}
+.AvatarPhoto--color7 {
+  @include colorRevamp("indigo");
+}
+
+@each $colorName in Variables.$customizationPaletteOptions {
+  .AvatarPhoto--color#{Variables.classNameForCustomizationPaletteColorName($colorName)} {
+    @include colorRevamp($colorName);
+  }
+}

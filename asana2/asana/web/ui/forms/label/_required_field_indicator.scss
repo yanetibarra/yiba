@@ -1,0 +1,8 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+.RequiredFieldIndicator {
+  fill: ColorTokens.$danger-icon;
+  height: SizingTokens.$sizing-12;
+  width: SizingTokens.$sizing-12;
+}

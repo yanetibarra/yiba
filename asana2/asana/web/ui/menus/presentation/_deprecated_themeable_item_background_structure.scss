@@ -1,0 +1,97 @@
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "sass:list";
+@use "sass:map";
+
+$borderWidth: 2px;
+$hPadding: SpacingTokens.$spacing-12 - $borderWidth;
+$vPadding: SpacingTokens.$spacing-4 - $borderWidth;
+
+$defaultHeight: SizingTokens.$sizing-36;
+
+$defaultTheme: (
+  background: ColorTokens.$background-weak,
+  color: ColorTokens.$text,
+  fill: ColorTokens.$icon,
+);
+
+$highlightedTheme: (
+  background: ColorTokens.$background-active,
+  color: ColorTokens.$text,
+  fill: ColorTokens.$icon-active,
+);
+
+@mixin applyTheme($theme) {
+  $expectedThemeKeys: ("background", "color", "fill");
+  @each $key, $value in $theme {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @if (map.has-key($theme, "background")) {
+    background-color: map.get($theme, "background");
+  }
+
+  @if (map.has-key($theme, "color")) {
+    color: map.get($theme, "color");
+  }
+
+  @if (map.has-key($theme, "fill")) {
+    fill: map.get($theme, "fill");
+  }
+}
+
+@mixin defaultTheme($theme) {
+  &.DeprecatedThemeableItemBackgroundStructure {
+    @include applyTheme($theme);
+  }
+}
+
+@mixin highlightedTheme($theme) {
+  &.DeprecatedThemeableItemBackgroundStructure--isHighlighted,
+  &.DeprecatedThemeableItemBackgroundStructure:focus {
+    @include applyTheme($theme);
+  }
+}
+
+@mixin hoverTheme($theme) {
+  &.DeprecatedThemeableItemBackgroundStructure:hover {
+    @include applyTheme($theme);
+  }
+}
+
+@mixin focusWithin() {
+  &:focus-visible {
+    outline: none;
+
+    .DeprecatedThemeableItemBackgroundStructure {
+      border: $borderWidth solid A11yColorTokens.$a11y-selected-border-active;
+      border-radius: BorderRadiusTokens.$medium;
+    }
+  }
+}
+
+@mixin minWidth($minWidth) {
+  .DeprecatedThemeableItemBackgroundStructure {
+    min-width: $minWidth;
+  }
+}
+
+.DeprecatedThemeableItemBackgroundStructure {
+  @include defaultTheme($defaultTheme);
+  @include highlightedTheme($highlightedTheme);
+  align-items: center;
+  border: $borderWidth solid transparent;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  min-height: $defaultHeight;
+  min-width: SizingTokens.$sizing-160;
+  padding: $vPadding $hPadding;
+  user-select: none;
+}

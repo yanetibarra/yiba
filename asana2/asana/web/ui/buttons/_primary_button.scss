@@ -1,0 +1,47 @@
+@use "asana/web/ui/buttons/presentation/themeable_button" as ThemeableButton;
+@use "asana/web/ui/scss/tokens/color/button/button_color_tokens" as ButtonColorTokens;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+@mixin mediumHPadding($hPadding) {
+  &.PrimaryButton {
+    @include ThemeableButton.mediumHPadding($hPadding);
+  }
+}
+
+$defaultTheme: (
+  background: ColorTokens.$primary-background-strong,
+  color: ColorTokens.$primary-text-strong,
+  fill: ColorTokens.$primary-icon-strong,
+);
+
+$hoverTheme: (
+  background: ColorTokens.$primary-background-strong-hover,
+  color: ColorTokens.$primary-text-strong,
+  fill: ColorTokens.$primary-icon-strong,
+);
+
+$activeTheme: (
+  background: ColorTokens.$primary-background-strong-active,
+  color: ColorTokens.$primary-text-strong,
+  fill: ColorTokens.$primary-icon-strong,
+);
+
+$focusTheme: (
+  innerOutline: ColorTokens.$background-weak,
+  outline: A11yColorTokens.$a11y-selected-border-active,
+);
+
+$disabledTheme: (
+  background: ButtonColorTokens.$button-background-primary-disabled,
+  borderColor: ColorTokens.$border,
+  color: ColorTokens.$text-disabled,
+);
+
+$themes: (
+  default: $defaultTheme,
+  hover: $hoverTheme,
+  active: $activeTheme,
+  focus: $focusTheme,
+  disabled: $disabledTheme,
+);

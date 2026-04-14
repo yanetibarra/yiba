@@ -1,0 +1,59 @@
+@use "luna-ui/src/components/chip_with_icon_2/chip_with_icon_2" as ChipWithIcon2;
+@use "asana/web/ui/page_headers/chip_with_icon/chip_with_icon" as ChipWithIcon;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+$hoverOrFocusColor: rgba(0, 0, 0, 0.05);
+$activeColor: rgba(0, 0, 0, 0.1);
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+@mixin lineHeight($value) {
+  .PageHeaderChipButton {
+    line-height: $value;
+  }
+}
+
+.PageHeaderChipButton {
+  &:focus-visible {
+    box-shadow: FocusStyle.A11y-focusBoxShadow(
+      (
+        color: A11yColorTokens.$a11y-selected-border-active,
+        innerColor: ColorTokens.$background-weak,
+      )
+    );
+  }
+  border-radius: ChipWithIcon.$chipRadius;
+  cursor: pointer;
+  
+  outline: none;
+
+  
+  position: relative;
+
+  &::after {
+    bottom: 0;
+    content: "";
+    left: 0;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+
+  &:hover::after,
+  &:focus::after {
+    background-color: $hoverOrFocusColor;
+    
+    border-radius: ChipWithIcon.$chipRadius;
+  }
+
+  &:active::after {
+    background-color: $activeColor;
+  }
+
+  &.PageHeaderChipButton--isExpanded::after {
+    background-color: $activeColor;
+  }
+  &.PageHeaderChipButton--breadcrumbsEnabled {
+    border-radius: ChipWithIcon2.$chipWithIconBorderRadius;
+  }
+}

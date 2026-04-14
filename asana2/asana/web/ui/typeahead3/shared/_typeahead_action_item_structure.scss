@@ -1,0 +1,39 @@
+@use "asana/web/ui/typeahead3/items/typeahead_item_blue_highlight" as TypeaheadItemBlueHighlight;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/typeahead3/items/typeahead_item_structure" as TypeaheadItemStructure;
+
+$hPadding: SpacingTokens.$spacing-16;
+
+.TypeaheadActionItemStructure {
+  @include TypeaheadItemBlueHighlight.defaultLeftBorder;
+  align-items: center;
+  background: ColorTokens.$background-weak;
+  border-top: ColorTokens.$border solid 1px;
+  color: ColorTokens.$primary-text;
+  cursor: pointer;
+  display: flex;
+  fill: ColorTokens.$primary-icon;
+  height: TypeaheadItemStructure.$height;
+  padding: 0 $hPadding 0 ($hPadding - TypeaheadItemBlueHighlight.$borderWidth);
+
+  &.TypeaheadActionItemStructure--highlighted {
+    @include TypeaheadItemBlueHighlight.hasBlueLeftBorderOnHighlight;
+    background-color: ColorTokens.$background-hover;
+    color: ColorTokens.$primary-text;
+    fill: ColorTokens.$primary-icon;
+  }
+}
+
+@mixin noBorderTop {
+  &.TypeaheadActionItemStructure {
+    border-top: 0;
+  }
+}
+
+.TypeaheadActionItemStructure-icon {
+  margin-right: SpacingTokens.$spacing-8;
+  
+  
+  min-width: TypeaheadItemStructure.$iconWidth;
+}

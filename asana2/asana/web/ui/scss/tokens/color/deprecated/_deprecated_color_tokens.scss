@@ -1,0 +1,660 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    deprecated-white: (
+      light: #fff,
+      dark: #f2f3f4,
+    ),
+    deprecated-white-rgb: (
+      static: #fff,
+      light: (
+        255,
+        255,
+        255,
+      ),
+      dark: (
+        242,
+        243,
+        244,
+      ),
+    ),
+    deprecated-lightGray1: (
+      light: #e8e9ea,
+      dark: #f2f3f4,
+    ),
+    deprecated-lightGray1-rgb: (
+      static: #e8e9ea,
+      light: (
+        232,
+        233,
+        234,
+      ),
+      dark: (
+        242,
+        243,
+        244,
+      ),
+    ),
+    deprecated-lightGray2: (
+      light: #e0e1e3,
+      dark: #f2f3f4,
+    ),
+    deprecated-lightGray2-rgb: (
+      static: #e0e1e3,
+      light: (
+        224,
+        225,
+        227,
+      ),
+      dark: (
+        242,
+        243,
+        244,
+      ),
+    ),
+    deprecated-lightGray3: (
+      light: #c4c6c8,
+      dark: #9ea0a2,
+    ),
+    deprecated-lightGray3-rgb: (
+      static: #c4c6c8,
+      light: (
+        196,
+        198,
+        200,
+      ),
+      dark: (
+        158,
+        160,
+        162,
+      ),
+    ),
+    deprecated-mediumGray: (
+      light: #a9abad,
+      dark: #9ea0a2,
+    ),
+    deprecated-mediumGray-rgb: (
+      static: #a9abad,
+      light: (
+        169,
+        171,
+        173,
+      ),
+      dark: (
+        158,
+        160,
+        162,
+      ),
+    ),
+    deprecated-darkGray1: (
+      light: #757677,
+      dark: #626364,
+    ),
+    deprecated-darkGray1-rgb: (
+      static: #757677,
+      light: (
+        117,
+        118,
+        119,
+      ),
+      dark: (
+        98,
+        99,
+        100,
+      ),
+    ),
+    deprecated-darkGray2: (
+      light: #1d1f21,
+      dark: #252728,
+    ),
+    deprecated-darkGray2-rgb: (
+      static: #1d1f21,
+      light: (
+        29,
+        31,
+        33,
+      ),
+      dark: (
+        37,
+        39,
+        40,
+      ),
+    ),
+    deprecated-green: (
+      light: #5da182,
+      dark: #5da182,
+    ),
+    deprecated-green-rgb: (
+      static: #5da182,
+      light: (
+        93,
+        161,
+        130,
+      ),
+      dark: (
+        93,
+        161,
+        130,
+      ),
+    ),
+    deprecated-brightGreen: (
+      light: #8bc3a7,
+      dark: #5da182,
+    ),
+    deprecated-brightGreen-rgb: (
+      static: #8bc3a7,
+      light: (
+        139,
+        195,
+        167,
+      ),
+      dark: (
+        93,
+        161,
+        130,
+      ),
+    ),
+    deprecated-teal: (
+      light: #335fb5,
+      dark: #4273d1,
+    ),
+    deprecated-teal-rgb: (
+      static: #335fb5,
+      light: (
+        51,
+        95,
+        181,
+      ),
+      dark: (
+        66,
+        115,
+        209,
+      ),
+    ),
+    deprecated-brightTeal: (
+      light: #335fb5,
+      dark: #5987dd,
+    ),
+    deprecated-brightTeal-rgb: (
+      static: #335fb5,
+      light: (
+        51,
+        95,
+        181,
+      ),
+      dark: (
+        89,
+        135,
+        221,
+      ),
+    ),
+    deprecated-purple: (
+      light: #756bc4,
+      dark: #756bc4,
+    ),
+    deprecated-purple-rgb: (
+      static: #756bc4,
+      light: (
+        117,
+        107,
+        196,
+      ),
+      dark: (
+        117,
+        107,
+        196,
+      ),
+    ),
+    deprecated-darkGold: (
+      light: #e0aa68,
+      dark: #bf8942,
+    ),
+    deprecated-darkGold-rgb: (
+      static: #e0aa68,
+      light: (
+        224,
+        170,
+        104,
+      ),
+      dark: (
+        191,
+        137,
+        66,
+      ),
+    ),
+    deprecated-brightGold: (
+      light: #ecbd85,
+      dark: #f8d1a2,
+    ),
+    deprecated-brightGold-rgb: (
+      static: #ecbd85,
+      light: (
+        236,
+        189,
+        133,
+      ),
+      dark: (
+        248,
+        209,
+        162,
+      ),
+    ),
+    deprecated-coral: (
+      light: #dd4865,
+      dark: #d43d5d,
+    ),
+    deprecated-coral-rgb: (
+      static: #dd4865,
+      light: (
+        221,
+        72,
+        101,
+      ),
+      dark: (
+        212,
+        61,
+        93,
+      ),
+    ),
+  ),
+  maroon: (
+    deprecated-white: (
+      light: #fbf5f7,
+      dark: #fbf5f7,
+    ),
+    deprecated-white-rgb: (
+      static: #fbf5f7,
+      light: (
+        251,
+        245,
+        247,
+      ),
+      dark: (
+        251,
+        245,
+        247,
+      ),
+    ),
+    deprecated-lightGray1: (
+      light: #fbf5f7,
+      dark: #fbf5f7,
+    ),
+    deprecated-lightGray1-rgb: (
+      static: #fbf5f7,
+      light: (
+        251,
+        245,
+        247,
+      ),
+      dark: (
+        251,
+        245,
+        247,
+      ),
+    ),
+    deprecated-lightGray2: (
+      light: #fbf5f7,
+      dark: #fbf5f7,
+    ),
+    deprecated-lightGray2-rgb: (
+      static: #fbf5f7,
+      light: (
+        251,
+        245,
+        247,
+      ),
+      dark: (
+        251,
+        245,
+        247,
+      ),
+    ),
+    deprecated-lightGray3: (
+      light: #c8b9bf,
+      dark: #b29fa7,
+    ),
+    deprecated-lightGray3-rgb: (
+      static: #c8b9bf,
+      light: (
+        200,
+        185,
+        191,
+      ),
+      dark: (
+        178,
+        159,
+        167,
+      ),
+    ),
+    deprecated-mediumGray: (
+      light: #b29fa7,
+      dark: #b29fa7,
+    ),
+    deprecated-mediumGray-rgb: (
+      static: #b29fa7,
+      light: (
+        178,
+        159,
+        167,
+      ),
+      dark: (
+        178,
+        159,
+        167,
+      ),
+    ),
+    deprecated-darkGray1: (
+      light: #86707a,
+      dark: #715c66,
+    ),
+    deprecated-darkGray1-rgb: (
+      static: #86707a,
+      light: (
+        134,
+        112,
+        122,
+      ),
+      dark: (
+        113,
+        92,
+        102,
+      ),
+    ),
+    deprecated-darkGray2: (
+      light: #271b21,
+      dark: #33272d,
+    ),
+    deprecated-darkGray2-rgb: (
+      static: #271b21,
+      light: (
+        39,
+        27,
+        33,
+      ),
+      dark: (
+        51,
+        39,
+        45,
+      ),
+    ),
+  ),
+  forest: (
+    deprecated-white: (
+      light: #f2f8f6,
+      dark: #f2f8f6,
+    ),
+    deprecated-white-rgb: (
+      static: #f2f8f6,
+      light: (
+        242,
+        248,
+        246,
+      ),
+      dark: (
+        242,
+        248,
+        246,
+      ),
+    ),
+    deprecated-lightGray1: (
+      light: #f2f8f6,
+      dark: #f2f8f6,
+    ),
+    deprecated-lightGray1-rgb: (
+      static: #f2f8f6,
+      light: (
+        242,
+        248,
+        246,
+      ),
+      dark: (
+        242,
+        248,
+        246,
+      ),
+    ),
+    deprecated-lightGray2: (
+      light: #f2f8f6,
+      dark: #f2f8f6,
+    ),
+    deprecated-lightGray2-rgb: (
+      static: #f2f8f6,
+      light: (
+        242,
+        248,
+        246,
+      ),
+      dark: (
+        242,
+        248,
+        246,
+      ),
+    ),
+    deprecated-lightGray3: (
+      light: #b1c2bd,
+      dark: #95aaa4,
+    ),
+    deprecated-lightGray3-rgb: (
+      static: #b1c2bd,
+      light: (
+        177,
+        194,
+        189,
+      ),
+      dark: (
+        149,
+        170,
+        164,
+      ),
+    ),
+    deprecated-mediumGray: (
+      light: #95aaa4,
+      dark: #95aaa4,
+    ),
+    deprecated-mediumGray-rgb: (
+      static: #95aaa4,
+      light: (
+        149,
+        170,
+        164,
+      ),
+      dark: (
+        149,
+        170,
+        164,
+      ),
+    ),
+    deprecated-darkGray1: (
+      light: #657d76,
+      dark: #526962,
+    ),
+    deprecated-darkGray1-rgb: (
+      static: #657d76,
+      light: (
+        101,
+        125,
+        118,
+      ),
+      dark: (
+        82,
+        105,
+        98,
+      ),
+    ),
+    deprecated-darkGray2: (
+      light: #15221f,
+      dark: #212f2b,
+    ),
+    deprecated-darkGray2-rgb: (
+      static: #15221f,
+      light: (
+        21,
+        34,
+        31,
+      ),
+      dark: (
+        33,
+        47,
+        43,
+      ),
+    ),
+  ),
+  midnight: (
+    deprecated-white: (
+      light: #f5f7fc,
+      dark: #f5f7fc,
+    ),
+    deprecated-white-rgb: (
+      static: #f5f7fc,
+      light: (
+        245,
+        247,
+        252,
+      ),
+      dark: (
+        245,
+        247,
+        252,
+      ),
+    ),
+    deprecated-lightGray1: (
+      light: #f5f7fc,
+      dark: #f5f7fc,
+    ),
+    deprecated-lightGray1-rgb: (
+      static: #f5f7fc,
+      light: (
+        245,
+        247,
+        252,
+      ),
+      dark: (
+        245,
+        247,
+        252,
+      ),
+    ),
+    deprecated-lightGray2: (
+      light: #f5f7fc,
+      dark: #f5f7fc,
+    ),
+    deprecated-lightGray2-rgb: (
+      static: #f5f7fc,
+      light: (
+        245,
+        247,
+        252,
+      ),
+      dark: (
+        245,
+        247,
+        252,
+      ),
+    ),
+    deprecated-lightGray3: (
+      light: #b8becb,
+      dark: #9da5b5,
+    ),
+    deprecated-lightGray3-rgb: (
+      static: #b8becb,
+      light: (
+        184,
+        190,
+        203,
+      ),
+      dark: (
+        157,
+        165,
+        181,
+      ),
+    ),
+    deprecated-mediumGray: (
+      light: #9da5b5,
+      dark: #9da5b5,
+    ),
+    deprecated-mediumGray-rgb: (
+      static: #9da5b5,
+      light: (
+        157,
+        165,
+        181,
+      ),
+      dark: (
+        157,
+        165,
+        181,
+      ),
+    ),
+    deprecated-darkGray1: (
+      light: #6f778a,
+      dark: #5b6375,
+    ),
+    deprecated-darkGray1-rgb: (
+      static: #6f778a,
+      light: (
+        111,
+        119,
+        138,
+      ),
+      dark: (
+        91,
+        99,
+        117,
+      ),
+    ),
+    deprecated-darkGray2: (
+      light: #1b1f29,
+      dark: #272b36,
+    ),
+    deprecated-darkGray2-rgb: (
+      static: #1b1f29,
+      light: (
+        27,
+        31,
+        41,
+      ),
+      dark: (
+        39,
+        43,
+        54,
+      ),
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$deprecated-white: ColorTokenHelpers.defineColorToken($tokens, deprecated-white);
+$deprecated-white-rgb: ColorTokenHelpers.defineColorToken($tokens, deprecated-white-rgb);
+$deprecated-lightGray1: ColorTokenHelpers.defineColorToken($tokens, deprecated-lightGray1);
+$deprecated-lightGray1-rgb: ColorTokenHelpers.defineColorToken($tokens, deprecated-lightGray1-rgb);
+$deprecated-lightGray2: ColorTokenHelpers.defineColorToken($tokens, deprecated-lightGray2);
+$deprecated-lightGray2-rgb: ColorTokenHelpers.defineColorToken($tokens, deprecated-lightGray2-rgb);
+$deprecated-lightGray3: ColorTokenHelpers.defineColorToken($tokens, deprecated-lightGray3);
+$deprecated-lightGray3-rgb: ColorTokenHelpers.defineColorToken($tokens, deprecated-lightGray3-rgb);
+$deprecated-mediumGray: ColorTokenHelpers.defineColorToken($tokens, deprecated-mediumGray);
+$deprecated-mediumGray-rgb: ColorTokenHelpers.defineColorToken($tokens, deprecated-mediumGray-rgb);
+$deprecated-darkGray1: ColorTokenHelpers.defineColorToken($tokens, deprecated-darkGray1);
+$deprecated-darkGray1-rgb: ColorTokenHelpers.defineColorToken($tokens, deprecated-darkGray1-rgb);
+$deprecated-darkGray2: ColorTokenHelpers.defineColorToken($tokens, deprecated-darkGray2);
+$deprecated-darkGray2-rgb: ColorTokenHelpers.defineColorToken($tokens, deprecated-darkGray2-rgb);
+$deprecated-green: ColorTokenHelpers.defineColorToken($tokens, deprecated-green);
+$deprecated-green-rgb: ColorTokenHelpers.defineColorToken($tokens, deprecated-green-rgb);
+$deprecated-brightGreen: ColorTokenHelpers.defineColorToken($tokens, deprecated-brightGreen);
+$deprecated-brightGreen-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  deprecated-brightGreen-rgb
+);
+$deprecated-teal: ColorTokenHelpers.defineColorToken($tokens, deprecated-teal);
+$deprecated-teal-rgb: ColorTokenHelpers.defineColorToken($tokens, deprecated-teal-rgb);
+$deprecated-brightTeal: ColorTokenHelpers.defineColorToken($tokens, deprecated-brightTeal);
+$deprecated-brightTeal-rgb: ColorTokenHelpers.defineColorToken($tokens, deprecated-brightTeal-rgb);
+$deprecated-purple: ColorTokenHelpers.defineColorToken($tokens, deprecated-purple);
+$deprecated-purple-rgb: ColorTokenHelpers.defineColorToken($tokens, deprecated-purple-rgb);
+$deprecated-darkGold: ColorTokenHelpers.defineColorToken($tokens, deprecated-darkGold);
+$deprecated-darkGold-rgb: ColorTokenHelpers.defineColorToken($tokens, deprecated-darkGold-rgb);
+$deprecated-brightGold: ColorTokenHelpers.defineColorToken($tokens, deprecated-brightGold);
+$deprecated-brightGold-rgb: ColorTokenHelpers.defineColorToken($tokens, deprecated-brightGold-rgb);
+$deprecated-coral: ColorTokenHelpers.defineColorToken($tokens, deprecated-coral);
+$deprecated-coral-rgb: ColorTokenHelpers.defineColorToken($tokens, deprecated-coral-rgb);
+

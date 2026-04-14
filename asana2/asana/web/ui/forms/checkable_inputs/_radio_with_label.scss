@@ -1,0 +1,21 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+@mixin label {
+  & .RadioWithLabel-label {
+    @content;
+  }
+}
+
+.RadioWithLabel-input--alignTop {
+  transform: translateY(1px);
+}
+
+.RadioWithLabel-label {
+  &.RadioWithLabel-label--enabled {
+    cursor: pointer;
+  }
+
+  &.RadioWithLabel-label--disabled {
+    color: ColorTokens.$text-disabled;
+  }
+}

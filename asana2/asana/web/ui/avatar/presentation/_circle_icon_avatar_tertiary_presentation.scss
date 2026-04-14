@@ -1,0 +1,144 @@
+@use "asana/web/ui/avatar/presentation/circle_avatar_themeable_presentation" as
+  CircleAvatarThemeablePresentation;
+@use "asana/web/ui/scss/tokens/color/avatar/avatar_color_tokens" as AvatarColorTokens;
+@use "sass:map";
+
+@mixin _applyDefaultTheme() {
+  $default: (
+    "background": AvatarColorTokens.$avatar-tertiary-background,
+    "icon": AvatarColorTokens.$avatar-tertiary-icon,
+    "border": AvatarColorTokens.$avatar-tertiary-border,
+  );
+  $hover: (
+    "background": AvatarColorTokens.$avatar-tertiary-background-hover,
+    "icon": AvatarColorTokens.$avatar-tertiary-icon-hover,
+    "border": AvatarColorTokens.$avatar-tertiary-border-hover,
+  );
+  $active: (
+    "background": AvatarColorTokens.$avatar-tertiary-background-active,
+    "icon": AvatarColorTokens.$avatar-tertiary-icon-active,
+    "border": AvatarColorTokens.$avatar-tertiary-border-active,
+  );
+
+  &.CircleIconAvatarTertiaryPresentation--withBorder {
+    @include CircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $default,
+      )
+    );
+
+    &.CircleIconAvatarTertiaryPresentation--interactive {
+      @include CircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $default,
+          "hover": $hover,
+          "active": $active,
+        )
+      );
+    }
+  }
+
+  &.CircleIconAvatarTertiaryPresentation--iconOnly {
+    $iconOnlyDefault: (
+      "background": transparent,
+      "icon": map.get($default, "icon"),
+    );
+    $iconOnlyHover: (
+      "icon": map.get($hover, "icon"),
+    );
+    $iconOnlyActive: (
+      "icon": map.get($active, "icon"),
+    );
+
+    @include CircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $iconOnlyDefault,
+      )
+    );
+
+    &.CircleIconAvatarTertiaryPresentation--interactive {
+      @include CircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $iconOnlyDefault,
+          "hover": $iconOnlyHover,
+          "active": $iconOnlyActive,
+        )
+      );
+    }
+  }
+}
+
+@mixin _applyNavigationTheme() {
+  $default: (
+    "background": AvatarColorTokens.$avatar-tertiary-background-navigation,
+    "icon": AvatarColorTokens.$avatar-tertiary-icon-navigation,
+    "border": AvatarColorTokens.$avatar-tertiary-border-navigation,
+  );
+  $hover: (
+    "background": AvatarColorTokens.$avatar-tertiary-background-navigation-hover,
+    "icon": AvatarColorTokens.$avatar-tertiary-icon-navigation-hover,
+    "border": AvatarColorTokens.$avatar-tertiary-border-navigation-hover,
+  );
+  $active: (
+    "background": AvatarColorTokens.$avatar-tertiary-background-navigation-active,
+    "icon": AvatarColorTokens.$avatar-tertiary-icon-navigation-active,
+    "border": AvatarColorTokens.$avatar-tertiary-border-navigation-active,
+  );
+
+  &.CircleIconAvatarTertiaryPresentation--withBorder {
+    @include CircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $default,
+      )
+    );
+
+    &.CircleIconAvatarTertiaryPresentation--interactive {
+      @include CircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $default,
+          "hover": $hover,
+          "active": $active,
+        )
+      );
+    }
+  }
+
+  &.CircleIconAvatarTertiaryPresentation--iconOnly {
+    $iconOnlyDefault: (
+      "background": transparent,
+      "icon": map.get($default, "icon"),
+    );
+    $iconOnlyHover: (
+      "icon": map.get($hover, "icon"),
+    );
+    $iconOnlyActive: (
+      "icon": map.get($active, "icon"),
+    );
+
+    @include CircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $iconOnlyDefault,
+      )
+    );
+
+    &.CircleIconAvatarTertiaryPresentation--interactive {
+      @include CircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $iconOnlyDefault,
+          "hover": $iconOnlyHover,
+          "active": $iconOnlyActive,
+        )
+      );
+    }
+  }
+}
+
+.CircleIconAvatarTertiaryPresentation {
+  &.CircleIconAvatarTertiaryPresentation--default {
+    @include _applyDefaultTheme;
+  }
+
+  &.CircleIconAvatarTertiaryPresentation--navigation {
+    @include _applyNavigationTheme;
+  }
+}

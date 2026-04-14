@@ -1,0 +1,31 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+
+.FullScreenModal-modal {
+  background-color: ColorTokens.$background-weak;
+  bottom: 0;
+  left: 0;
+  min-width: 920px;
+  position: fixed;
+  right: 0;
+  top: 0;
+
+  &.FullScreenModal-modal--hidden {
+    opacity: 0;
+    transform: translateY(10%);
+  }
+
+  
+  
+  &.FullScreenModal-modal--appear {
+    opacity: 1;
+    transform: none;
+    transition:
+      Variables.$timing-xxs opacity,
+      Variables.$timing-xxs transform;
+  }
+
+  &.FullScreenModal--isResponsive {
+    min-width: Variables.$appMinWidth;
+  }
+}

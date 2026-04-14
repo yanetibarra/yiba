@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const ExternalLinkIcon: IconType = defineIcon("ExternalLinkIcon", "M30 21v3c0 3.309-2.691 6-6 6H8c-3.309 0-6-2.691-6-6V8c0-3.309 2.691-6 6-6h3a1 1 0 1 1 0 2H8C5.794 4 4 5.794 4 8v16c0 2.206 1.794 4 4 4h16c2.206 0 4-1.794 4-4v-3a1 1 0 1 1 2 0ZM29 2H17a1 1 0 1 0 0 2h9.586L10.293 20.293a.999.999 0 1 0 1.414 1.414L28 5.414V15a1 1 0 1 0 2 0V3a1 1 0 0 0-1-1Z");

@@ -1,0 +1,12 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+.TabList-tab + .TabList-tab {
+  margin-left: SpacingTokens.$spacing-24;
+}
+
+.TabList {
+  border-bottom: 1px solid ColorTokens.$border;
+  display: flex;
+  flex-direction: row;
+}

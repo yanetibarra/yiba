@@ -1,0 +1,58 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+$iconHPadding: SpacingTokens.$spacing-4;
+$iconWidth: SizingTokens.$sizing-24;
+$iconGap: SpacingTokens.$spacing-4;
+
+@mixin rightIconPadding($padding) {
+  &.TextInputIconContainer {
+    .TextInputIconContainer-rightIconContainer {
+      right: $padding;
+    }
+
+    .TextInputIconContainer-input {
+      padding-right: $iconWidth + $padding * 2;
+    }
+  }
+}
+
+.TextInputIconContainer {
+  position: relative;
+}
+
+.TextInputIconContainer-icon {
+  display: flex;
+  justify-content: center;
+  width: $iconWidth;
+}
+
+.TextInputIconContainer-iconContainer {
+  align-items: center;
+  display: flex;
+  gap: $iconGap;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.TextInputIconContainer-leftIconContainer {
+  left: $iconHPadding;
+}
+
+.TextInputIconContainer-rightIconContainer {
+  right: $iconHPadding;
+}
+
+.TextInputIconContainer-input {
+  padding-right: $iconWidth + $iconHPadding * 2;
+  width: 100%;
+
+  &.TextInputIconContainer-input--containsLeftIcon {
+    padding-left: $iconWidth + $iconHPadding * 2;
+  }
+
+  &.TextInputIconContainer-input--containsTwoRightIcons {
+    padding-right: $iconWidth * 2 + $iconHPadding * 2 + $iconGap;
+  }
+}

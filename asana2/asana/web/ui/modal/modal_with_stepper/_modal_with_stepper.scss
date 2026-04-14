@@ -1,0 +1,43 @@
+@use "asana/web/ui/modal/modal_scaffold/modal_variables" as ModalVariables;
+@use "asana/web/ui/stepper/stepper" as Stepper;
+
+@mixin transitionContent() {
+  .ModalWithStepper & {
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: opacity Stepper.$transitionTiming;
+  }
+
+  .ModalWithStepper .ModalWithStepper-activeStep--visible & {
+    opacity: 1;
+  }
+}
+
+.ModalWithStepper {
+  display: flex;
+  flex-direction: column;
+  height: ModalVariables.$largeFixedHeight;
+}
+
+.ModalWithStepper-structure {
+  flex-grow: 1;
+}
+
+.ModalWithStepper-step {
+  flex-grow: 1;
+}
+
+.ModalWithStepper-transitionGroup {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.ModalWithStepper-activeStep {
+  flex-grow: 1;
+  position: relative;
+}

@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const SortDescendingIcon: IconType = defineIcon("SortDescendingIcon", "M16.706 21.292a.999.999 0 0 1 0 1.414l-7 7a.997.997 0 0 1-1.414 0l-7-7a.999.999 0 1 1 1.414-1.414l5.293 5.293V2.999a1 1 0 1 1 2 0v23.586l5.293-5.293a.999.999 0 0 1 1.414 0ZM30.998 1.999h-12a1 1 0 1 0 0 2h12a1 1 0 1 0 0-2Zm-4 6h-8a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2Zm-4 6h-4a1 1 0 1 0 0 2h4a1 1 0 1 0 0-2Z");

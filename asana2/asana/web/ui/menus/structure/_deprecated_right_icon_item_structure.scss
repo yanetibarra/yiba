@@ -1,0 +1,31 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/icons/icon" as Icon;
+
+.DeprecatedRightIconItemStructure {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: SpacingTokens.$spacing-8;
+  justify-content: space-between;
+  min-width: 1px;
+
+  &.DeprecatedRightIconItemStructure--alignTop {
+    align-items: flex-start;
+  }
+}
+
+.DeprecatedRightIconItemStructure-label {
+  flex-grow: 1;
+}
+
+.DeprecatedRightIconItemStructure-icon {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  min-width: Icon.$m;
+
+  .DeprecatedRightIconItemStructure--alignTop & {
+    padding-top: SpacingTokens.$spacing-4;
+  }
+}

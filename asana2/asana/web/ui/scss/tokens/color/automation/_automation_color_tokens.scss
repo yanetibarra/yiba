@@ -1,0 +1,144 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    automation-background: (
+      light: #f2f3f4,
+      dark: #252728,
+    ),
+    automation-background-dots: (
+      light: #c4c6c8,
+      dark: #4f5052,
+    ),
+    automation-icon: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    automation-icon-rgb: (
+      static: #757677,
+      light: (
+        117,
+        118,
+        119,
+      ),
+      dark: (
+        158,
+        160,
+        162,
+      ),
+    ),
+    automation-icon-hover: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+    automation-recommended-presets-icon-fill: (
+      light: #335fb5,
+      dark: #4273d1,
+    ),
+    automation-recommended-presets-icon-background: (
+      light: #e9f1fe,
+      dark: #131f33,
+    ),
+    automation-routing-presets-icon-fill: (
+      light: #5da182,
+      dark: #5da182,
+    ),
+    automation-routing-presets-icon-background: (
+      light: #e9faf1,
+      dark: #083222,
+    ),
+    automation-agile-presets-icon-fill: (
+      light: #ecbd85,
+      dark: #ecbd85,
+    ),
+    automation-agile-presets-icon-background: (
+      light: #fef6ee,
+      dark: #372918,
+    ),
+    automation-integrations-presets-icon-fill: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    automation-integrations-presets-icon-background: (
+      light: #f2f3f4,
+      dark: #1d1f21,
+    ),
+  ),
+  maroon: (
+    automation-background: (
+      light: #fbf5f7,
+      dark: #33272d,
+    ),
+    automation-background-dots: (
+      light: #c8b9bf,
+      dark: #5d4952,
+    ),
+  ),
+  forest: (
+    automation-background: (
+      light: #f2f8f6,
+      dark: #212f2b,
+    ),
+    automation-background-dots: (
+      light: #b1c2bd,
+      dark: #3f554f,
+    ),
+  ),
+  midnight: (
+    automation-background: (
+      light: #f5f7fc,
+      dark: #272b36,
+    ),
+    automation-background-dots: (
+      light: #b8becb,
+      dark: #485061,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$automation-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  automation-background
+    
+);
+$automation-background-dots: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  automation-background-dots 
+);
+$automation-icon: ColorTokenHelpers.defineColorToken($tokens, automation-icon);
+$automation-icon-rgb: ColorTokenHelpers.defineColorToken($tokens, automation-icon-rgb);
+$automation-icon-hover: ColorTokenHelpers.defineColorToken($tokens, automation-icon-hover);
+$automation-recommended-presets-icon-fill: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  automation-recommended-presets-icon-fill
+);
+$automation-recommended-presets-icon-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  automation-recommended-presets-icon-background
+);
+$automation-routing-presets-icon-fill: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  automation-routing-presets-icon-fill
+);
+$automation-routing-presets-icon-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  automation-routing-presets-icon-background
+);
+$automation-agile-presets-icon-fill: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  automation-agile-presets-icon-fill
+);
+$automation-agile-presets-icon-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  automation-agile-presets-icon-background
+);
+$automation-integrations-presets-icon-fill: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  automation-integrations-presets-icon-fill
+);
+$automation-integrations-presets-icon-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  automation-integrations-presets-icon-background
+);
+

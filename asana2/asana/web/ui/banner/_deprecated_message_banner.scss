@@ -1,0 +1,101 @@
+@use "asana/web/ui/scss/tokens/color/upsell/upsell_color_tokens" as UpsellColorTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+@mixin hPaddingOverride($spacing-left, $spacing-right: $spacing-left) {
+  
+  
+  .DeprecatedMessageBanner-contents {
+    padding-left: $spacing-left;
+    padding-right: $spacing-right;
+  }
+}
+
+@mixin vPaddingOverride($spacing-top, $spacing-bottom: $spacing-top) {
+  .DeprecatedMessageBanner-contents {
+    padding-bottom: $spacing-bottom;
+    padding-top: $spacing-top;
+  }
+}
+
+@mixin spaceBetweenChildren {
+  .DeprecatedMessageBanner-contents {
+    justify-content: space-between;
+  }
+}
+
+.DeprecatedMessageBanner {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0; 
+}
+
+.DeprecatedMessageBanner--default {
+  background-color: ColorTokens.$background-medium;
+  color: ColorTokens.$text;
+  fill: ColorTokens.$icon;
+}
+
+.DeprecatedMessageBanner--upsell {
+  background-color: UpsellColorTokens.$upsell-background;
+  color: UpsellColorTokens.$upsell-text;
+  fill: UpsellColorTokens.$upsell-icon;
+}
+
+.DeprecatedMessageBanner--warning {
+  background-color: ColorTokens.$warning-background;
+  color: ColorTokens.$warning-text;
+  fill: ColorTokens.$warning-icon;
+}
+
+.DeprecatedMessageBanner--error {
+  background-color: ColorTokens.$danger-background;
+  color: ColorTokens.$danger-text;
+  fill: ColorTokens.$danger-icon;
+}
+
+.DeprecatedMessageBanner--success {
+  background-color: ColorTokens.$success-background;
+  color: ColorTokens.$success-text;
+  fill: ColorTokens.$success-icon;
+}
+
+.DeprecatedMessageBanner--beta {
+  background-color: ColorTokens.$beta-background;
+  color: ColorTokens.$beta-text;
+  fill: ColorTokens.$beta-icon;
+}
+
+.DeprecatedMessageBanner--left {
+  align-items: flex-start;
+}
+
+.DeprecatedMessageBanner--center {
+  align-items: center;
+}
+
+.DeprecatedMessageBanner-contents {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  flex-grow: 1; 
+  justify-content: flex-start;
+  width: 100%;
+
+  .DeprecatedMessageBanner--medium & {
+    min-height: SizingTokens.$sizing-40;
+    padding: SpacingTokens.$spacing-4 SpacingTokens.$spacing-16;
+  }
+
+  .DeprecatedMessageBanner--small & {
+    min-height: SizingTokens.$sizing-32;
+    padding: (SpacingTokens.$spacing-8 - Variables.$spacing-bufferDeprecated)
+      SpacingTokens.$spacing-8;
+  }
+}
+
+.DeprecatedMessageBanner-contents--center {
+  width: fit-content;
+}

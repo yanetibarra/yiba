@@ -1,0 +1,289 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    box-shadow-small: (
+      light: 0 1px 4px 0 rgba(117, 118, 119, 0.08),
+      dark: (
+        0 1px 4px 0 rgba(29, 31, 33, 0.3),
+        0 0 0 1px #404244,
+      ),
+    ),
+    box-shadow-medium: (
+      light: 0 3px 8px 0 rgba(117, 118, 119, 0.1),
+      dark: (
+        0 3px 8px 0 rgba(29, 31, 33, 0.3),
+        0 0 0 1px #404244,
+      ),
+    ),
+    box-shadow-large: (
+      light: 0 6px 12px 0 rgba(117, 118, 119, 0.12),
+      dark: (
+        0 6px 12px 0 rgba(29, 31, 33, 0.3),
+        0 0 0 1px #404244,
+      ),
+    ),
+    box-shadow-large-dark: (
+      light: 0 5px 20px 0 rgba(117, 118, 119, 0.25),
+      dark: 0 0 0 1px #404244,
+    ),
+    box-shadow-none-inset: (
+      light: inset 0 0 0 -0.01 #fff,
+      dark: 0 0 0 -0.01 #1d1f21,
+    ),
+    box-shadow-top-small: (
+      light: 0 -1px 4px 0 rgba(117, 118, 119, 0.08),
+      dark: (
+        0 -1px 4px 0 rgba(29, 31, 33, 0.3),
+        0 0 0 1px #404244,
+      ),
+    ),
+    box-shadow-top-small-inset: (
+      light: inset 0 4px 4px -2px rgba(117, 118, 119, 0.08),
+      dark: (
+        inset 0 4px 4px -2px rgba(29, 31, 33, 0.3),
+        0 0 0 1px #404244,
+      ),
+    ),
+    box-shadow-top-large: (
+      light: 0 -5px 20px 0 rgba(117, 118, 119, 0.08),
+      dark: 0 0 0 1px #404244,
+    ),
+    box-shadow-bottom-small: (
+      light: 0 1px 4px 0 rgba(117, 118, 119, 0.08),
+      dark: (
+        0 1px 4px 0 rgba(29, 31, 33, 0.3),
+        0 1px #404244,
+      ),
+    ),
+    box-shadow-bottom-small-inset: (
+      light: inset 0 -4px 4px -2px rgba(117, 118, 119, 0.08),
+      dark: (
+        inset 0 -4px 4px -2px rgba(29, 31, 33, 0.3),
+        0 0 0 1px #404244,
+      ),
+    ),
+    box-shadow-right-small: (
+      light: 1px 0 4px 0 rgba(117, 118, 119, 0.08),
+      dark: (
+        1px 0 4px 0 rgba(29, 31, 33, 0.3),
+        1px 0 0 0 #404244,
+      ),
+    ),
+    box-shadow-left-small: (
+      light: -1px 0 4px 0 rgba(117, 118, 119, 0.08),
+      dark: (
+        -1px 0 4px 0 rgba(29, 31, 33, 0.3),
+        -1px 0 0 0 #404244,
+      ),
+    ),
+    box-shadow-marketing: (
+      light: 0 14px 80px 0 rgba(117, 118, 119, 0.08),
+      dark: 0 0 0 1px #404244,
+    ),
+  ),
+  maroon: (
+    box-shadow-small: (
+      light: none,
+      dark: 0 0 0 1px #3d2e35,
+    ),
+    box-shadow-medium: (
+      light: none,
+      dark: 0 0 0 1px #3d2e35,
+    ),
+    box-shadow-large: (
+      light: none,
+      dark: 0 0 0 1px #3d2e35,
+    ),
+
+    box-shadow-none-inset: (
+      light: inset 0 0 0 -0.01 #fff,
+      dark: 0 0 0 -0.01 #271b21,
+    ),
+    box-shadow-top-small: (
+      light: none,
+      dark: 0 0 0 1px #3d2e35,
+    ),
+    box-shadow-top-small-inset: (
+      light: none,
+      dark: 0 0 0 1px #3d2e35,
+    ),
+    box-shadow-top-large: (
+      dark: 0 0 0 1px #3d2e35,
+    ),
+    box-shadow-bottom-small: (
+      light: none,
+      dark: 0 1px #3d2e35,
+    ),
+    box-shadow-bottom-small-inset: (
+      light: none,
+      dark: 0 0 0 1px #3d2e35,
+    ),
+    box-shadow-right-small: (
+      light: none,
+      dark: 1px 0 0 0 #3d2e35,
+    ),
+    box-shadow-left-small: (
+      light: none,
+      dark: -1px 0 0 0 #3d2e35,
+    ),
+    box-shadow-marketing: (
+      dark: 0 0 0 1px #3d2e35,
+    ),
+  ),
+  forest: (
+    box-shadow-small: (
+      light: none,
+      dark: 0 0 0 1px #253732,
+    ),
+    box-shadow-medium: (
+      light: none,
+      dark: 0 0 0 1px #253732,
+    ),
+    box-shadow-large: (
+      light: none,
+      dark: 0 0 0 1px #253732,
+    ),
+
+    box-shadow-none-inset: (
+      light: inset 0 0 0 -0.01 #fff,
+      dark: 0 0 0 -0.01 #15221f,
+    ),
+    box-shadow-top-small: (
+      light: none,
+      dark: 0 0 0 1px #253732,
+    ),
+    box-shadow-top-small-inset: (
+      light: none,
+      dark: 0 0 0 1px #253732,
+    ),
+    box-shadow-top-large: (
+      dark: 0 0 0 1px #253732,
+    ),
+    box-shadow-bottom-small: (
+      light: none,
+      dark: 0 1px #253732,
+    ),
+    box-shadow-bottom-small-inset: (
+      light: none,
+      dark: 0 0 0 1px #253732,
+    ),
+    box-shadow-right-small: (
+      light: none,
+      dark: 1px 0 0 0 #253732,
+    ),
+    box-shadow-left-small: (
+      light: none,
+      dark: -1px 0 0 0 #253732,
+    ),
+    box-shadow-marketing: (
+      dark: 0 0 0 1px #253732,
+    ),
+  ),
+  shadowRefreshNoShadow: (
+    box-shadow-small: (
+      light: none,
+      dark: 0 0 0 1px #404244,
+    ),
+    box-shadow-medium: (
+      light: none,
+      dark: 0 0 0 1px #404244,
+    ),
+    box-shadow-large: (
+      light: none,
+      dark: 0 0 0 1px #404244,
+    ),
+
+    box-shadow-top-small: (
+      light: none,
+      dark: 0 0 0 1px #404244,
+    ),
+    box-shadow-top-small-inset: (
+      light: none,
+      dark: 0 0 0 1px #404244,
+    ),
+
+    box-shadow-bottom-small: (
+      light: none,
+      dark: 0 1px #404244,
+    ),
+    box-shadow-bottom-small-inset: (
+      light: none,
+      dark: 0 0 0 1px #404244,
+    ),
+    box-shadow-right-small: (
+      light: none,
+      dark: 1px 0 0 0 #404244,
+    ),
+    box-shadow-left-small: (
+      light: none,
+      dark: -1px 0 0 0 #404244,
+    ),
+  ),
+  midnight: (
+    box-shadow-large: (
+      light: none,
+      dark: 0 0 0 1px #2d3340,
+    ),
+
+    box-shadow-none-inset: (
+      light: inset 0 0 0 -0.01 #fff,
+      dark: 0 0 0 -0.01 #1b1f29,
+    ),
+    box-shadow-top-small: (
+      light: none,
+      dark: 0 0 0 1px #2d3340,
+    ),
+    box-shadow-top-small-inset: (
+      light: none,
+      dark: 0 0 0 1px #2d3340,
+    ),
+    box-shadow-top-large: (
+      dark: 0 0 0 1px #2d3340,
+    ),
+    box-shadow-bottom-small: (
+      light: none,
+      dark: 0 1px #2d3340,
+    ),
+    box-shadow-bottom-small-inset: (
+      light: none,
+      dark: 0 0 0 1px #2d3340,
+    ),
+    box-shadow-right-small: (
+      light: none,
+      dark: 1px 0 0 0 #2d3340,
+    ),
+    box-shadow-left-small: (
+      light: none,
+      dark: -1px 0 0 0 #2d3340,
+    ),
+    box-shadow-marketing: (
+      dark: 0 0 0 1px #2d3340,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$box-shadow-small: ColorTokenHelpers.defineColorToken($tokens, box-shadow-small);
+$box-shadow-medium: ColorTokenHelpers.defineColorToken($tokens, box-shadow-medium);
+$box-shadow-large: ColorTokenHelpers.defineColorToken($tokens, box-shadow-large);
+$box-shadow-large-dark: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  box-shadow-large-dark 
+);
+$box-shadow-none-inset: ColorTokenHelpers.defineColorToken($tokens, box-shadow-none-inset);
+$box-shadow-top-small: ColorTokenHelpers.defineColorToken($tokens, box-shadow-top-small);
+$box-shadow-top-small-inset: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  box-shadow-top-small-inset
+);
+$box-shadow-top-large: ColorTokenHelpers.defineColorToken($tokens, box-shadow-top-large);
+$box-shadow-bottom-small: ColorTokenHelpers.defineColorToken($tokens, box-shadow-bottom-small);
+$box-shadow-bottom-small-inset: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  box-shadow-bottom-small-inset
+);
+$box-shadow-right-small: ColorTokenHelpers.defineColorToken($tokens, box-shadow-right-small);
+$box-shadow-left-small: ColorTokenHelpers.defineColorToken($tokens, box-shadow-left-small);
+$box-shadow-marketing: ColorTokenHelpers.defineColorToken($tokens, box-shadow-marketing);
+

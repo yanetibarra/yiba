@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const FormFieldBranchMiniIcon: MiniIconType = defineMiniIcon("FormFieldBranchMiniIcon", "M21.998 1.997h-20c-1.103 0-2 .897-2 2v4c0 1.103.897 2 2 2h2v7c0 1.654 1.346 3 3 3h3c0 1.103.897 2 2 2h10c1.103 0 2-.897 2-2v-4c0-1.103-.897-2-2-2h-10c-1.103 0-2 .897-2 2v2h-3a1 1 0 0 1-1-1v-7h16c1.103 0 2-.897 2-2v-4c0-1.103-.897-2-2-2Zm-10 14h10l.002 4H11.998v-4Zm-10-8v-4h20l.002 4H1.998Z");

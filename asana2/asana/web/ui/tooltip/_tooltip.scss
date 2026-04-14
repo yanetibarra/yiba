@@ -1,0 +1,28 @@
+@use "asana/web/ui/tooltip/tooltip_presentation" as TooltipPresentation;
+
+$textColor: TooltipPresentation.$textColor;
+$triggerAndTooltipWhitespace: TooltipPresentation.$triggerAndTooltipWhitespace;
+$horizontallyAlignedCaretMargin: TooltipPresentation.$horizontallyAlignedCaretMargin;
+$verticallyAlignedCaretMargin: TooltipPresentation.$verticallyAlignedCaretMargin;
+$caretMainSize: TooltipPresentation.$caretMainSize;
+$caretCrossSize: TooltipPresentation.$caretCrossSize;
+$vPadding: TooltipPresentation.$vPadding;
+$hPadding: TooltipPresentation.$hPadding;
+$contentMaxWidth: TooltipPresentation.$contentMaxWidth;
+$maxWidth: TooltipPresentation.$maxWidth;
+
+@mixin alignDistance($anchorSize) {
+  @include TooltipPresentation.alignDistance($anchorSize);
+}
+
+@mixin alignDistanceStart($anchorSize) {
+  @include TooltipPresentation.alignDistanceStart($anchorSize);
+}
+
+@mixin maxWidth($width) {
+  @include TooltipPresentation.maxWidth($width);
+}
+
+@mixin ipeStyling {
+  @include TooltipPresentation.ipeStyling;
+}

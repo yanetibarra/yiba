@@ -1,0 +1,14 @@
+@use "asana/web/ui/card/internal/themeable_draggable_card_presentation" as
+  ThemeableDraggableCardPresentation;
+
+@mixin notSelectedThemes($themes) {
+  &.DraggableCard {
+    @include ThemeableDraggableCardPresentation.notSelectedThemes($themes);
+  }
+}
+
+@mixin selectedThemes($themes) {
+  &.DraggableCard {
+    @include ThemeableDraggableCardPresentation.selectedThemes($themes);
+  }
+}

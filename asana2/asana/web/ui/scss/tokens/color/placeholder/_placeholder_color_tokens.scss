@@ -1,0 +1,91 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    placeholder-background: (
+      light: rgba(37, 39, 40, 0.06),
+      dark: rgba(255, 255, 255, 0.11),
+    ),
+    placeholder-background-rgb: (
+      static: #252728,
+      light: (
+        37,
+        39,
+        40,
+      ),
+      dark: (
+        255,
+        255,
+        255,
+      ),
+    ),
+  ),
+  maroon: (
+    placeholder-background: (
+      light: #ede1e6,
+      dark: #3d2e35,
+    ),
+    placeholder-background-rgb: (
+      static: #ede1e6,
+      light: (
+        237,
+        225,
+        230,
+      ),
+      dark: (
+        61,
+        46,
+        53,
+      ),
+    ),
+  ),
+  forest: (
+    placeholder-background: (
+      light: #dbe8e4,
+      dark: #253732,
+    ),
+    placeholder-background-rgb: (
+      static: #dbe8e4,
+      light: (
+        219,
+        232,
+        228,
+      ),
+      dark: (
+        37,
+        55,
+        50,
+      ),
+    ),
+  ),
+  midnight: (
+    placeholder-background: (
+      light: #e0e5ef,
+      dark: #2d3340,
+    ),
+    placeholder-background-rgb: (
+      static: #e0e5ef,
+      light: (
+        224,
+        229,
+        239,
+      ),
+      dark: (
+        45,
+        51,
+        64,
+      ),
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$placeholder-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  placeholder-background 
+);
+$placeholder-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  placeholder-background-rgb
+);
+

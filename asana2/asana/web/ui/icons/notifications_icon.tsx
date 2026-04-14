@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const NotificationsIcon: IconType = defineIcon("NotificationsIcon", "M26 0a5.98 5.98 0 0 0-4.459 2H8C4.691 2 2 4.691 2 8v16c0 3.309 2.691 6 6 6h16c3.309 0 6-2.691 6-6V10.459A5.98 5.98 0 0 0 32 6c0-3.309-2.691-6-6-6Zm2 24c0 2.206-1.794 4-4 4H8c-2.206 0-4-1.794-4-4V8c0-2.206 1.794-4 4-4h12.35A5.95 5.95 0 0 0 20 6c0 3.309 2.691 6 6 6a5.95 5.95 0 0 0 2-.35V24Zm-2-14c-2.206 0-4-1.794-4-4s1.794-4 4-4 4 1.794 4 4-1.794 4-4 4Z");

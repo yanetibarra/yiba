@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const PlayCircleMiniIcon: MiniIconType = defineMiniIcon("PlayCircleMiniIcon", "M12,24C5.4,24,0,18.6,0,12S5.4,0,12,0s12,5.4,12,12S18.6,24,12,24z M12,2C6.5,2,2,6.5,2,12s4.5,10,10,10s10-4.5,10-10S17.5,2,12,2z M9.5,17.6c-0.2,0-0.5-0.1-0.7-0.2C8.3,17.1,8,16.6,8,16.1V7.9c0-0.5,0.3-1,0.8-1.3c0.5-0.3,1.1-0.2,1.5,0l6.6,4.1c0.4,0.3,0.7,0.8,0.7,1.3s-0.3,1-0.7,1.3l-6.6,4.1C10.1,17.5,9.8,17.6,9.5,17.6z M10,8.8v6.4l5.1-3.2L10,8.8z");

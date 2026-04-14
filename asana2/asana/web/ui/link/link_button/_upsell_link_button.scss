@@ -1,0 +1,5 @@
+@use "asana/web/ui/link/link_base" as LinkBase;
+@use "asana/web/ui/link/upsell_link" as UpsellLink;
+.UpsellLinkButton {
+  @include LinkBase.secondaryLinkStructure(UpsellLink.$theme);
+}

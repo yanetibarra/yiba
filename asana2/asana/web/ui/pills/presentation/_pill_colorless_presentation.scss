@@ -1,0 +1,36 @@
+@use "asana/web/ui/pills/presentation/pill_themeable_presentation" as PillThemeablePresentation;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+
+$defaultTheme: (
+  background: transparent,
+  color: ColorTokens.$text,
+  fill: ColorTokens.$icon,
+);
+$hoverTheme: (
+  background: ColorTokens.$background-hover,
+  color: ColorTokens.$text,
+  fill: ColorTokens.$icon,
+);
+$focusTheme: (
+  outline: A11yColorTokens.$a11y-selected-border-active,
+);
+
+.PillColorlessPresentation {
+  @include PillThemeablePresentation.applyThemes(
+    (
+      default: $defaultTheme,
+    )
+  );
+
+  &.PillColorlessPresentation--interactive {
+    @include PillThemeablePresentation.applyThemes(
+      (
+        default: $defaultTheme,
+        hover: $hoverTheme,
+        focus: $focusTheme,
+      )
+    );
+    cursor: pointer;
+  }
+}

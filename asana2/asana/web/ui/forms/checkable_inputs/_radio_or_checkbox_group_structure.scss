@@ -1,0 +1,10 @@
+@use "sass:map";
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+
+.RadioOrCheckboxGroupStructure-legend {
+  @each $token, $value in map.get(SpacingTokens.$spacingTokens, default) {
+    &--spacing-#{$token} {
+      margin-bottom: #{$value};
+    }
+  }
+}

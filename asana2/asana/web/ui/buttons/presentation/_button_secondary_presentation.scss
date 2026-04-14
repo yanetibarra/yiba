@@ -1,0 +1,81 @@
+@use "asana/web/ui/buttons/presentation/button_themeable_presentation" as
+  ButtonThemeablePresentation;
+@use "asana/web/ui/scss/tokens/color/button/button_color_tokens" as ButtonColorTokens;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/colors/sentiment_helpers" as SentimentHelpers;
+
+$secondaryBaseThemes: (
+  default: (
+    background: ButtonColorTokens.$button-background-secondary,
+    borderColor: ColorTokens.$border-strong,
+    color: ColorTokens.$text,
+    fill: ColorTokens.$icon,
+  ),
+  hover: (
+    background: ButtonColorTokens.$button-background-secondary-hover,
+    borderColor: ColorTokens.$border-hover,
+    color: ColorTokens.$text,
+    fill: ColorTokens.$icon-hover,
+  ),
+  active: (
+    background: ButtonColorTokens.$button-background-secondary-active,
+    borderColor: ColorTokens.$border-active,
+    color: ColorTokens.$text,
+    fill: ColorTokens.$icon-hover,
+  ),
+  focus: (
+    outline: A11yColorTokens.$a11y-selected-border-active,
+  ),
+  disabled: (
+    background: ButtonColorTokens.$button-background-secondary,
+    borderColor: ColorTokens.$border,
+    color: ColorTokens.$text-disabled,
+  ),
+);
+
+@mixin colorStyle($sentiment) {
+  $themes: (
+    default: (
+      background: ColorTokens.$background-weak,
+      borderColor: SentimentHelpers.sentimentValue($sentiment, "border"),
+      color: SentimentHelpers.sentimentValue($sentiment, "text"),
+      fill: SentimentHelpers.sentimentValue($sentiment, "icon"),
+    ),
+    active: (
+      background: SentimentHelpers.sentimentValue($sentiment, "background-active"),
+      borderColor: SentimentHelpers.sentimentValue($sentiment, "border-active"),
+      color: SentimentHelpers.sentimentValue($sentiment, "text-hover"),
+      fill: SentimentHelpers.sentimentValue($sentiment, "icon-hover"),
+    ),
+    hover: (
+      background: SentimentHelpers.sentimentValue($sentiment, "background-hover"),
+      borderColor: SentimentHelpers.sentimentValue($sentiment, "border-hover"),
+      color: SentimentHelpers.sentimentValue($sentiment, "text-hover"),
+      fill: SentimentHelpers.sentimentValue($sentiment, "icon-hover"),
+    ),
+    focus: (
+      innerOutline: ColorTokens.$background-weak,
+      outline: A11yColorTokens.$a11y-selected-border-active,
+    ),
+    disabled: (
+      background: ColorTokens.$background-weak,
+      borderColor: ColorTokens.$border,
+      color: ColorTokens.$text-disabled,
+    ),
+  );
+
+  &.ButtonSecondaryPresentation--sentiment#{SentimentHelpers.classNameForSentiment($sentiment)} {
+    @if $sentiment == "default" {
+      @include ButtonThemeablePresentation.applyThemes($secondaryBaseThemes);
+    } @else {
+      @include ButtonThemeablePresentation.applyThemes($themes);
+    }
+  }
+}
+
+.ButtonSecondaryPresentation {
+  @each $sentiment in SentimentHelpers.$sentiments {
+    @include colorStyle($sentiment);
+  }
+}

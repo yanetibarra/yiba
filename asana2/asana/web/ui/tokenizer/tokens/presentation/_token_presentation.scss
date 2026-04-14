@@ -1,0 +1,19 @@
+@use "asana/web/ui/scss/tokens/color/customization/customization_color_tokens" as
+  CustomizationColorTokens;
+@use "asana/web/ui/tokenizer/tokens/presentation/token_themeable_presentation" as
+  TokenThemeablePresentation;
+
+$themes: (
+  default: (
+    background: CustomizationColorTokens.$customization-background-weak,
+    color: CustomizationColorTokens.$customization-foreground-weak,
+  ),
+);
+
+@mixin contentsFlushWithStart {
+  @include TokenThemeablePresentation.contentsFlushWithStart;
+}
+
+.TokenPresentation {
+  @include TokenThemeablePresentation.applyThemes($themes);
+}

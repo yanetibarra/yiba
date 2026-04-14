@@ -1,0 +1,41 @@
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/avatar/constants/avatar_constants" as AvatarConstants;
+
+@mixin _borderRadius($avatarDiameter) {
+  &.FacepileButton {
+    border-radius: calc(($avatarDiameter + (2 * AvatarConstants.$compactShadowBorderWidth)) * 0.5);
+  }
+}
+
+@mixin whenHovered {
+  .FacepileButton:hover & {
+    @content;
+  }
+}
+
+.FacepileButton {
+  cursor: pointer;
+  display: inline-flex;
+  &:focus {
+    outline: none;
+    &:focus-visible {
+      box-shadow: FocusStyle.A11y-focusBoxShadow();
+    }
+  }
+
+  &.FacepileButton--sizeSmall {
+    @include _borderRadius(AvatarConstants.$diameterSmall);
+  }
+
+  &.FacepileButton--sizeMedium {
+    @include _borderRadius(AvatarConstants.$diameterMedium);
+  }
+
+  &.FacepileButton--sizeLarge {
+    @include _borderRadius(AvatarConstants.$diameterLarge);
+  }
+
+  &.FacepileButton--sizeXLarge {
+    @include _borderRadius(AvatarConstants.$diameterXLarge);
+  }
+}

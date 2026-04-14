@@ -1,0 +1,61 @@
+@use "asana/web/ui/scss/tokens/z_index/z_index_tokens" as ZIndexTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+
+.Carousel {
+  overflow: hidden;
+  position: relative;
+  
+  
+  z-index: ZIndexTokens.$level-1;
+}
+
+.Carousel-child {
+  height: 100%;
+  left: 0;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  
+  visibility: hidden; 
+  width: 100%;
+  
+  z-index: ZIndexTokens.$level-1;
+}
+
+@mixin child {
+  & .Carousel-child {
+    @content;
+  }
+}
+
+.Carousel-visibleChild {
+  opacity: 1;
+  
+  position: relative;
+  visibility: visible;
+  
+  z-index: ZIndexTokens.$level-2;
+}
+
+.Carousel-leftButtonContainer,
+.Carousel-rightButtonContainer {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: center;
+  position: absolute;
+  top: 0;
+  transition: opacity 0.2s;
+  
+  z-index: ZIndexTokens.$level-3;
+}
+
+.Carousel-leftButtonContainer {
+  left: SpacingTokens.$spacing-32;
+}
+
+.Carousel-rightButtonContainer {
+  right: SpacingTokens.$spacing-32;
+}

@@ -1,0 +1,303 @@
+@use "asana/web/ui/scss/big_prototype_text" as BigPrototypeText;
+@use "asana/web/ui/scss/tokens/color/upsell/upsell_color_tokens" as UpsellColorTokens;
+@use "asana/web/ui/scss/tokens/color/ai/ai_color_tokens" as AiColorTokens;
+@use "asana/web/ui/scss/text" as Text;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/inverse/inverse_color_tokens" as InverseColorTokens;
+@use "asana/web/ui/scss/tokens/color/light_asset/light_asset_color_tokens" as LightAssetColorTokens;
+@use "sass:map";
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/color/deprecated/deprecated_color_tokens" as DeprecatedColorTokens;
+@use "asana/web/ui/scss/tokens/color/navigation/navigation_color_tokens" as NavigationColorTokens;
+
+$_ghost: "Ghost";
+
+@font-face {
+  font-family: $_ghost;
+  font-style: normal;
+  font-weight: normal;
+  src: url("https://d3ki9tyy5l5ruj.cloudfront.net/obj/3e1d58af7f4956246984bdb84667ef2f296e70a2/AsanaGhost-Medium.otf")
+    format("opentype");
+}
+
+.TypographyPresentation {
+  font-family: Variables.$fontFamily-base;
+  &:focus {
+    outline: none;
+  }
+
+  @for $i from 1 through 6 {
+    &.TypographyPresentation--maxLines#{$i} {
+      -webkit-box-orient: vertical;
+      display: -webkit-box;
+      -webkit-line-clamp: $i;
+      overflow: hidden;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+.TypographyPresentation--fontFamilyGhost {
+  font-family: $_ghost, Variables.$fontFamily-base;
+}
+
+.TypographyPresentation--colorDarkGray2 {
+  color: ColorTokens.$text;
+}
+
+.TypographyPresentation--colorDarkGray1 {
+  color: ColorTokens.$text-weak;
+}
+
+.TypographyPresentation--colorLightGray3 {
+  color: DeprecatedColorTokens.$deprecated-lightGray3;
+}
+
+.TypographyPresentation--colorLightGray2 {
+  color: DeprecatedColorTokens.$deprecated-lightGray2;
+}
+
+.TypographyPresentation--colorLightGray1 {
+  color: DeprecatedColorTokens.$deprecated-lightGray1;
+}
+
+.TypographyPresentation--colorWhite {
+  color: ColorTokens.$text-foreground;
+}
+
+.TypographyPresentation--colorDefault {
+  color: ColorTokens.$text;
+}
+
+.TypographyPresentation--colorWeak {
+  color: ColorTokens.$text-weak;
+}
+
+.TypographyPresentation--colorDisabled {
+  color: ColorTokens.$text-disabled;
+}
+
+.TypographyPresentation--colorForeground {
+  color: ColorTokens.$text-foreground;
+}
+
+.TypographyPresentation--colorLightAsset {
+  color: LightAssetColorTokens.$light-asset-text;
+}
+
+.TypographyPresentation--colorSuccess {
+  color: ColorTokens.$success-text;
+}
+
+.TypographyPresentation--colorSuccessStrong {
+  color: ColorTokens.$success-text-strong;
+}
+
+.TypographyPresentation--colorDanger {
+  color: ColorTokens.$danger-text;
+}
+
+.TypographyPresentation--colorDangerStrong {
+  color: ColorTokens.$danger-text-strong;
+}
+
+.TypographyPresentation--colorWarning {
+  color: ColorTokens.$warning-text;
+}
+
+.TypographyPresentation--colorWarningStrong {
+  color: ColorTokens.$warning-text-strong;
+}
+
+.TypographyPresentation--colorUpsell {
+  color: UpsellColorTokens.$upsell-text;
+}
+
+.TypographyPresentation--colorUpsellStrong {
+  color: UpsellColorTokens.$upsell-text-strong;
+}
+
+.TypographyPresentation--colorSelected {
+  color: ColorTokens.$selected-text;
+}
+
+.TypographyPresentation--colorSelectedStrong {
+  color: ColorTokens.$selected-text-strong;
+}
+
+.TypographyPresentation--colorBeta {
+  color: ColorTokens.$beta-text;
+}
+
+.TypographyPresentation--colorBetaStrong {
+  color: ColorTokens.$beta-text-strong;
+}
+
+.TypographyPresentation--colorPrimary {
+  color: ColorTokens.$primary-text;
+}
+
+.TypographyPresentation--colorPrimaryStrong {
+  color: ColorTokens.$primary-text-strong;
+}
+
+.TypographyPresentation--colorOnHold {
+  color: ColorTokens.$on-hold-text;
+}
+
+.TypographyPresentation--colorOnHoldStrong {
+  color: ColorTokens.$on-hold-text-strong;
+}
+
+.TypographyPresentation--colorInverse {
+  color: InverseColorTokens.$inverse-text;
+}
+
+.TypographyPresentation--colorInverseDark {
+  color: InverseColorTokens.$inverse-dark-text;
+}
+
+.TypographyPresentation--colorInverseWeak {
+  color: InverseColorTokens.$inverse-text-weak;
+}
+
+.TypographyPresentation--colorInverseDisabled {
+  color: InverseColorTokens.$inverse-text-disabled;
+}
+
+.TypographyPresentation--colorNavigation {
+  color: NavigationColorTokens.$navigation-text;
+}
+
+.TypographyPresentation--colorNavigationWeak {
+  color: NavigationColorTokens.$navigation-text-weak;
+}
+
+.TypographyPresentation--colorCopilotLandingScreen {
+  color: AiColorTokens.$ai-copilot-landing-screen-text;
+}
+
+.TypographyPresentation--colorCopilotOutcome {
+  color: AiColorTokens.$ai-copilot-outcome-card-text;
+}
+
+.TypographyPresentation--fontWeightLight {
+  font-weight: Variables.$fontWeight-light;
+}
+
+.TypographyPresentation--fontWeightNormal {
+  font-weight: Variables.$fontWeight-normal;
+}
+
+.TypographyPresentation--fontWeightMedium {
+  font-weight: Variables.$fontWeight-medium;
+}
+
+.TypographyPresentation--fontWeightBold {
+  font-weight: Variables.$fontWeight-bold;
+}
+
+.TypographyPresentation--textAlignCenter {
+  text-align: center;
+}
+
+.TypographyPresentation--textAlignLeft {
+  text-align: left;
+}
+
+.TypographyPresentation--textAlignRight {
+  text-align: right;
+}
+
+.TypographyPresentation--overflowWrap {
+  
+  
+  overflow-wrap: anywhere;
+  white-space: initial;
+  
+  word-break: break-word;
+}
+
+.TypographyPresentation--overflowTruncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.TypographyPresentation--numericVariantNormal {
+  font-variant-numeric: normal;
+}
+
+.TypographyPresentation--numericVariantTabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.TypographyPresentation--wrapStylePretty {
+  
+  text-wrap: pretty;
+}
+
+.TypographyPresentation--whiteSpaceNowrap {
+  white-space: nowrap;
+}
+
+.TypographyPresentation--whiteSpacePre {
+  white-space: pre;
+}
+
+.TypographyPresentation--whiteSpacePreLine {
+  white-space: pre-line;
+}
+
+.TypographyPresentation--whiteSpacePreWrap {
+  white-space: pre-wrap;
+}
+
+.TypographyPresentation--whiteSpaceBreakSpaces {
+  white-space: break-spaces;
+}
+
+.TypographyPresentation--textDecorationLineThrough {
+  text-decoration-line: line-through;
+}
+
+@mixin _applyTypeScale($scale) {
+  &.TypographyPresentation {
+    @if (map.has-key($scale, "font-size")) {
+      font-size: map.get($scale, "font-size");
+    } @else {
+      @error "Type scale must pass a font-size";
+    }
+
+    @if (map.has-key($scale, "line-height")) {
+      line-height: map.get($scale, "line-height");
+    } @else {
+      @error "Type scale must pass a line-height";
+    }
+  }
+}
+
+@each $size, $textStyle in Text.$styles {
+  .TypographyPresentation--#{$size} {
+    @include _applyTypeScale($textStyle);
+  }
+}
+
+@each $size, $textStyle in BigPrototypeText.$styles {
+  .TypographyPresentation--playgroundTextBigger.TypographyPresentation--#{$size} {
+    @include _applyTypeScale($textStyle);
+  }
+}
+
+.TypographyPresentation.TypographyPresentation--playgroundBrandFonts,
+.TypographyPresentation--playgroundBrandFonts  {
+  font-family: Lausanne, Variables.$fontFamily-base;
+  &.TypographyPresentation--h1,
+  &.TypographyPresentation--h2,
+  &.TypographyPresentation--h3,
+  &.TypographyPresentation--h4,
+  &.TypographyPresentation--h5,
+  &.TypographyPresentation--h6 {
+    font-family: Ghost, Variables.$fontFamily-base;
+  }
+}

@@ -1,0 +1,97 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/color/customization/customization_color_tokens" as
+  CustomizationColorTokens;
+@use "asana/web/ui/scss/tokens/color/wgo_pill/wgo_pill_color_tokens" as WgoPillColorTokens;
+@use "asana/web/ui/pills/presentation/pill_themeable_presentation" as PillThemeablePresentation;
+@use "sass:map";
+
+$colorlessThemes: (
+  default: (
+    background: CustomizationColorTokens.$customization-background-weak,
+    color: CustomizationColorTokens.$customization-foreground-weak,
+    fill: ColorTokens.$icon,
+  ),
+  hover: (
+    background: CustomizationColorTokens.$customization-background-weak-hover,
+    color: CustomizationColorTokens.$customization-foreground-weak,
+    fill: ColorTokens.$icon-hover,
+  ),
+);
+
+$greyRampThemes: (
+  default: (
+    background: WgoPillColorTokens.$wgo-pill-background-ramp,
+    color: CustomizationColorTokens.$customization-foreground-weak,
+    fill: ColorTokens.$icon,
+  ),
+  hover: (
+    background: WgoPillColorTokens.$wgo-pill-background-ramp-hover,
+    color: CustomizationColorTokens.$customization-foreground-weak,
+    fill: ColorTokens.$icon-hover,
+  ),
+);
+
+@mixin colorlessStyle {
+  &.PillPresentation--colorNone {
+    @include PillThemeablePresentation.applyThemes(
+      (
+        default: map.get($colorlessThemes, "default"),
+      )
+    );
+
+    &.PillPresentation--interactive {
+      @include PillThemeablePresentation.applyThemes($colorlessThemes);
+    }
+  }
+}
+
+@mixin colorStyle($colorName) {
+  $themes: (
+    default: (
+      background: Variables.customizationPaletteValue($colorName, "core"),
+      color: Variables.customizationPaletteValue($colorName, "text"),
+      fill: Variables.customizationPaletteValue($colorName, "text"),
+    ),
+    hover: (
+      background: Variables.customizationPaletteValue($colorName, "core-hover"),
+      color: Variables.customizationPaletteValue($colorName, "text-hover"),
+      fill: Variables.customizationPaletteValue($colorName, "text-hover"),
+    ),
+  );
+
+  &.PillPresentation--color#{Variables.classNameForCustomizationPaletteColorName($colorName)} {
+    @include PillThemeablePresentation.applyThemes(
+      (
+        default: map.get($themes, "default"),
+      )
+    );
+
+    &.PillPresentation--interactive {
+      @include PillThemeablePresentation.applyThemes($themes);
+    }
+  }
+}
+
+.PillPresentation {
+  @include colorlessStyle;
+  @each $colorName in Variables.$customizationPaletteOptions {
+    @include colorStyle($colorName);
+  }
+
+  &.PillPresentation--isDisabled {
+    opacity: 0.6;
+  }
+
+  &.PillPresentation--greyRampBackground {
+    @include PillThemeablePresentation.applyThemes(
+      (
+        default: map.get($greyRampThemes, "default"),
+      )
+    );
+
+    &.PillPresentation--interactive {
+      @include PillThemeablePresentation.applyThemes($greyRampThemes);
+    }
+  }
+}

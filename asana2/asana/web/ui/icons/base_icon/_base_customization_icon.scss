@@ -1,0 +1,41 @@
+@use "asana/web/ui/scss/tokens/color/customization/customization_color_tokens" as
+  CustomizationColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+
+$dimension-12: SizingTokens.$sizing-12;
+$dimension-16: SizingTokens.$sizing-16;
+$dimension-24: SizingTokens.$sizing-24;
+$dimension-48: SizingTokens.$sizing-48;
+
+.BaseCustomizationIcon {
+  fill: CustomizationColorTokens.$customization-foreground;
+
+  &.BaseCustomizationIcon--icon {
+    fill: ColorTokens.$icon;
+  }
+
+  @each $colorName in Variables.$customizationPaletteOptions {
+    &.BaseCustomizationIcon--#{$colorName} {
+      fill: Variables.customizationPaletteValue($colorName, "text");
+    }
+  }
+
+  &.BaseCustomizationIcon--12 {
+    height: $dimension-12;
+    width: $dimension-12;
+  }
+  &.BaseCustomizationIcon--16 {
+    height: $dimension-16;
+    width: $dimension-16;
+  }
+  &.BaseCustomizationIcon--24 {
+    height: $dimension-24;
+    width: $dimension-24;
+  }
+  &.BaseCustomizationIcon--48 {
+    height: $dimension-48;
+    width: $dimension-48;
+  }
+}

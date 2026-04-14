@@ -1,0 +1,8 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/navigation/navigation_color_tokens" as NavigationColorTokens;
+
+.DesignTokensDefault {
+  background-color: NavigationColorTokens.$navigation-body-background;
+  color: ColorTokens.$text;
+  fill: ColorTokens.$icon;
+}

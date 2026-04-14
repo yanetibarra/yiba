@@ -1,0 +1,82 @@
+@use "asana/web/ui/avatar/helpers/avatar_color_helpers" as AvatarColorHelpers;
+@use "asana/web/ui/avatar/presentation/squircle_avatar_themeable_presentation" as
+  SquircleAvatarThemeablePresentation;
+@use "asana/web/ui/scss/variables" as Variables;
+
+@each $color in AvatarColorHelpers.$customizationColors {
+  .SquircleTextAvatarPresentation--primary.SquircleTextAvatarPresentation--color#{AvatarColorHelpers.classNameForCustomizationPaletteColorName($color)} {
+    $default: (
+      "background": AvatarColorHelpers.avatarCustomizationPaletteValue(
+          $color,
+          "background-primary"
+        ),
+      "text": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "icon-primary"),
+    );
+    @include SquircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $default,
+        "disabled": (
+          "backgroundOverlayColor": AvatarColorHelpers.$defaultDisabledOverlayColor,
+          "backgroundOverlayOpacity": AvatarColorHelpers.$defaultDisabledOverlayOpacity,
+        ),
+      )
+    );
+    &.SquircleTextAvatarPresentation--interactive {
+      @include SquircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $default,
+          "hover": (
+            "backgroundOverlayColor": Variables.$black,
+            "backgroundOverlayOpacity": 0.1,
+          ),
+          "active": (
+            "backgroundOverlayColor": Variables.$black,
+            "backgroundOverlayOpacity": 0.2,
+          ),
+        )
+      );
+    }
+  }
+}
+
+@each $color in AvatarColorHelpers.$customizationColors {
+  .SquircleTextAvatarPresentation--secondary.SquircleTextAvatarPresentation--color#{AvatarColorHelpers.classNameForCustomizationPaletteColorName($color)} {
+    $default: (
+      "background": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "background"),
+      "text": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "text"),
+      "border": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "border"),
+    );
+    @include SquircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $default,
+        "disabled": (
+          "backgroundOverlayColor": AvatarColorHelpers.$defaultDisabledOverlayColor,
+          "backgroundOverlayOpacity": AvatarColorHelpers.$defaultDisabledOverlayOpacity,
+        ),
+      )
+    );
+    &.SquircleTextAvatarPresentation--interactive {
+      @include SquircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $default,
+          "hover": (
+            "background": AvatarColorHelpers.avatarCustomizationPaletteValue(
+                $color,
+                "background-hover"
+              ),
+            "text": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "text-hover"),
+            "border": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "border-hover"),
+          ),
+          "active": (
+            "background": AvatarColorHelpers.avatarCustomizationPaletteValue(
+                $color,
+                "background-active"
+              ),
+            "text": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "text-active"),
+            "border": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "border-active"),
+          ),
+        )
+      );
+    }
+  }
+}

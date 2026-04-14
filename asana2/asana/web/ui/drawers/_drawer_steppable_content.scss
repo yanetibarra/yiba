@@ -1,0 +1,73 @@
+@use "asana/web/ui/drawers/constants/drawer_constants" as DrawerConstants;
+
+.DrawerSteppableContent {
+  
+  
+  overflow-x: hidden;
+  
+  position: relative;
+}
+
+.DrawerSteppableContent-step {
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+
+  .DrawerSteppableContent--forwardStepper & {
+    $transformTransition: transform DrawerConstants.$stepForwardDuration
+      DrawerConstants.$stepForwardEasing;
+    $opacityTransition: opacity DrawerConstants.$stepOpacityForwardDuration
+      DrawerConstants.$stepOpacityEasing;
+
+    &.DrawerSteppableContent-step--enter {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    &.DrawerSteppableContent-step--enterActive {
+      opacity: 1;
+      transform: translateX(0);
+      transition: $transformTransition, $opacityTransition;
+    }
+    &.DrawerSteppableContent-step--exit {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    &.DrawerSteppableContent-step--exitActive {
+      opacity: 0;
+      transform: translateX(-100%);
+      
+      
+      transition: $transformTransition, $opacityTransition;
+    }
+  }
+
+  .DrawerSteppableContent--backStepper & {
+    $transformTransition: transform DrawerConstants.$stepBackwardDuration
+      DrawerConstants.$stepBackwardEasing;
+    $opacityTransition: opacity DrawerConstants.$stepOpacityBackwardDuration
+      DrawerConstants.$stepOpacityEasing;
+
+    &.DrawerSteppableContent-step--enter {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+    &.DrawerSteppableContent-step--enterActive {
+      opacity: 1;
+      transform: translateX(0);
+      transition: $transformTransition, $opacityTransition;
+    }
+    &.DrawerSteppableContent-step--exit {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    &.DrawerSteppableContent-step--exitActive {
+      opacity: 0;
+      transform: translateX(100%);
+      transition: $transformTransition, $opacityTransition;
+    }
+  }
+}

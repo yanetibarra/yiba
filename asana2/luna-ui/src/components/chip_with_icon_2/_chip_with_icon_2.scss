@@ -1,0 +1,58 @@
+@use "asana/web/ui/page_headers/chip_with_icon/chip_with_icon" as ChipWithIcon;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+
+$chipWithIconBorderRadius: 6px;
+$size16: SizingTokens.$sizing-16;
+$size20: SizingTokens.$sizing-20;
+$size28: SizingTokens.$sizing-28;
+$size36: SizingTokens.$sizing-36;
+
+.ChipWithIcon2 {
+  position: relative;
+}
+
+.ChipWithIcon2-customProjectIcon {
+  transform-origin: top left;
+}
+
+.ChipWithIcon2--size20 {
+  height: $size20;
+  width: $size20;
+
+  & .ChipWithIcon2-presetProjectIcon {
+    @include ChipWithIcon.chipStyle($chipWithIconBorderRadius, $size20);
+  }
+
+  
+  .ChipWithIcon2-customProjectIcon {
+    transform: scale(calc(20 / 48));
+  }
+}
+
+.ChipWithIcon2--size28 {
+  height: $size28;
+  width: $size28;
+
+  & .ChipWithIcon2-presetProjectIcon {
+    @include ChipWithIcon.chipStyle($chipWithIconBorderRadius, $size28);
+  }
+
+  
+  .ChipWithIcon2-customProjectIcon {
+    transform: scale(calc(28 / 48));
+  }
+}
+
+.ChipWithIcon2--size36 {
+  height: $size36;
+  width: $size36;
+
+  & .ChipWithIcon2-presetProjectIcon {
+    @include ChipWithIcon.chipStyle($chipWithIconBorderRadius, $size36);
+  }
+
+  
+  .ChipWithIcon2-customProjectIcon {
+    transform: scale(calc(36 / 48));
+  }
+}

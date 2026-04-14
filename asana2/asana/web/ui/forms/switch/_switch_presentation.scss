@@ -1,0 +1,178 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/button/button_color_tokens" as ButtonColorTokens;
+@use "asana/web/ui/icons/compound/compound_icon" as CompoundIcon;
+@use "sass:map";
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+
+$sizeSmall: (
+  toggleSize: CompoundIcon.$xsmallSize,
+  switchSize: SizingTokens.$sizing-24,
+  interiorPadding: 1px,
+  offset: 1px ,
+);
+
+$sizeMedium: (
+  toggleSize: CompoundIcon.$smallSize,
+  switchSize: SizingTokens.$sizing-36,
+  interiorPadding: 3px,
+  offset: 2px,
+);
+
+$sizeLarge: (
+  toggleSize: CompoundIcon.$mediumSize,
+  switchSize: SizingTokens.$sizing-48,
+  interiorPadding: 3px,
+  offset: 2px,
+);
+
+@mixin _size($args) {
+  $toggleSize: map.get($args, toggleSize);
+  $switchSize: map.get($args, switchSize);
+  $interiorPadding: map.get($args, interiorPadding);
+  $offset: map.get($args, offset);
+
+  &.SwitchPresentation {
+    border-radius: ($toggleSize * 0.5) + $offset;
+    height: $toggleSize - (2 * $offset);
+    padding: $interiorPadding;
+    width: $switchSize - (2 * $interiorPadding) - 2 ;
+  }
+
+  .SwitchPresentation-checkCircle {
+    left: $interiorPadding - $offset;
+  }
+
+  &.SwitchPresentation--checked {
+    .SwitchPresentation-checkCircle {
+      left: $switchSize - $toggleSize - 2 - $interiorPadding + $offset;
+    }
+  }
+}
+
+.SwitchPresentation {
+  background: ButtonColorTokens.$button-switch-background;
+  
+  border: 1px solid ButtonColorTokens.$button-switch-background;
+  cursor: pointer;
+  display: inline-flex;
+  flex-shrink: 0;
+  outline: none;
+  overflow: hidden;
+  
+  
+  position: relative;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+  user-select: none;
+
+  &::before {
+    content: ""; 
+  }
+
+  &:focus-visible {
+    box-shadow: FocusStyle.A11y-focusBoxShadow(
+      (
+        color: A11yColorTokens.$a11y-selected-border-active,
+        innerColor: ColorTokens.$background-weak,
+      )
+    );
+  }
+
+  &:not(.SwitchPresentation--disabled):hover {
+    background: ButtonColorTokens.$button-switch-background-hover;
+    
+    border-color: ButtonColorTokens.$button-switch-background-hover;
+  }
+
+  &.SwitchPresentation--checked {
+    background: ColorTokens.$selected-background-strong;
+    
+    border-color: ColorTokens.$selected-background-strong;
+
+    &:not(.SwitchPresentation--disabled):hover {
+      background: ColorTokens.$selected-background-strong-hover;
+      
+      border-color: ColorTokens.$selected-background-strong-hover;
+    }
+
+    &:not(.SwitchPresentation--disabled):active {
+      background: ColorTokens.$selected-background-strong-active;
+      
+      border-color: ColorTokens.$selected-background-strong-active;
+    }
+  }
+
+  &.SwitchPresentation--disabled {
+    background: ButtonColorTokens.$button-switch-background-disabled;
+    
+    border-color: ButtonColorTokens.$button-switch-background-disabled;
+    cursor: default;
+  }
+
+  &.SwitchPresentation--small {
+    @include _size($sizeSmall);
+  }
+
+  &.SwitchPresentation--medium {
+    @include _size($sizeMedium);
+  }
+
+  &.SwitchPresentation--large {
+    @include _size($sizeLarge);
+  }
+}
+
+.SwitchPresentation-checkCircle {
+  @include CompoundIcon.color(
+    ButtonColorTokens.$button-switch-icon,
+    ButtonColorTokens.$button-switch-background,
+    ButtonColorTokens.$button-switch-icon
+  );
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: left 0.2s;
+
+  .SwitchPresentation:not(.SwitchPresentation--disabled):hover & {
+    @include CompoundIcon.color(
+      ButtonColorTokens.$button-switch-icon,
+      ButtonColorTokens.$button-switch-background-hover,
+      ButtonColorTokens.$button-switch-icon
+    );
+  }
+
+  .SwitchPresentation--disabled & {
+    @include CompoundIcon.color(
+      ButtonColorTokens.$button-switch-icon-disabled,
+      ButtonColorTokens.$button-switch-background-disabled,
+      ButtonColorTokens.$button-switch-icon-disabled
+    );
+  }
+
+  .SwitchPresentation--checked:not(.SwitchPresentation--disabled) & {
+    @include CompoundIcon.color(
+      ColorTokens.$selected-background-strong,
+      ColorTokens.$selected-background-strong,
+      ButtonColorTokens.$button-switch-icon
+    );
+  }
+
+  .SwitchPresentation:hover.SwitchPresentation--checked:not(.SwitchPresentation--disabled) & {
+    @include CompoundIcon.color(
+      ColorTokens.$selected-background-strong,
+      ColorTokens.$selected-background-strong-hover,
+      ButtonColorTokens.$button-switch-icon
+    );
+  }
+
+  .SwitchPresentation--checked.SwitchPresentation--disabled & {
+    @include CompoundIcon.color(
+      ButtonColorTokens.$button-switch-background-disabled,
+      ButtonColorTokens.$button-switch-background-disabled,
+      ButtonColorTokens.$button-switch-icon-disabled
+    );
+  }
+}

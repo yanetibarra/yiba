@@ -1,0 +1,24 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/dropdown/deprecated/menu/items/reskin_item" as ReskinItem;
+
+.DeprecatedMenuItemWithSwitch {
+  @include ReskinItem.MenuItem-label {
+    width: 100%;
+  }
+}
+
+.DeprecatedMenuItemWithSwitch-menuItemLabel {
+  align-items: center;
+  display: flex;
+}
+
+.DeprecatedMenuItemWithSwitch-label {
+  margin-right: SpacingTokens.$spacing-16;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.DeprecatedMenuItemWithSwitch-switch {
+  flex-shrink: 0;
+  margin-left: auto;
+}

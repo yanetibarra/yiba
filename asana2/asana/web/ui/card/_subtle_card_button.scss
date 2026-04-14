@@ -1,0 +1,77 @@
+@use "sass:map";
+@use "asana/web/ui/forms/form_element_button" as FormElementButton;
+@use "asana/web/ui/buttons/presentation/button_constants" as ButtonConstants;
+@use "asana/web/ui/buttons/subtle_button" as SubtleButton;
+@use "asana/web/ui/card/internal/themeable_interactive_card_presentation" as
+  ThemeableInteractiveCardPresentation;
+@use "asana/web/ui/card/internal/themeable_card_presentation" as ThemeableCardPresentation;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$notSelectedThemes: (
+  default: (
+    background: map.get(map.get(SubtleButton.$themes, "default"), "background"),
+    borderColor: transparent,
+  ),
+  hover: (
+    background: map.get(map.get(SubtleButton.$themes, "hover"), "background"),
+    borderColor: transparent,
+  ),
+  active: (
+    background: map.get(map.get(SubtleButton.$themes, "active"), "background"),
+    borderColor: transparent,
+  ),
+  disabled: (
+    background: map.get(map.get(SubtleButton.$themes, "disabled"), "background"),
+    borderColor: transparent,
+  ),
+  focus: (
+    background: map.get(map.get(SubtleButton.$themes, "focus"), "background"),
+    borderColor: transparent,
+  ),
+);
+
+$invalidThemes: (
+  default: (
+    background: map.get(
+        map.get(FormElementButton.$subtleButtonIsInvalidThemes, "default"),
+        "background"
+      ),
+    borderColor: map.get(
+        map.get(FormElementButton.$subtleButtonIsInvalidThemes, "default"),
+        "borderColor"
+      ),
+  ),
+  active: (
+    background: map.get(
+        map.get(FormElementButton.$subtleButtonIsInvalidThemes, "active"),
+        "background"
+      ),
+    borderColor: map.get(
+        map.get(FormElementButton.$subtleButtonIsInvalidThemes, "active"),
+        "borderColor"
+      ),
+  ),
+  hover: (
+    background: map.get(
+        map.get(FormElementButton.$subtleButtonIsInvalidThemes, "hover"),
+        "background"
+      ),
+    borderColor: map.get(
+        map.get(FormElementButton.$subtleButtonIsInvalidThemes, "hover"),
+        "borderColor"
+      ),
+  ),
+);
+
+$borderRadius: ButtonConstants.$borderRadius;
+
+.SubtleCardButton {
+  @include ThemeableCardPresentation.borderRadius($borderRadius);
+  @include ThemeableInteractiveCardPresentation.notSelectedTheme($notSelectedThemes);
+
+  &.SubtleCardButton--isInvalid {
+    @include ThemeableInteractiveCardPresentation.notSelectedTheme($invalidThemes);
+    color: ColorTokens.$danger-text;
+    font-weight: SubtleButton.$fontWeight;
+  }
+}

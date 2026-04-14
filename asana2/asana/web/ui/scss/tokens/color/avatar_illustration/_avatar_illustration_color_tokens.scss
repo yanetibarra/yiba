@@ -1,0 +1,89 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    avatar-illustration-blue-foreground: (
+      light: #8aadf2,
+      dark: #5281e3,
+    ),
+    avatar-illustration-blue-background: (
+      light: #dee8fc,
+      dark: #9dbaf5,
+    ),
+    avatar-illustration-purple-foreground: (
+      light: #a29aed,
+      dark: #7c72db,
+    ),
+    avatar-illustration-purple-background: (
+      light: #e1defc,
+      dark: #aca5f0,
+    ),
+    avatar-illustration-orange-foreground: (
+      light: #f2a28a,
+      dark: #e37756,
+    ),
+    avatar-illustration-orange-background: (
+      light: #fce5de,
+      dark: #f5af9a,
+    ),
+    avatar-illustration-green-foreground: (
+      light: #7bba9e,
+      dark: #418768,
+    ),
+    avatar-illustration-green-background: (
+      light: #d1ede0,
+      dark: #89c4aa,
+    ),
+    avatar-illustration-gray-foreground: (
+      light: #a6a3a2,
+      dark: #807e7d,
+    ),
+    avatar-illustration-gray-background: (
+      light: #ebe7e6,
+      dark: #b3b0af,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$avatar-illustration-blue-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-illustration-blue-foreground
+);
+$avatar-illustration-blue-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-illustration-blue-background
+);
+$avatar-illustration-purple-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-illustration-purple-foreground
+);
+$avatar-illustration-purple-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-illustration-purple-background
+);
+$avatar-illustration-orange-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-illustration-orange-foreground
+);
+$avatar-illustration-orange-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-illustration-orange-background
+);
+$avatar-illustration-green-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-illustration-green-foreground
+);
+$avatar-illustration-green-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-illustration-green-background
+);
+$avatar-illustration-gray-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-illustration-gray-foreground
+);
+$avatar-illustration-gray-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-illustration-gray-background
+);
+

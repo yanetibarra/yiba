@@ -1,0 +1,83 @@
+
+@use "asana/web/ui/scss/tokens/z_index_token_helpers" as ZIndexTokenHelpers;
+
+$zIndexTokens: (
+  default: (
+    level-1: 1,
+    level-2: 2,
+    level-3: 3,
+    level-4: 4,
+    level-5: 5,
+    level-6: 6,
+    level-7: 7,
+    level-8: 8,
+    level-9: 9,
+    level-10: 10,
+    level-pointableContextContent: 50,
+    level-ipc: 100,
+    level-popout: 150,
+    level-aiFloatingPane: 200,
+    level-tabbyCats: 200,
+    level-layer: 250,
+    level-modal: 300,
+    level-aiDockedChatLayer: 320,
+    level-toast: 350,
+    level-creatureCelebration: 350,
+    level-educationPopoverContent: 400,
+    level-attachmentPicker: 1000,
+    level-loadingScreen: 2000,
+    level-errorModal: 2050,
+    level-dragAndDropPreview: 2100,
+    level-browserExtensions: 2147483647,
+  ),
+);
+
+@include ZIndexTokenHelpers.zIndexTokenVariables($zIndexTokens);
+
+$level-1: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-1);
+$level-2: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-2);
+$level-3: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-3);
+$level-4: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-4);
+$level-5: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-5);
+$level-6: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-6);
+$level-7: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-7);
+$level-8: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-8);
+$level-9: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-9);
+$level-10: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-10);
+$level-pointableContextContent: ZIndexTokenHelpers.defineZIndexToken(
+  $zIndexTokens,
+  level-pointableContextContent
+);
+$level-ipc: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-ipc);
+$level-popout: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-popout);
+$level-aiFloatingPane: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-aiFloatingPane);
+$level-tabbyCats: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-tabbyCats);
+$level-layer: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-layer);
+$level-modal: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-modal);
+$level-aiDockedChatLayer: ZIndexTokenHelpers.defineZIndexToken(
+  $zIndexTokens,
+  level-aiDockedChatLayer
+);
+$level-toast: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-toast);
+$level-creatureCelebration: ZIndexTokenHelpers.defineZIndexToken(
+  $zIndexTokens,
+  level-creatureCelebration
+);
+$level-educationPopoverContent: ZIndexTokenHelpers.defineZIndexToken(
+  $zIndexTokens,
+  level-educationPopoverContent
+);
+$level-attachmentPicker: ZIndexTokenHelpers.defineZIndexToken(
+  $zIndexTokens,
+  level-attachmentPicker
+);
+$level-loadingScreen: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-loadingScreen);
+$level-errorModal: ZIndexTokenHelpers.defineZIndexToken($zIndexTokens, level-errorModal);
+$level-dragAndDropPreview: ZIndexTokenHelpers.defineZIndexToken(
+  $zIndexTokens,
+  level-dragAndDropPreview
+);
+$level-browserExtensions: ZIndexTokenHelpers.defineZIndexToken(
+  $zIndexTokens,
+  level-browserExtensions
+);

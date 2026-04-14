@@ -1,0 +1,168 @@
+@use "asana/web/ui/avatar/helpers/avatar_color_helpers" as AvatarColorHelpers;
+@use "asana/web/ui/avatar/presentation/squircle_avatar_themeable_presentation" as
+  SquircleAvatarThemeablePresentation;
+@use "sass:map";
+
+$disabled: (
+  "backgroundOverlayColor": AvatarColorHelpers.$defaultDisabledOverlayColor,
+  "backgroundOverlayOpacity": AvatarColorHelpers.$defaultDisabledOverlayOpacity,
+);
+
+@mixin _applyDefaultTheme($color) {
+  $default: (
+    "background": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "background"),
+    "icon": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "icon"),
+    "border": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "border"),
+  );
+  $hover: (
+    "background": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "background-hover"),
+    "icon": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "icon-hover"),
+    "border": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "border-hover"),
+  );
+  $active: (
+    "background": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "background-active"),
+    "icon": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "icon-active"),
+    "border": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "border-active"),
+  );
+
+  &.SquircleIconAvatarSecondaryPresentation--withBorder {
+    @include SquircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $default,
+        "disabled": $disabled,
+      )
+    );
+
+    &.SquircleIconAvatarSecondaryPresentation--interactive {
+      @include SquircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $default,
+          "disabled": $disabled,
+          "hover": $hover,
+          "active": $active,
+        )
+      );
+    }
+  }
+
+  &.SquircleIconAvatarSecondaryPresentation--iconOnly {
+    $iconOnlyDefault: (
+      "background": transparent,
+      "icon": map.get($default, "icon"),
+    );
+    $iconOnlyHover: (
+      "icon": map.get($hover, "icon"),
+    );
+    $iconOnlyActive: (
+      "icon": map.get($active, "icon"),
+    );
+
+    @include SquircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $iconOnlyDefault,
+        "disabled": $disabled,
+      )
+    );
+
+    &.SquircleIconAvatarSecondaryPresentation--interactive {
+      @include SquircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $iconOnlyDefault,
+          "disabled": $disabled,
+          "hover": $iconOnlyHover,
+          "active": $iconOnlyActive,
+        )
+      );
+    }
+  }
+}
+
+@mixin _applyNavigationTheme($color) {
+  $default: (
+    "background": AvatarColorHelpers.avatarCustomizationPaletteValue(
+        $color,
+        "background-navigation"
+      ),
+    "icon": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "icon-navigation"),
+    "border": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "border-navigation"),
+  );
+  $hover: (
+    "background": AvatarColorHelpers.avatarCustomizationPaletteValue(
+        $color,
+        "background-navigation-hover"
+      ),
+    "icon": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "icon-navigation-hover"),
+    "border": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "border-navigation-hover"),
+  );
+  $active: (
+    "background": AvatarColorHelpers.avatarCustomizationPaletteValue(
+        $color,
+        "background-navigation-active"
+      ),
+    "icon": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "icon-navigation-active"),
+    "border": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "border-navigation-active"),
+  );
+
+  &.SquircleIconAvatarSecondaryPresentation--withBorder {
+    @include SquircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $default,
+        "disabled": $disabled,
+      )
+    );
+
+    &.SquircleIconAvatarSecondaryPresentation--interactive {
+      @include SquircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $default,
+          "disabled": $disabled,
+          "hover": $hover,
+          "active": $active,
+        )
+      );
+    }
+  }
+
+  &.SquircleIconAvatarSecondaryPresentation--iconOnly {
+    $iconOnlyDefault: (
+      "background": transparent,
+      "icon": map.get($default, "icon"),
+    );
+    $iconOnlyHover: (
+      "icon": map.get($hover, "icon"),
+    );
+    $iconOnlyActive: (
+      "icon": map.get($active, "icon"),
+    );
+
+    @include SquircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $iconOnlyDefault,
+        "disabled": $disabled,
+      )
+    );
+
+    &.SquircleIconAvatarSecondaryPresentation--interactive {
+      @include SquircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $iconOnlyDefault,
+          "disabled": $disabled,
+          "hover": $iconOnlyHover,
+          "active": $iconOnlyActive,
+        )
+      );
+    }
+  }
+}
+
+@each $color in AvatarColorHelpers.$customizationColors {
+  .SquircleIconAvatarSecondaryPresentation.SquircleIconAvatarSecondaryPresentation--color#{AvatarColorHelpers.classNameForCustomizationPaletteColorName($color)} {
+    &.SquircleIconAvatarSecondaryPresentation--default {
+      @include _applyDefaultTheme($color);
+    }
+
+    &.SquircleIconAvatarSecondaryPresentation--navigation {
+      @include _applyNavigationTheme($color);
+    }
+  }
+}

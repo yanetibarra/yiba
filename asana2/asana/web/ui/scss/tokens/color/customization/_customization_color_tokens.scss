@@ -1,0 +1,2542 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    customization-border-prototype: (
+      light: #eaeaea,
+      dark: #d9d9d9,
+    ),
+    customization-border-inverse-prototype: (
+      light: #d9d9d9,
+      dark: #d9d9d9,
+    ),
+    customization-icon-prototype: (
+      light: #878787,
+      dark: #636363,
+    ),
+    customization-icon-inverse-prototype: (
+      light: #636363,
+      dark: #636363,
+    ),
+    customization-background: (
+      light: #c5c5c5,
+      dark: #c5c5c5,
+    ),
+    customization-background-prototype: (
+      light: #f8f8f8,
+      dark: #eaeaea,
+    ),
+    customization-background-hover: (
+      light: #b7b7b7,
+      dark: #b7b7b7,
+    ),
+    customization-background-active: (
+      light: #b7b7b7,
+      dark: #b7b7b7,
+    ),
+    customization-background-inverse-prototype: (
+      light: #eaeaea,
+      dark: #eaeaea,
+    ),
+    customization-background-weak: (
+      light: #e8e5e4,
+      dark: #424244,
+    ),
+    customization-background-weak-hover: (
+      light: #e1dedd,
+      dark: #464648,
+    ),
+    customization-foreground: (
+      light: #2b2b2b,
+      dark: #2b2b2b,
+    ),
+    customization-foreground-weak: (
+      light: #1e1f21,
+      dark: #fff,
+    ),
+    customization-foreground-weak-deprecated: (
+      light: #1e1f21,
+      dark: #fff,
+    ),
+    customization-red-border-prototype: (
+      light: #ffe4e3,
+      dark: #6e0018,
+    ),
+    customization-red-border-inverse-prototype: (
+      light: #6e0018,
+      dark: #6e0018,
+    ),
+    customization-red-icon-prototype: (
+      light: #ec515d,
+      dark: #ec515d,
+    ),
+    customization-red-icon-inverse-prototype: (
+      light: #ec515d,
+      dark: #ec515d,
+    ),
+    customization-red-background: (
+      light: #ff878a,
+      dark: #ff878a,
+      deuteranopia: #e8384f,
+      darkDeuteranopia: #e8384f,
+    ),
+    customization-red-background-rgb: (
+      static: #ff878a,
+      light: (
+        255,
+        135,
+        138,
+      ),
+      dark: (
+        255,
+        135,
+        138,
+      ),
+      deuteranopia: (
+        232,
+        56,
+        79,
+      ),
+      darkDeuteranopia: (
+        232,
+        56,
+        79,
+      ),
+    ),
+    customization-red-background-prototype: (
+      light: #fff6f6,
+      dark: #3f0b10,
+    ),
+    customization-red-background-hover: (
+      light: #fd767b,
+      dark: #fd767b,
+      deuteranopia: #de1a33,
+      darkDeuteranopia: #de1a33,
+    ),
+    customization-red-background-inverse-prototype: (
+      light: #3f0b10,
+      dark: #3f0b10,
+    ),
+    customization-red-foreground: (
+      light: #4f1a1d,
+      dark: #4f1a1d,
+      deuteranopia: #fff,
+      darkDeuteranopia: #fff,
+    ),
+    customization-red-foreground-hover: (
+      light: #491418,
+      dark: #491418,
+      deuteranopia: #fff,
+      darkDeuteranopia: #fff,
+    ),
+    customization-red-text-deprecated: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+      deuteranopia: #d74854,
+      darkDeuteranopia: #d74854,
+    ),
+    customization-orange-border-prototype: (
+      light: #ffe5d8,
+      dark: #572500,
+    ),
+    customization-orange-border-inverse-prototype: (
+      light: #572500,
+      dark: #572500,
+    ),
+    customization-orange-icon-prototype: (
+      light: #dc6700,
+      dark: #dc6700,
+    ),
+    customization-orange-icon-inverse-prototype: (
+      light: #dc6700,
+      dark: #dc6700,
+    ),
+    customization-orange-background: (
+      light: #fea06a,
+      dark: #fea06a,
+      deuteranopia: #fd817d,
+      darkDeuteranopia: #fd817d,
+    ),
+    customization-orange-background-rgb: (
+      static: #fea06a,
+      light: (
+        254,
+        160,
+        106,
+      ),
+      dark: (
+        254,
+        160,
+        106,
+      ),
+      deuteranopia: (
+        253,
+        129,
+        125,
+      ),
+      darkDeuteranopia: (
+        253,
+        129,
+        125,
+      ),
+    ),
+    customization-orange-background-prototype: (
+      light: #fff6f2,
+      dark: #371500,
+    ),
+    customization-orange-background-hover: (
+      light: #f88f4f,
+      dark: #f88f4f,
+      deuteranopia: #fc5a55,
+      darkDeuteranopia: #fc5a55,
+    ),
+    customization-orange-background-inverse-prototype: (
+      light: #371500,
+      dark: #371500,
+    ),
+    customization-orange-foreground: (
+      light: #4b1f00,
+      dark: #4b1f00,
+      deuteranopia: #560401,
+      darkDeuteranopia: #560401,
+    ),
+    customization-orange-foreground-hover: (
+      light: #431a00,
+      dark: #431a00,
+      deuteranopia: #2e0201,
+      darkDeuteranopia: #2e0201,
+    ),
+    customization-orange-text-deprecated: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+      deuteranopia: #d67a74,
+      darkDeuteranopia: #d67a74,
+    ),
+    customization-yellow-orange-border-prototype: (
+      light: #fee7c2,
+      dark: #462f00,
+    ),
+    customization-yellow-orange-border-inverse-prototype: (
+      light: #462f00,
+      dark: #462f00,
+    ),
+    customization-yellow-orange-icon-prototype: (
+      light: #b27f00,
+      dark: #b27f00,
+    ),
+    customization-yellow-orange-icon-inverse-prototype: (
+      light: #b27f00,
+      dark: #b27f00,
+    ),
+    customization-yellow-orange-background: (
+      light: #f7bd51,
+      dark: #f7bd51,
+      deuteranopia: #fdae33,
+      darkDeuteranopia: #fdae33,
+    ),
+    customization-yellow-orange-background-rgb: (
+      static: #f7bd51,
+      light: (
+        247,
+        189,
+        81,
+      ),
+      dark: (
+        247,
+        189,
+        81,
+      ),
+      deuteranopia: (
+        253,
+        174,
+        51,
+      ),
+      darkDeuteranopia: (
+        253,
+        174,
+        51,
+      ),
+    ),
+    customization-yellow-orange-background-prototype: (
+      light: #fef7ed,
+      dark: #2b1c00,
+    ),
+    customization-yellow-orange-background-hover: (
+      light: #ecac22,
+      dark: #ecac22,
+      deuteranopia: #fd9e0b,
+      darkDeuteranopia: #fd9e0b,
+    ),
+    customization-yellow-orange-background-inverse-prototype: (
+      light: #2b1c00,
+      dark: #2b1c00,
+    ),
+    customization-yellow-orange-foreground: (
+      light: #3c2800,
+      dark: #3c2800,
+      deuteranopia: #513201,
+      darkDeuteranopia: #513201,
+    ),
+    customization-yellow-orange-foreground-hover: (
+      light: #352300,
+      dark: #352300,
+      deuteranopia: #291901,
+      darkDeuteranopia: #291901,
+    ),
+    customization-yellow-orange-text-deprecated: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+      deuteranopia: #bf8b3e,
+      darkDeuteranopia: #bf8b3e,
+    ),
+    customization-yellow-border-prototype: (
+      light: #f7eab9,
+      dark: #3d3200,
+    ),
+    customization-yellow-border-inverse-prototype: (
+      light: #3d3200,
+      dark: #3d3200,
+    ),
+    customization-yellow-icon-prototype: (
+      light: #a08600,
+      dark: #a08600,
+    ),
+    customization-yellow-icon-inverse-prototype: (
+      light: #a08600,
+      dark: #a08600,
+    ),
+    customization-yellow-background: (
+      light: #f6d861,
+      dark: #f6d861,
+      deuteranopia: #eecc16,
+      darkDeuteranopia: #eecc16,
+    ),
+    customization-yellow-background-rgb: (
+      static: #f6d861,
+      light: (
+        246,
+        216,
+        97,
+      ),
+      dark: (
+        246,
+        216,
+        97,
+      ),
+      deuteranopia: (
+        238,
+        204,
+        22,
+      ),
+      darkDeuteranopia: (
+        238,
+        204,
+        22,
+      ),
+    ),
+    customization-yellow-background-prototype: (
+      light: #fcf8eb,
+      dark: #261e00,
+    ),
+    customization-yellow-background-hover: (
+      light: #e7c42b,
+      dark: #e7c42b,
+      deuteranopia: #ccae0f,
+      darkDeuteranopia: #ccae0f,
+    ),
+    customization-yellow-background-inverse-prototype: (
+      light: #261e00,
+      dark: #261e00,
+    ),
+    customization-yellow-foreground: (
+      light: #352b00,
+      dark: #352b00,
+      deuteranopia: #504107,
+      darkDeuteranopia: #504107,
+    ),
+    customization-yellow-foreground-hover: (
+      light: #2f2600,
+      dark: #2f2600,
+      deuteranopia: #2a2304,
+      darkDeuteranopia: #2a2304,
+    ),
+    customization-yellow-text-deprecated: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+      deuteranopia: #d67a74,
+      darkDeuteranopia: #d67a74,
+    ),
+    customization-yellow-green-border-prototype: (
+      light: #dff0c5,
+      dark: #2a380a,
+    ),
+    customization-yellow-green-border-inverse-prototype: (
+      light: #2a380a,
+      dark: #2a380a,
+    ),
+    customization-yellow-green-icon-prototype: (
+      light: #729229,
+      dark: #729229,
+    ),
+    customization-yellow-green-icon-inverse-prototype: (
+      light: #729229,
+      dark: #729229,
+    ),
+    customization-yellow-green-background: (
+      light: #c3e684,
+      dark: #c3e684,
+      deuteranopia: #a4c61a,
+      darkDeuteranopia: #a4c61a,
+    ),
+    customization-yellow-green-background-rgb: (
+      static: #c3e684,
+      light: (
+        195,
+        230,
+        132,
+      ),
+      dark: (
+        195,
+        230,
+        132,
+      ),
+      deuteranopia: (
+        164,
+        198,
+        26,
+      ),
+      darkDeuteranopia: (
+        164,
+        198,
+        26,
+      ),
+    ),
+    customization-yellow-green-background-prototype: (
+      light: #f5faed,
+      dark: #192204,
+    ),
+    customization-yellow-green-background-hover: (
+      light: #aed268,
+      dark: #aed268,
+      deuteranopia: #86a215,
+      darkDeuteranopia: #86a215,
+    ),
+    customization-yellow-green-background-inverse-prototype: (
+      light: #192204,
+      dark: #192204,
+    ),
+    customization-yellow-green-foreground: (
+      light: #232f07,
+      dark: #232f07,
+      deuteranopia: #333b07,
+      darkDeuteranopia: #333b07,
+    ),
+    customization-yellow-green-foreground-hover: (
+      light: #1f2a06,
+      dark: #1f2a06,
+      deuteranopia: #131703,
+      darkDeuteranopia: #131703,
+    ),
+    customization-yellow-green-text-deprecated: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+      deuteranopia: #899d36,
+      darkDeuteranopia: #899d36,
+    ),
+    customization-green-border-prototype: (
+      light: #d2f2dc,
+      dark: #093b20,
+    ),
+    customization-green-border-inverse-prototype: (
+      light: #093b20,
+      dark: #093b20,
+    ),
+    customization-green-icon-prototype: (
+      light: #299a5e,
+      dark: #299a5e,
+    ),
+    customization-green-icon-inverse-prototype: (
+      light: #299a5e,
+      dark: #299a5e,
+    ),
+    customization-green-background: (
+      light: #85d7a2,
+      dark: #85d7a2,
+      deuteranopia: #62bb35,
+      darkDeuteranopia: #62bb35,
+    ),
+    customization-green-background-rgb: (
+      static: #85d7a2,
+      light: (
+        133,
+        215,
+        162,
+      ),
+      dark: (
+        133,
+        215,
+        162,
+      ),
+      deuteranopia: (
+        98,
+        187,
+        53,
+      ),
+      darkDeuteranopia: (
+        98,
+        187,
+        53,
+      ),
+    ),
+    customization-green-background-prototype: (
+      light: #f0fbf3,
+      dark: #042412,
+    ),
+    customization-green-background-hover: (
+      light: #6fc991,
+      dark: #6fc991,
+      deuteranopia: #519b2c,
+      darkDeuteranopia: #519b2c,
+    ),
+    customization-green-background-inverse-prototype: (
+      light: #042412,
+      dark: #042412,
+    ),
+    customization-green-foreground: (
+      light: #06321b,
+      dark: #06321b,
+      deuteranopia: #182c0c,
+      darkDeuteranopia: #182c0c,
+    ),
+    customization-green-foreground-hover: (
+      light: #062d18,
+      dark: #062d18,
+      deuteranopia: #070c03,
+      darkDeuteranopia: #070c03,
+    ),
+    customization-green-text-deprecated: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+      deuteranopia: #679c40,
+      darkDeuteranopia: #679c40,
+    ),
+    customization-blue-green-border-prototype: (
+      light: #d0eff8,
+      dark: #003944,
+    ),
+    customization-blue-green-border-inverse-prototype: (
+      light: #003944,
+      dark: #003944,
+    ),
+    customization-blue-green-icon-prototype: (
+      light: #0096af,
+      dark: #0096af,
+    ),
+    customization-blue-green-icon-inverse-prototype: (
+      light: #0096af,
+      dark: #0096af,
+    ),
+    customization-blue-green-background: (
+      light: #77d3e9,
+      dark: #77d3e9,
+      deuteranopia: #37a862,
+      darkDeuteranopia: #37a862,
+    ),
+    customization-blue-green-background-rgb: (
+      static: #77d3e9,
+      light: (
+        119,
+        211,
+        233,
+      ),
+      dark: (
+        119,
+        211,
+        233,
+      ),
+      deuteranopia: (
+        55,
+        168,
+        98,
+      ),
+      darkDeuteranopia: (
+        55,
+        168,
+        98,
+      ),
+    ),
+    customization-blue-green-background-prototype: (
+      light: #f0fafc,
+      dark: #002229,
+    ),
+    customization-blue-green-background-hover: (
+      light: #5ec5dc,
+      dark: #5ec5dc,
+      deuteranopia: #2d8950,
+      darkDeuteranopia: #2d8950,
+    ),
+    customization-blue-green-background-inverse-prototype: (
+      light: #002229,
+      dark: #002229,
+    ),
+    customization-blue-green-foreground: (
+      light: #00303a,
+      dark: #00303a,
+      deuteranopia: #fff,
+      darkDeuteranopia: #fff,
+    ),
+    customization-blue-green-foreground-hover: (
+      light: #002b34,
+      dark: #002b34,
+      deuteranopia: #fff,
+      darkDeuteranopia: #fff,
+    ),
+    customization-blue-green-text-deprecated: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+      deuteranopia: #59a368,
+      darkDeuteranopia: #59a368,
+    ),
+    customization-aqua-border-prototype: (
+      light: #ccf2ec,
+      dark: #003a35,
+    ),
+    customization-aqua-border-inverse-prototype: (
+      light: #003a35,
+      dark: #003a35,
+    ),
+    customization-aqua-icon-prototype: (
+      light: #00988c,
+      dark: #00988c,
+    ),
+    customization-aqua-icon-inverse-prototype: (
+      light: #00988c,
+      dark: #00988c,
+    ),
+    customization-aqua-background: (
+      light: #a1e7dd,
+      dark: #a1e7dd,
+      deuteranopia: #208ea3,
+      darkDeuteranopia: #208ea3,
+    ),
+    customization-aqua-background-rgb: (
+      static: #a1e7dd,
+      light: (
+        161,
+        231,
+        221,
+      ),
+      dark: (
+        161,
+        231,
+        221,
+      ),
+      deuteranopia: (
+        32,
+        142,
+        163,
+      ),
+      darkDeuteranopia: (
+        32,
+        142,
+        163,
+      ),
+    ),
+    customization-aqua-background-prototype: (
+      light: #edfbf9,
+      dark: #002320,
+    ),
+    customization-aqua-background-hover: (
+      light: #74d7ca,
+      dark: #74d7ca,
+      deuteranopia: #197081,
+      darkDeuteranopia: #197081,
+    ),
+    customization-aqua-background-inverse-prototype: (
+      light: #002320,
+      dark: #002320,
+    ),
+    customization-aqua-foreground: (
+      light: #00312d,
+      dark: #00312d,
+      deuteranopia: #fff,
+      darkDeuteranopia: #fff,
+    ),
+    customization-aqua-foreground-hover: (
+      light: #002c28,
+      dark: #002c28,
+      deuteranopia: #fff,
+      darkDeuteranopia: #fff,
+    ),
+    customization-aqua-text-deprecated: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+      deuteranopia: #448da0,
+      darkDeuteranopia: #448da0,
+    ),
+    customization-blue-border-prototype: (
+      light: #dfebff,
+      dark: #1a335c,
+    ),
+    customization-blue-border-inverse-prototype: (
+      light: #1a335c,
+      dark: #1a335c,
+    ),
+    customization-blue-icon-prototype: (
+      light: #58d,
+      dark: #58d,
+    ),
+    customization-blue-icon-inverse-prototype: (
+      light: #58d,
+      dark: #58d,
+    ),
+    customization-blue-background: (
+      light: #79abff,
+      dark: #79abff,
+      deuteranopia: #4178bc,
+      darkDeuteranopia: #4178bc,
+    ),
+    customization-blue-background-rgb: (
+      static: #79abff,
+      light: (
+        121,
+        171,
+        255,
+      ),
+      dark: (
+        121,
+        171,
+        255,
+      ),
+      deuteranopia: (
+        65,
+        120,
+        188,
+      ),
+      darkDeuteranopia: (
+        65,
+        120,
+        188,
+      ),
+    ),
+    customization-blue-background-prototype: (
+      light: #f4f8ff,
+      dark: #0b1e3e,
+    ),
+    customization-blue-background-hover: (
+      light: #6b9ff6,
+      dark: #6b9ff6,
+      deuteranopia: #37659e,
+      darkDeuteranopia: #37659e,
+    ),
+    customization-blue-background-inverse-prototype: (
+      light: #0b1e3e,
+      dark: #0b1e3e,
+    ),
+    customization-blue-foreground: (
+      light: #142b51,
+      dark: #142b51,
+      deuteranopia: #fff,
+      darkDeuteranopia: #fff,
+    ),
+    customization-blue-foreground-hover: (
+      light: #112649,
+      dark: #112649,
+      deuteranopia: #fff,
+      darkDeuteranopia: #fff,
+    ),
+    customization-blue-text-deprecated: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+      deuteranopia: #4d79b7,
+      darkDeuteranopia: #4d79b7,
+    ),
+    customization-indigo-border-prototype: (
+      light: #eae8ff,
+      dark: #362b62,
+    ),
+    customization-indigo-border-inverse-prototype: (
+      light: #362b62,
+      dark: #362b62,
+    ),
+    customization-indigo-icon-prototype: (
+      light: #8c78e3,
+      dark: #8c78e3,
+    ),
+    customization-indigo-icon-inverse-prototype: (
+      light: #8c78e3,
+      dark: #8c78e3,
+    ),
+    customization-indigo-background: (
+      light: #b8acff,
+      dark: #b8acff,
+      deuteranopia: #7a71f6,
+      darkDeuteranopia: #7a71f6,
+    ),
+    customization-indigo-background-rgb: (
+      static: #b8acff,
+      light: (
+        184,
+        172,
+        255,
+      ),
+      dark: (
+        184,
+        172,
+        255,
+      ),
+      deuteranopia: (
+        122,
+        113,
+        246,
+      ),
+      darkDeuteranopia: (
+        122,
+        113,
+        246,
+      ),
+    ),
+    customization-indigo-background-prototype: (
+      light: #f8f7ff,
+      dark: #211841,
+    ),
+    customization-indigo-background-hover: (
+      light: #ad9eff,
+      dark: #ad9eff,
+      deuteranopia: #564bf4,
+      darkDeuteranopia: #564bf4,
+    ),
+    customization-indigo-background-inverse-prototype: (
+      light: #211841,
+      dark: #211841,
+    ),
+    customization-indigo-foreground: (
+      light: #2d2452,
+      dark: #2d2452,
+      deuteranopia: #fff,
+      darkDeuteranopia: #fff,
+    ),
+    customization-indigo-foreground-hover: (
+      light: #291f4c,
+      dark: #291f4c,
+      deuteranopia: #fff,
+      darkDeuteranopia: #fff,
+    ),
+    customization-indigo-text-deprecated: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+      deuteranopia: #7776ee,
+      darkDeuteranopia: #7776ee,
+    ),
+    customization-purple-border-prototype: (
+      light: #f8e3fd,
+      dark: #4f1f5a,
+    ),
+    customization-purple-border-inverse-prototype: (
+      light: #4f1f5a,
+      dark: #4f1f5a,
+    ),
+    customization-purple-icon-prototype: (
+      light: #bb68ce,
+      dark: #bb68ce,
+    ),
+    customization-purple-icon-inverse-prototype: (
+      light: #bb68ce,
+      dark: #bb68ce,
+    ),
+    customization-purple-background: (
+      light: #e39ef2,
+      dark: #e39ef2,
+      deuteranopia: #aa71ff,
+      darkDeuteranopia: #aa71ff,
+    ),
+    customization-purple-background-rgb: (
+      static: #e39ef2,
+      light: (
+        227,
+        158,
+        242,
+      ),
+      dark: (
+        227,
+        158,
+        242,
+      ),
+      deuteranopia: (
+        170,
+        113,
+        255,
+      ),
+      darkDeuteranopia: (
+        170,
+        113,
+        255,
+      ),
+    ),
+    customization-purple-background-prototype: (
+      light: #fcf6fd,
+      dark: #311138,
+    ),
+    customization-purple-background-hover: (
+      light: #d98eea,
+      dark: #d98eea,
+      deuteranopia: #9248ff,
+      darkDeuteranopia: #9248ff,
+    ),
+    customization-purple-background-inverse-prototype: (
+      light: #311138,
+      dark: #311138,
+    ),
+    customization-purple-foreground: (
+      light: #3f1f47,
+      dark: #3f1f47,
+      deuteranopia: #fff,
+      darkDeuteranopia: #fff,
+    ),
+    customization-purple-foreground-hover: (
+      light: #3a1941,
+      dark: #3a1941,
+      deuteranopia: #fff,
+      darkDeuteranopia: #fff,
+    ),
+    customization-purple-text-deprecated: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+      deuteranopia: #a178f7,
+      darkDeuteranopia: #a178f7,
+    ),
+    customization-magenta-border-prototype: (
+      light: #fee2f7,
+      dark: #5a174f,
+    ),
+    customization-magenta-border-inverse-prototype: (
+      light: #5a174f,
+      dark: #5a174f,
+    ),
+    customization-magenta-icon-prototype: (
+      light: #cf5dba,
+      dark: #cf5dba,
+    ),
+    customization-magenta-icon-inverse-prototype: (
+      light: #cf5dba,
+      dark: #cf5dba,
+    ),
+    customization-magenta-background: (
+      light: #faaee9,
+      dark: #faaee9,
+      deuteranopia: #e37cff,
+      darkDeuteranopia: #e37cff,
+    ),
+    customization-magenta-background-rgb: (
+      static: #faaee9,
+      light: (
+        250,
+        174,
+        233,
+      ),
+      dark: (
+        250,
+        174,
+        233,
+      ),
+      deuteranopia: (
+        227,
+        124,
+        255,
+      ),
+      darkDeuteranopia: (
+        227,
+        124,
+        255,
+      ),
+    ),
+    customization-magenta-background-prototype: (
+      light: #fdf6fb,
+      dark: #370e30,
+    ),
+    customization-magenta-background-hover: (
+      light: #f597e1,
+      dark: #f597e1,
+      deuteranopia: #da53ff,
+      darkDeuteranopia: #da53ff,
+    ),
+    customization-magenta-background-inverse-prototype: (
+      light: #370e30,
+      dark: #370e30,
+    ),
+    customization-magenta-foreground: (
+      light: #461c3e,
+      dark: #461c3e,
+      deuteranopia: #48005c,
+      darkDeuteranopia: #48005c,
+    ),
+    customization-magenta-foreground-hover: (
+      light: #401738,
+      dark: #401738,
+      deuteranopia: #280033,
+      darkDeuteranopia: #280033,
+    ),
+    customization-magenta-text-deprecated: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+      deuteranopia: #c078df,
+      darkDeuteranopia: #c078df,
+    ),
+    customization-hot-pink-border-prototype: (
+      light: #ffe3ef,
+      dark: #630f40,
+    ),
+    customization-hot-pink-border-inverse-prototype: (
+      light: #630f40,
+      dark: #630f40,
+    ),
+    customization-hot-pink-icon-prototype: (
+      light: #dc589e,
+      dark: #dc589e,
+    ),
+    customization-hot-pink-icon-inverse-prototype: (
+      light: #dc589e,
+      dark: #dc589e,
+    ),
+    customization-hot-pink-background: (
+      light: #ff95c9,
+      dark: #ff95c9,
+      deuteranopia: #ea4e9d,
+      darkDeuteranopia: #ea4e9d,
+    ),
+    customization-hot-pink-background-rgb: (
+      static: #ff95c9,
+      light: (
+        255,
+        149,
+        201,
+      ),
+      dark: (
+        255,
+        149,
+        201,
+      ),
+      deuteranopia: (
+        234,
+        78,
+        157,
+      ),
+      darkDeuteranopia: (
+        234,
+        78,
+        157,
+      ),
+    ),
+    customization-hot-pink-background-prototype: (
+      light: #fef6f9,
+      dark: #3b0c26,
+    ),
+    customization-hot-pink-background-hover: (
+      light: #fb83bf,
+      dark: #fb83bf,
+      deuteranopia: #e62a89,
+      darkDeuteranopia: #e62a89,
+    ),
+    customization-hot-pink-background-inverse-prototype: (
+      light: #3b0c26,
+      dark: #3b0c26,
+    ),
+    customization-hot-pink-foreground: (
+      light: #4a1a34,
+      dark: #4a1a34,
+      deuteranopia: #fff,
+      darkDeuteranopia: #fff,
+    ),
+    customization-hot-pink-foreground-hover: (
+      light: #44152e,
+      dark: #44152e,
+      deuteranopia: #fff,
+      darkDeuteranopia: #fff,
+    ),
+    customization-hot-pink-text-deprecated: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+      deuteranopia: #d95b9b,
+      darkDeuteranopia: #d95b9b,
+    ),
+    customization-pink-border-prototype: (
+      light: #ffe3e8,
+      dark: #6c002f,
+    ),
+    customization-pink-border-inverse-prototype: (
+      light: #6c002f,
+      dark: #6c002f,
+    ),
+    customization-pink-icon-prototype: (
+      light: #e85080,
+      dark: #e85080,
+    ),
+    customization-pink-icon-inverse-prototype: (
+      light: #e85080,
+      dark: #e85080,
+    ),
+    customization-pink-background: (
+      light: #ffafc1,
+      dark: #ffafc1,
+      deuteranopia: #fca7e4,
+      darkDeuteranopia: #fca7e4,
+    ),
+    customization-pink-background-rgb: (
+      static: #ffafc1,
+      light: (
+        255,
+        175,
+        193,
+      ),
+      dark: (
+        255,
+        175,
+        193,
+      ),
+      deuteranopia: (
+        252,
+        167,
+        228,
+      ),
+      darkDeuteranopia: (
+        252,
+        167,
+        228,
+      ),
+    ),
+    customization-pink-background-prototype: (
+      light: #fff6f7,
+      dark: #3e0b1c,
+    ),
+    customization-pink-background-hover: (
+      light: #ff99b1,
+      dark: #ff99b1,
+      deuteranopia: #fb80d8,
+      darkDeuteranopia: #fb80d8,
+    ),
+    customization-pink-background-inverse-prototype: (
+      light: #3e0b1c,
+      dark: #3e0b1c,
+    ),
+    customization-pink-foreground: (
+      light: #4e1929,
+      dark: #4e1929,
+      deuteranopia: #760456,
+      darkDeuteranopia: #760456,
+    ),
+    customization-pink-foreground-hover: (
+      light: #471423,
+      dark: #471423,
+      deuteranopia: #4f0339,
+      darkDeuteranopia: #4f0339,
+    ),
+    customization-pink-text-deprecated: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+      deuteranopia: #b984ad,
+      darkDeuteranopia: #b984ad,
+    ),
+    customization-cool-gray-border-prototype: (
+      light: #eaeaea,
+      dark: #333,
+    ),
+    customization-cool-gray-border-inverse-prototype: (
+      light: #333,
+      dark: #333,
+    ),
+    customization-cool-gray-icon-prototype: (
+      light: #878787,
+      dark: #878787,
+    ),
+    customization-cool-gray-icon-inverse-prototype: (
+      light: #878787,
+      dark: #878787,
+    ),
+    customization-cool-gray-background: (
+      light: #aaa,
+      dark: #aaa,
+      deuteranopia: #8d9f9b,
+      darkDeuteranopia: #8d9f9b,
+    ),
+    customization-cool-gray-background-rgb: (
+      static: #aaa,
+      light: (
+        170,
+        170,
+        170,
+      ),
+      dark: (
+        170,
+        170,
+        170,
+      ),
+      deuteranopia: (
+        141,
+        159,
+        155,
+      ),
+      darkDeuteranopia: (
+        141,
+        159,
+        155,
+      ),
+    ),
+    customization-cool-gray-background-prototype: (
+      light: #f8f8f8,
+      dark: #1e1e1e,
+    ),
+    customization-cool-gray-background-hover: (
+      light: #a0a0a0,
+      dark: #a0a0a0,
+      deuteranopia: #778c88,
+      darkDeuteranopia: #778c88,
+    ),
+    customization-cool-gray-background-inverse-prototype: (
+      light: #1e1e1e,
+      dark: #1e1e1e,
+    ),
+    customization-cool-gray-foreground: (
+      light: #2b2b2b,
+      dark: #2b2b2b,
+      deuteranopia: #fff,
+      darkDeuteranopia: #fff,
+    ),
+    customization-cool-gray-foreground-hover: (
+      light: #262626,
+      dark: #262626,
+      deuteranopia: #fff,
+      darkDeuteranopia: #fff,
+    ),
+    customization-cool-gray-text-deprecated: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+  ),
+  grayNav: (
+    customization-border-inverse-prototype: (
+      light: #eaeaea,
+      dark: #eaeaea,
+    ),
+
+    customization-icon-inverse-prototype: (
+      light: #878787,
+      dark: #878787,
+    ),
+
+    customization-background-inverse-prototype: (
+      light: #f8f8f8,
+      dark: #f8f8f8,
+    ),
+
+    customization-red-border-inverse-prototype: (
+      light: #ffe4e3,
+      dark: #ffe4e3,
+    ),
+
+    customization-red-icon-inverse-prototype: (
+      light: #ec515d,
+      dark: #ec515d,
+    ),
+
+    customization-red-background-inverse-prototype: (
+      light: #fff6f6,
+      dark: #fff6f6,
+    ),
+
+    customization-orange-border-inverse-prototype: (
+      light: #ffe5d8,
+      dark: #ffe5d8,
+    ),
+
+    customization-orange-icon-inverse-prototype: (
+      light: #dc6700,
+      dark: #dc6700,
+    ),
+
+    customization-orange-background-inverse-prototype: (
+      light: #fff6f2,
+      dark: #fff6f2,
+    ),
+
+    customization-yellow-orange-border-inverse-prototype: (
+      light: #fee7c2,
+      dark: #fee7c2,
+    ),
+
+    customization-yellow-orange-icon-inverse-prototype: (
+      light: #b27f00,
+      dark: #b27f00,
+    ),
+
+    customization-yellow-orange-background-inverse-prototype: (
+      light: #fef7ed,
+      dark: #fef7ed,
+    ),
+
+    customization-yellow-border-inverse-prototype: (
+      light: #f7eab9,
+      dark: #f7eab9,
+    ),
+
+    customization-yellow-icon-inverse-prototype: (
+      light: #a08600,
+      dark: #a08600,
+    ),
+
+    customization-yellow-background-inverse-prototype: (
+      light: #fcf8eb,
+      dark: #fcf8eb,
+    ),
+
+    customization-yellow-green-border-inverse-prototype: (
+      light: #dff0c5,
+      dark: #dff0c5,
+    ),
+
+    customization-yellow-green-icon-inverse-prototype: (
+      light: #729229,
+      dark: #729229,
+    ),
+
+    customization-yellow-green-background-inverse-prototype: (
+      light: #f5faed,
+      dark: #f5faed,
+    ),
+
+    customization-green-border-inverse-prototype: (
+      light: #d2f2dc,
+      dark: #d2f2dc,
+    ),
+
+    customization-green-icon-inverse-prototype: (
+      light: #299a5e,
+      dark: #299a5e,
+    ),
+
+    customization-green-background-inverse-prototype: (
+      light: #f0fbf3,
+      dark: #f0fbf3,
+    ),
+
+    customization-blue-green-border-inverse-prototype: (
+      light: #d0eff8,
+      dark: #d0eff8,
+    ),
+
+    customization-blue-green-icon-inverse-prototype: (
+      light: #0096af,
+      dark: #0096af,
+    ),
+
+    customization-blue-green-background-inverse-prototype: (
+      light: #f0fafc,
+      dark: #f0fafc,
+    ),
+
+    customization-aqua-border-inverse-prototype: (
+      light: #ccf2ec,
+      dark: #ccf2ec,
+    ),
+
+    customization-aqua-icon-inverse-prototype: (
+      light: #00988c,
+      dark: #00988c,
+    ),
+
+    customization-aqua-background-inverse-prototype: (
+      light: #edfbf9,
+      dark: #edfbf9,
+    ),
+
+    customization-blue-border-inverse-prototype: (
+      light: #dfebff,
+      dark: #dfebff,
+    ),
+
+    customization-blue-icon-inverse-prototype: (
+      light: #58d,
+      dark: #58d,
+    ),
+
+    customization-blue-background-inverse-prototype: (
+      light: #f4f8ff,
+      dark: #f4f8ff,
+    ),
+
+    customization-indigo-border-inverse-prototype: (
+      light: #eae8ff,
+      dark: #eae8ff,
+    ),
+
+    customization-indigo-icon-inverse-prototype: (
+      light: #8c78e3,
+      dark: #8c78e3,
+    ),
+
+    customization-indigo-background-inverse-prototype: (
+      light: #f8f7ff,
+      dark: #f8f7ff,
+    ),
+
+    customization-purple-border-inverse-prototype: (
+      light: #f8e3fd,
+      dark: #f8e3fd,
+    ),
+
+    customization-purple-icon-inverse-prototype: (
+      light: #bb68ce,
+      dark: #bb68ce,
+    ),
+
+    customization-purple-background-inverse-prototype: (
+      light: #fcf6fd,
+      dark: #fcf6fd,
+    ),
+
+    customization-magenta-border-inverse-prototype: (
+      light: #fee2f7,
+      dark: #fee2f7,
+    ),
+
+    customization-magenta-icon-inverse-prototype: (
+      light: #cf5dba,
+      dark: #cf5dba,
+    ),
+
+    customization-magenta-background-inverse-prototype: (
+      light: #fdf6fb,
+      dark: #fdf6fb,
+    ),
+
+    customization-hot-pink-border-inverse-prototype: (
+      light: #ffe3ef,
+      dark: #ffe3ef,
+    ),
+
+    customization-hot-pink-icon-inverse-prototype: (
+      light: #dc589e,
+      dark: #dc589e,
+    ),
+
+    customization-hot-pink-background-inverse-prototype: (
+      light: #fef6f9,
+      dark: #fef6f9,
+    ),
+
+    customization-pink-border-inverse-prototype: (
+      light: #ffe3e8,
+      dark: #ffe3e8,
+    ),
+
+    customization-pink-icon-inverse-prototype: (
+      light: #e85080,
+      dark: #e85080,
+    ),
+
+    customization-pink-background-inverse-prototype: (
+      light: #fff6f7,
+      dark: #fff6f7,
+    ),
+
+    customization-cool-gray-border-inverse-prototype: (
+      light: #eaeaea,
+      dark: #eaeaea,
+    ),
+
+    customization-cool-gray-icon-inverse-prototype: (
+      light: #878787,
+      dark: #878787,
+    ),
+
+    customization-cool-gray-background-inverse-prototype: (
+      light: #f8f8f8,
+      dark: #f8f8f8,
+    ),
+  ),
+  pastelCustomization: (
+    customization-background: (
+      light: #e1e1e1,
+      dark: #e1e1e1,
+    ),
+
+    customization-red-background: (
+      light: #ffd8d7,
+      dark: #ffd8d7,
+    ),
+    customization-red-background-rgb: (
+      static: #ffd8d7,
+      light: (
+        255,
+        216,
+        215,
+      ),
+      dark: (
+        255,
+        216,
+        215,
+      ),
+    ),
+
+    customization-orange-background: (
+      light: #ffdac7,
+      dark: #ffdac7,
+    ),
+    customization-orange-background-rgb: (
+      static: #ffdac7,
+      light: (
+        255,
+        218,
+        199,
+      ),
+      dark: (
+        255,
+        218,
+        199,
+      ),
+    ),
+
+    customization-yellow-orange-background: (
+      light: #ffdda6,
+      dark: #ffdda6,
+    ),
+    customization-yellow-orange-background-rgb: (
+      static: #ffdda6,
+      light: (
+        255,
+        221,
+        166,
+      ),
+      dark: (
+        255,
+        221,
+        166,
+      ),
+    ),
+
+    customization-yellow-background: (
+      light: #f6e193,
+      dark: #f6e193,
+    ),
+    customization-yellow-background-rgb: (
+      static: #f6e193,
+      light: (
+        246,
+        225,
+        147,
+      ),
+      dark: (
+        246,
+        225,
+        147,
+      ),
+    ),
+
+    customization-yellow-green-background: (
+      light: #d2eaa9,
+      dark: #d2eaa9,
+    ),
+    customization-yellow-green-background-rgb: (
+      static: #d2eaa9,
+      light: (
+        210,
+        234,
+        169,
+      ),
+      dark: (
+        210,
+        234,
+        169,
+      ),
+    ),
+
+    customization-green-background: (
+      light: #beeccc,
+      dark: #beeccc,
+    ),
+    customization-green-background-rgb: (
+      static: #beeccc,
+      light: (
+        190,
+        236,
+        204,
+      ),
+      dark: (
+        190,
+        236,
+        204,
+      ),
+    ),
+
+    customization-blue-green-background: (
+      light: #bfe8f3,
+      dark: #bfe8f3,
+    ),
+    customization-blue-green-background-rgb: (
+      static: #bfe8f3,
+      light: (
+        191,
+        232,
+        243,
+      ),
+      dark: (
+        191,
+        232,
+        243,
+      ),
+    ),
+
+    customization-aqua-background: (
+      light: #bbebe4,
+      dark: #bbebe4,
+    ),
+    customization-aqua-background-rgb: (
+      static: #bbebe4,
+      light: (
+        187,
+        235,
+        228,
+      ),
+      dark: (
+        187,
+        235,
+        228,
+      ),
+    ),
+
+    customization-blue-background: (
+      light: #d1e3ff,
+      dark: #d1e3ff,
+    ),
+    customization-blue-background-rgb: (
+      static: #d1e3ff,
+      light: (
+        209,
+        227,
+        255,
+      ),
+      dark: (
+        209,
+        227,
+        255,
+      ),
+    ),
+
+    customization-indigo-background: (
+      light: #e1deff,
+      dark: #e1deff,
+    ),
+    customization-indigo-background-rgb: (
+      static: #e1deff,
+      light: (
+        225,
+        222,
+        255,
+      ),
+      dark: (
+        225,
+        222,
+        255,
+      ),
+    ),
+
+    customization-purple-background: (
+      light: #f7d6ff,
+      dark: #f7d6ff,
+    ),
+    customization-purple-background-rgb: (
+      static: #f7d6ff,
+      light: (
+        247,
+        214,
+        255,
+      ),
+      dark: (
+        247,
+        214,
+        255,
+      ),
+    ),
+
+    customization-magenta-background: (
+      light: #ffd5f4,
+      dark: #ffd5f4,
+    ),
+    customization-magenta-background-rgb: (
+      static: #ffd5f4,
+      light: (
+        255,
+        213,
+        244,
+      ),
+      dark: (
+        255,
+        213,
+        244,
+      ),
+    ),
+
+    customization-hot-pink-background: (
+      light: #ffd6e8,
+      dark: #ffd6e8,
+    ),
+    customization-hot-pink-background-rgb: (
+      static: #ffd6e8,
+      light: (
+        255,
+        214,
+        232,
+      ),
+      dark: (
+        255,
+        214,
+        232,
+      ),
+    ),
+
+    customization-pink-background: (
+      light: #ffd7df,
+      dark: #ffd7df,
+    ),
+    customization-pink-background-rgb: (
+      static: #ffd7df,
+      light: (
+        255,
+        215,
+        223,
+      ),
+      dark: (
+        255,
+        215,
+        223,
+      ),
+    ),
+
+    customization-cool-gray-background: (
+      light: #e1e1e1,
+      dark: #e1e1e1,
+    ),
+    customization-cool-gray-background-rgb: (
+      static: #e1e1e1,
+      light: (
+        225,
+        225,
+        225,
+      ),
+      dark: (
+        225,
+        225,
+        225,
+      ),
+    ),
+  ),
+  maroon: (
+    customization-background-weak: (
+      light: #ede1e6,
+      dark: #5d4952,
+    ),
+    customization-background-weak-hover: (
+      light: #ede1e6,
+      dark: #715c66,
+    ),
+  ),
+  forest: (
+    customization-background-weak: (
+      light: #dbe8e4,
+      dark: #3f554f,
+    ),
+    customization-background-weak-hover: (
+      light: #dbe8e4,
+      dark: #526962,
+    ),
+  ),
+  midnight: (
+    customization-background-weak: (
+      light: #e0e5ef,
+      dark: #485061,
+    ),
+    customization-background-weak-hover: (
+      light: #e0e5ef,
+      dark: #5b6375,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$customization-border-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-border-prototype
+);
+$customization-border-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-border-inverse-prototype
+);
+$customization-icon-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-icon-prototype
+);
+$customization-icon-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-icon-inverse-prototype
+);
+$customization-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-background 
+);
+$customization-background-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-background-prototype
+);
+$customization-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-background-hover 
+);
+$customization-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-background-active 
+);
+$customization-background-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-background-inverse-prototype
+);
+$customization-background-weak: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-background-weak 
+);
+$customization-background-weak-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-background-weak-hover 
+);
+$customization-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-foreground 
+);
+$customization-foreground-weak: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-foreground-weak 
+);
+$customization-foreground-weak-deprecated: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-foreground-weak-deprecated
+    
+);
+$customization-red-border-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-red-border-prototype
+);
+$customization-red-border-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-red-border-inverse-prototype
+);
+$customization-red-icon-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-red-icon-prototype
+);
+$customization-red-icon-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-red-icon-inverse-prototype
+);
+$customization-red-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-red-background
+);
+$customization-red-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-red-background-rgb
+);
+$customization-red-background-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-red-background-prototype
+);
+$customization-red-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-red-background-hover
+);
+$customization-red-background-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-red-background-inverse-prototype
+);
+$customization-red-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-red-foreground
+);
+$customization-red-foreground-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-red-foreground-hover
+);
+$customization-red-text-deprecated: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-red-text-deprecated
+);
+$customization-orange-border-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-orange-border-prototype
+);
+$customization-orange-border-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-orange-border-inverse-prototype
+);
+$customization-orange-icon-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-orange-icon-prototype
+);
+$customization-orange-icon-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-orange-icon-inverse-prototype
+);
+$customization-orange-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-orange-background
+);
+$customization-orange-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-orange-background-rgb
+);
+$customization-orange-background-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-orange-background-prototype
+);
+$customization-orange-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-orange-background-hover
+);
+$customization-orange-background-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-orange-background-inverse-prototype
+);
+$customization-orange-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-orange-foreground
+);
+$customization-orange-foreground-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-orange-foreground-hover
+);
+$customization-orange-text-deprecated: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-orange-text-deprecated
+);
+$customization-yellow-orange-border-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-orange-border-prototype
+);
+$customization-yellow-orange-border-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-orange-border-inverse-prototype
+);
+$customization-yellow-orange-icon-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-orange-icon-prototype
+);
+$customization-yellow-orange-icon-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-orange-icon-inverse-prototype
+);
+$customization-yellow-orange-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-orange-background
+);
+$customization-yellow-orange-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-orange-background-rgb
+);
+$customization-yellow-orange-background-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-orange-background-prototype
+);
+$customization-yellow-orange-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-orange-background-hover
+);
+$customization-yellow-orange-background-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-orange-background-inverse-prototype
+);
+$customization-yellow-orange-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-orange-foreground
+);
+$customization-yellow-orange-foreground-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-orange-foreground-hover
+);
+$customization-yellow-orange-text-deprecated: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-orange-text-deprecated
+);
+$customization-yellow-border-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-border-prototype
+);
+$customization-yellow-border-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-border-inverse-prototype
+);
+$customization-yellow-icon-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-icon-prototype
+);
+$customization-yellow-icon-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-icon-inverse-prototype
+);
+$customization-yellow-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-background
+);
+$customization-yellow-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-background-rgb
+);
+$customization-yellow-background-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-background-prototype
+);
+$customization-yellow-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-background-hover
+);
+$customization-yellow-background-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-background-inverse-prototype
+);
+$customization-yellow-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-foreground
+);
+$customization-yellow-foreground-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-foreground-hover
+);
+$customization-yellow-text-deprecated: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-text-deprecated
+);
+$customization-yellow-green-border-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-green-border-prototype
+);
+$customization-yellow-green-border-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-green-border-inverse-prototype
+);
+$customization-yellow-green-icon-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-green-icon-prototype
+);
+$customization-yellow-green-icon-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-green-icon-inverse-prototype
+);
+$customization-yellow-green-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-green-background
+);
+$customization-yellow-green-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-green-background-rgb
+);
+$customization-yellow-green-background-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-green-background-prototype
+);
+$customization-yellow-green-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-green-background-hover
+);
+$customization-yellow-green-background-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-green-background-inverse-prototype
+);
+$customization-yellow-green-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-green-foreground
+);
+$customization-yellow-green-foreground-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-green-foreground-hover
+);
+$customization-yellow-green-text-deprecated: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-yellow-green-text-deprecated
+);
+$customization-green-border-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-green-border-prototype
+);
+$customization-green-border-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-green-border-inverse-prototype
+);
+$customization-green-icon-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-green-icon-prototype
+);
+$customization-green-icon-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-green-icon-inverse-prototype
+);
+$customization-green-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-green-background
+);
+$customization-green-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-green-background-rgb
+);
+$customization-green-background-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-green-background-prototype
+);
+$customization-green-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-green-background-hover
+);
+$customization-green-background-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-green-background-inverse-prototype
+);
+$customization-green-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-green-foreground
+);
+$customization-green-foreground-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-green-foreground-hover
+);
+$customization-green-text-deprecated: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-green-text-deprecated
+);
+$customization-blue-green-border-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-green-border-prototype
+);
+$customization-blue-green-border-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-green-border-inverse-prototype
+);
+$customization-blue-green-icon-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-green-icon-prototype
+);
+$customization-blue-green-icon-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-green-icon-inverse-prototype
+);
+$customization-blue-green-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-green-background
+);
+$customization-blue-green-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-green-background-rgb
+);
+$customization-blue-green-background-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-green-background-prototype
+);
+$customization-blue-green-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-green-background-hover
+);
+$customization-blue-green-background-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-green-background-inverse-prototype
+);
+$customization-blue-green-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-green-foreground
+);
+$customization-blue-green-foreground-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-green-foreground-hover
+);
+$customization-blue-green-text-deprecated: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-green-text-deprecated
+);
+$customization-aqua-border-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-aqua-border-prototype
+);
+$customization-aqua-border-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-aqua-border-inverse-prototype
+);
+$customization-aqua-icon-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-aqua-icon-prototype
+);
+$customization-aqua-icon-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-aqua-icon-inverse-prototype
+);
+$customization-aqua-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-aqua-background
+);
+$customization-aqua-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-aqua-background-rgb
+);
+$customization-aqua-background-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-aqua-background-prototype
+);
+$customization-aqua-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-aqua-background-hover
+);
+$customization-aqua-background-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-aqua-background-inverse-prototype
+);
+$customization-aqua-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-aqua-foreground
+);
+$customization-aqua-foreground-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-aqua-foreground-hover
+);
+$customization-aqua-text-deprecated: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-aqua-text-deprecated
+);
+$customization-blue-border-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-border-prototype
+);
+$customization-blue-border-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-border-inverse-prototype
+);
+$customization-blue-icon-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-icon-prototype
+);
+$customization-blue-icon-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-icon-inverse-prototype
+);
+$customization-blue-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-background
+);
+$customization-blue-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-background-rgb
+);
+$customization-blue-background-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-background-prototype
+);
+$customization-blue-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-background-hover
+);
+$customization-blue-background-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-background-inverse-prototype
+);
+$customization-blue-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-foreground
+);
+$customization-blue-foreground-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-foreground-hover
+);
+$customization-blue-text-deprecated: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-blue-text-deprecated
+);
+$customization-indigo-border-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-indigo-border-prototype
+);
+$customization-indigo-border-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-indigo-border-inverse-prototype
+);
+$customization-indigo-icon-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-indigo-icon-prototype
+);
+$customization-indigo-icon-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-indigo-icon-inverse-prototype
+);
+$customization-indigo-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-indigo-background
+);
+$customization-indigo-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-indigo-background-rgb
+);
+$customization-indigo-background-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-indigo-background-prototype
+);
+$customization-indigo-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-indigo-background-hover
+);
+$customization-indigo-background-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-indigo-background-inverse-prototype
+);
+$customization-indigo-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-indigo-foreground
+);
+$customization-indigo-foreground-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-indigo-foreground-hover
+);
+$customization-indigo-text-deprecated: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-indigo-text-deprecated
+);
+$customization-purple-border-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-purple-border-prototype
+);
+$customization-purple-border-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-purple-border-inverse-prototype
+);
+$customization-purple-icon-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-purple-icon-prototype
+);
+$customization-purple-icon-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-purple-icon-inverse-prototype
+);
+$customization-purple-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-purple-background
+);
+$customization-purple-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-purple-background-rgb
+);
+$customization-purple-background-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-purple-background-prototype
+);
+$customization-purple-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-purple-background-hover
+);
+$customization-purple-background-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-purple-background-inverse-prototype
+);
+$customization-purple-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-purple-foreground
+);
+$customization-purple-foreground-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-purple-foreground-hover
+);
+$customization-purple-text-deprecated: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-purple-text-deprecated
+);
+$customization-magenta-border-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-magenta-border-prototype
+);
+$customization-magenta-border-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-magenta-border-inverse-prototype
+);
+$customization-magenta-icon-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-magenta-icon-prototype
+);
+$customization-magenta-icon-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-magenta-icon-inverse-prototype
+);
+$customization-magenta-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-magenta-background
+);
+$customization-magenta-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-magenta-background-rgb
+);
+$customization-magenta-background-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-magenta-background-prototype
+);
+$customization-magenta-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-magenta-background-hover
+);
+$customization-magenta-background-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-magenta-background-inverse-prototype
+);
+$customization-magenta-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-magenta-foreground
+);
+$customization-magenta-foreground-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-magenta-foreground-hover
+);
+$customization-magenta-text-deprecated: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-magenta-text-deprecated
+);
+$customization-hot-pink-border-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-hot-pink-border-prototype
+);
+$customization-hot-pink-border-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-hot-pink-border-inverse-prototype
+);
+$customization-hot-pink-icon-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-hot-pink-icon-prototype
+);
+$customization-hot-pink-icon-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-hot-pink-icon-inverse-prototype
+);
+$customization-hot-pink-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-hot-pink-background
+);
+$customization-hot-pink-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-hot-pink-background-rgb
+);
+$customization-hot-pink-background-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-hot-pink-background-prototype
+);
+$customization-hot-pink-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-hot-pink-background-hover
+);
+$customization-hot-pink-background-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-hot-pink-background-inverse-prototype
+);
+$customization-hot-pink-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-hot-pink-foreground
+);
+$customization-hot-pink-foreground-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-hot-pink-foreground-hover
+);
+$customization-hot-pink-text-deprecated: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-hot-pink-text-deprecated
+);
+$customization-pink-border-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-pink-border-prototype
+);
+$customization-pink-border-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-pink-border-inverse-prototype
+);
+$customization-pink-icon-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-pink-icon-prototype
+);
+$customization-pink-icon-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-pink-icon-inverse-prototype
+);
+$customization-pink-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-pink-background
+);
+$customization-pink-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-pink-background-rgb
+);
+$customization-pink-background-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-pink-background-prototype
+);
+$customization-pink-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-pink-background-hover
+);
+$customization-pink-background-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-pink-background-inverse-prototype
+);
+$customization-pink-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-pink-foreground
+);
+$customization-pink-foreground-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-pink-foreground-hover
+);
+$customization-pink-text-deprecated: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-pink-text-deprecated
+);
+$customization-cool-gray-border-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-cool-gray-border-prototype
+);
+$customization-cool-gray-border-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-cool-gray-border-inverse-prototype
+);
+$customization-cool-gray-icon-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-cool-gray-icon-prototype
+);
+$customization-cool-gray-icon-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-cool-gray-icon-inverse-prototype
+);
+$customization-cool-gray-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-cool-gray-background
+);
+$customization-cool-gray-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-cool-gray-background-rgb
+);
+$customization-cool-gray-background-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-cool-gray-background-prototype
+);
+$customization-cool-gray-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-cool-gray-background-hover
+);
+$customization-cool-gray-background-inverse-prototype: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-cool-gray-background-inverse-prototype
+);
+$customization-cool-gray-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-cool-gray-foreground
+);
+$customization-cool-gray-foreground-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-cool-gray-foreground-hover
+);
+$customization-cool-gray-text-deprecated: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  customization-cool-gray-text-deprecated
+);
+

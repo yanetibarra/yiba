@@ -1,0 +1,39 @@
+@use "asana/web/ui/banner/presentation/message_banner_themeable_presentation" as
+  MessageBannerThemeablePresentation;
+@use "asana/web/ui/colors/sentiment_helpers" as SentimentHelpers;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+
+$baseThemes: (
+  default: (
+    background-color: SentimentHelpers.sentimentValue("default", "background"),
+    color: ColorTokens.$text,
+    fill: SentimentHelpers.sentimentValue("default", "icon"),
+  ),
+);
+
+@mixin _colorStyle($sentiment) {
+  $themes: (
+    default: (
+      background-color: SentimentHelpers.sentimentValue($sentiment, "background"),
+      color: SentimentHelpers.sentimentValue($sentiment, "text"),
+      fill: SentimentHelpers.sentimentValue($sentiment, "icon"),
+    ),
+  );
+
+  &.MessageBannerInlinePresentation--sentiment#{SentimentHelpers.classNameForSentiment($sentiment)} {
+    @if $sentiment == "default" {
+      @include MessageBannerThemeablePresentation.applyThemes($baseThemes);
+    } @else {
+      @include MessageBannerThemeablePresentation.applyThemes($themes);
+    }
+  }
+}
+
+.MessageBannerInlinePresentation {
+  @each $sentiment in SentimentHelpers.$sentiments {
+    @include _colorStyle($sentiment);
+  }
+
+  @include MessageBannerThemeablePresentation.borderRadiusOverride(BorderRadiusTokens.$medium);
+}

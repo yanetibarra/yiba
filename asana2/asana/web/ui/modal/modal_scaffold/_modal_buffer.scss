@@ -1,0 +1,49 @@
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/modal/modal_color_tokens" as ModalColorTokens;
+
+$defaultVMargin: SpacingTokens.$spacing-80;
+$bufferMinHeight: SizingTokens.$sizing-40;
+
+@mixin vMargin($margin, $minHeight: $bufferMinHeight) {
+  .ModalBuffer-topBuffer,
+  .ModalBuffer-bottomBuffer {
+    flex: 0 1000 $margin;
+    height: $margin;
+    
+    min-height: $minHeight;
+  }
+}
+
+.ModalBuffer {
+  @include vMargin($defaultVMargin);
+  background-color: ModalColorTokens.$modal-shroud;
+  flex: 1 1 auto;
+  width: 100%;
+
+  
+  &.ModalBuffer--isFullHeight {
+    @include vMargin($bufferMinHeight);
+    height: 100%;
+  }
+}
+
+.ModalBuffer--notResponsive {
+  min-height: 1px;
+}
+
+.ModalBuffer--responsive {
+  min-height: Variables.$appMinHeight-tablet;
+}
+
+.ModalBuffer-content {
+  flex: 0 1 auto;
+  min-height: 1px;
+  width: 100%;
+
+  &.ModalBuffer-content--isFullHeight {
+    flex-grow: 1;
+    height: 100%;
+  }
+}

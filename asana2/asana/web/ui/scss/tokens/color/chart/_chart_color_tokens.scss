@@ -1,0 +1,1588 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    chart-background-export: (
+      light: #fff,
+      dark: #fff,
+    ),
+    chart-background-benchmark-tooltip: (
+      light: #f2f3f4,
+      dark: #252728,
+    ),
+    chart-border: (
+      light: #fff,
+      dark: #1d1f21,
+    ),
+    chart-border-benchmark-tooltip: (
+      light: #e0e1e3,
+      dark: #404244,
+    ),
+    chart-text: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+    chart-text-export: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    chart-text-weak: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    chart-text-y-axis: (
+      light: #626364,
+      dark: #9ea0a2,
+    ),
+    chart-text-y-axis-export: (
+      light: #626364,
+      dark: #626364,
+    ),
+    chart-text-y-axis-benchmark: (
+      light: #6755ad,
+      dark: #a5a0ed,
+    ),
+    chart-text-x-axis: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+    chart-text-x-axis-export: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    chart-grid-line: (
+      light: #e0e1e3,
+      dark: #9ea0a2,
+    ),
+    chart-grid-line-export: (
+      light: #e0e1e3,
+      dark: #e0e1e3,
+    ),
+    chart-zero-baseline: (
+      light: #a9abad,
+      dark: #f2f3f4,
+    ),
+    chart-zero-baseline-export: (
+      light: #a9abad,
+      dark: #a9abad,
+    ),
+    chart-benchmark: (
+      light: #9187eb,
+      dark: #a5a0ed,
+    ),
+    chart-shadow-small-benchmark-tooltip: (
+      light: rgba(109, 110, 111, 0.08),
+      dark: rgba(0, 0, 0, 0.24),
+    ),
+    chart-shadow-small-benchmark-line: (
+      light: rgba(109, 110, 111, 0.08),
+      dark: rgba(0, 0, 0, 0.24),
+    ),
+    chart-red-bar-gradient-start: (
+      light: #ff878a,
+      dark: #ff878a,
+    ),
+    chart-red-bar-gradient-end: (
+      light: #ff878a,
+      dark: #ff878a,
+    ),
+    chart-red-fill-1: (
+      light: #b82d3c,
+      dark: #b82d3c,
+    ),
+    chart-red-fill-2: (
+      light: #e04553,
+      dark: #e04553,
+    ),
+    chart-red-fill-3: (
+      light: #fb5f69,
+      dark: #fb5f69,
+    ),
+    chart-red-fill-4: (
+      light: #ff878a,
+      dark: #ff878a,
+    ),
+    chart-red-fill-5: (
+      light: #ffb1b0,
+      dark: #ffb1b0,
+    ),
+    chart-red-fill-6: (
+      light: #ffcccb,
+      dark: #ffcccb,
+    ),
+    chart-red-fill-7: (
+      light: #ffe4e3,
+      dark: #ffe4e3,
+    ),
+    chart-red-fill-8: (
+      light: #fff0f0,
+      dark: #fff0f0,
+    ),
+    chart-red-fill-core: (
+      light: #ff878a,
+      dark: #ff878a,
+    ),
+    chart-red-lollipop-connector: (
+      light: #ffb1b0,
+      dark: #ffb1b0,
+    ),
+    chart-red-lollipop-head: (
+      light: #ff878a,
+      dark: #ff878a,
+    ),
+    chart-orange-bar-gradient-start: (
+      light: #fea06a,
+      dark: #fea06a,
+    ),
+    chart-orange-bar-gradient-end: (
+      light: #fea06a,
+      dark: #fea06a,
+    ),
+    chart-orange-fill-1: (
+      light: #a04900,
+      dark: #a04900,
+    ),
+    chart-orange-fill-2: (
+      light: #cd5f00,
+      dark: #cd5f00,
+    ),
+    chart-orange-fill-3: (
+      light: #e8721c,
+      dark: #e8721c,
+    ),
+    chart-orange-fill-4: (
+      light: #f88f4f,
+      dark: #f88f4f,
+    ),
+    chart-orange-fill-5: (
+      light: #ffb68d,
+      dark: #ffb68d,
+    ),
+    chart-orange-fill-6: (
+      light: #ffcfb5,
+      dark: #ffcfb5,
+    ),
+    chart-orange-fill-7: (
+      light: #ffe5d8,
+      dark: #ffe5d8,
+    ),
+    chart-orange-fill-8: (
+      light: #fff1ea,
+      dark: #fff1ea,
+    ),
+    chart-orange-fill-core: (
+      light: #fea06a,
+      dark: #fea06a,
+    ),
+    chart-orange-lollipop-connector: (
+      light: #ffcfb5,
+      dark: #ffcfb5,
+    ),
+    chart-orange-lollipop-head: (
+      light: #fea06a,
+      dark: #fea06a,
+    ),
+    chart-yellow-orange-bar-gradient-start: (
+      light: #f7bd51,
+      dark: #f7bd51,
+    ),
+    chart-yellow-orange-bar-gradient-end: (
+      light: #f7bd51,
+      dark: #f7bd51,
+    ),
+    chart-yellow-orange-fill-1: (
+      light: #825b00,
+      dark: #825b00,
+    ),
+    chart-yellow-orange-fill-2: (
+      light: #a67600,
+      dark: #a67600,
+    ),
+    chart-yellow-orange-fill-3: (
+      light: #c28b00,
+      dark: #c28b00,
+    ),
+    chart-yellow-orange-fill-4: (
+      light: #dc9e12,
+      dark: #dc9e12,
+    ),
+    chart-yellow-orange-fill-5: (
+      light: #f7bd51,
+      dark: #f7bd51,
+    ),
+    chart-yellow-orange-fill-6: (
+      light: #ffd38a,
+      dark: #ffd38a,
+    ),
+    chart-yellow-orange-fill-7: (
+      light: #fee7c2,
+      dark: #fee7c2,
+    ),
+    chart-yellow-orange-fill-8: (
+      light: #fff2de,
+      dark: #fff2de,
+    ),
+    chart-yellow-orange-fill-core: (
+      light: #f7bd51,
+      dark: #f7bd51,
+    ),
+    chart-yellow-orange-lollipop-connector: (
+      light: #fee7c2,
+      dark: #fee7c2,
+    ),
+    chart-yellow-orange-lollipop-head: (
+      light: #f7bd51,
+      dark: #f7bd51,
+    ),
+    chart-yellow-bar-gradient-start: (
+      light: #f6d861,
+      dark: #f6d861,
+    ),
+    chart-yellow-bar-gradient-end: (
+      light: #f6d861,
+      dark: #f6d861,
+    ),
+    chart-yellow-fill-1: (
+      light: #746000,
+      dark: #746000,
+    ),
+    chart-yellow-fill-2: (
+      light: #957d00,
+      dark: #957d00,
+    ),
+    chart-yellow-fill-3: (
+      light: #ae9200,
+      dark: #ae9200,
+    ),
+    chart-yellow-fill-4: (
+      light: #c9a800,
+      dark: #c9a800,
+    ),
+    chart-yellow-fill-5: (
+      light: #e7c42b,
+      dark: #e7c42b,
+    ),
+    chart-yellow-fill-6: (
+      light: #f6d861,
+      dark: #f6d861,
+    ),
+    chart-yellow-fill-7: (
+      light: #f7eab9,
+      dark: #f7eab9,
+    ),
+    chart-yellow-fill-8: (
+      light: #faf4de,
+      dark: #faf4de,
+    ),
+    chart-yellow-fill-core: (
+      light: #f6d861,
+      dark: #f6d861,
+    ),
+    chart-yellow-lollipop-connector: (
+      light: #faf4de,
+      dark: #faf4de,
+    ),
+    chart-yellow-lollipop-head: (
+      light: #f6d861,
+      dark: #f6d861,
+    ),
+    chart-yellow-green-bar-gradient-start: (
+      light: #c3e684,
+      dark: #c3e684,
+    ),
+    chart-yellow-green-bar-gradient-end: (
+      light: #c3e684,
+      dark: #c3e684,
+    ),
+    chart-yellow-green-fill-1: (
+      light: #526a1b,
+      dark: #526a1b,
+    ),
+    chart-yellow-green-fill-2: (
+      light: #6a8824,
+      dark: #6a8824,
+    ),
+    chart-yellow-green-fill-3: (
+      light: #7ea02e,
+      dark: #7ea02e,
+    ),
+    chart-yellow-green-fill-4: (
+      light: #92b742,
+      dark: #92b742,
+    ),
+    chart-yellow-green-fill-5: (
+      light: #aed268,
+      dark: #aed268,
+    ),
+    chart-yellow-green-fill-6: (
+      light: #c3e684,
+      dark: #c3e684,
+    ),
+    chart-yellow-green-fill-7: (
+      light: #dff0c5,
+      dark: #dff0c5,
+    ),
+    chart-yellow-green-fill-8: (
+      light: #eef7e1,
+      dark: #eef7e1,
+    ),
+    chart-yellow-green-fill-core: (
+      light: #c3e684,
+      dark: #c3e684,
+    ),
+    chart-yellow-green-lollipop-connector: (
+      light: #eef7e1,
+      dark: #eef7e1,
+    ),
+    chart-yellow-green-lollipop-head: (
+      light: #c3e684,
+      dark: #c3e684,
+    ),
+    chart-green-bar-gradient-start: (
+      light: #85d7a2,
+      dark: #85d7a2,
+    ),
+    chart-green-bar-gradient-end: (
+      light: #85d7a2,
+      dark: #85d7a2,
+    ),
+    chart-green-fill-1: (
+      light: #1b7043,
+      dark: #1b7043,
+    ),
+    chart-green-fill-2: (
+      light: #1b9155,
+      dark: #1b9155,
+    ),
+    chart-green-fill-3: (
+      light: #3ba86b,
+      dark: #3ba86b,
+    ),
+    chart-green-fill-4: (
+      light: #5ebd83,
+      dark: #5ebd83,
+    ),
+    chart-green-fill-5: (
+      light: #85d7a2,
+      dark: #85d7a2,
+    ),
+    chart-green-fill-6: (
+      light: #aae8be,
+      dark: #aae8be,
+    ),
+    chart-green-fill-7: (
+      light: #d2f2dc,
+      dark: #d2f2dc,
+    ),
+    chart-green-fill-8: (
+      light: #e7f8ec,
+      dark: #e7f8ec,
+    ),
+    chart-green-fill-core: (
+      light: #85d7a2,
+      dark: #85d7a2,
+    ),
+    chart-green-lollipop-connector: (
+      light: #d2f2dc,
+      dark: #d2f2dc,
+    ),
+    chart-green-lollipop-head: (
+      light: #85d7a2,
+      dark: #85d7a2,
+    ),
+    chart-blue-green-bar-gradient-start: (
+      light: #77d3e9,
+      dark: #77d3e9,
+    ),
+    chart-blue-green-bar-gradient-end: (
+      light: #77d3e9,
+      dark: #77d3e9,
+    ),
+    chart-blue-green-fill-1: (
+      light: #006c7f,
+      dark: #006c7f,
+    ),
+    chart-blue-green-fill-2: (
+      light: #008ba2,
+      dark: #008ba2,
+    ),
+    chart-blue-green-fill-3: (
+      light: #1fa1ba,
+      dark: #1fa1ba,
+    ),
+    chart-blue-green-fill-4: (
+      light: #4ab8d1,
+      dark: #4ab8d1,
+    ),
+    chart-blue-green-fill-5: (
+      light: #77d3e9,
+      dark: #77d3e9,
+    ),
+    chart-blue-green-fill-6: (
+      light: #a7e3f3,
+      dark: #a7e3f3,
+    ),
+    chart-blue-green-fill-7: (
+      light: #d0eff8,
+      dark: #d0eff8,
+    ),
+    chart-blue-green-fill-8: (
+      light: #e5f7fc,
+      dark: #e5f7fc,
+    ),
+    chart-blue-green-fill-core: (
+      light: #77d3e9,
+      dark: #77d3e9,
+    ),
+    chart-blue-green-lollipop-connector: (
+      light: #d0eff8,
+      dark: #d0eff8,
+    ),
+    chart-blue-green-lollipop-head: (
+      light: #77d3e9,
+      dark: #77d3e9,
+    ),
+    chart-aqua-bar-gradient-start: (
+      light: #a1e7dd,
+      dark: #a1e7dd,
+    ),
+    chart-aqua-bar-gradient-end: (
+      light: #a1e7dd,
+      dark: #a1e7dd,
+    ),
+    chart-aqua-fill-1: (
+      light: #006e65,
+      dark: #006e65,
+    ),
+    chart-aqua-fill-2: (
+      light: #008e82,
+      dark: #008e82,
+    ),
+    chart-aqua-fill-3: (
+      light: #24a699,
+      dark: #24a699,
+    ),
+    chart-aqua-fill-4: (
+      light: #3fbcaf,
+      dark: #3fbcaf,
+    ),
+    chart-aqua-fill-5: (
+      light: #74d7ca,
+      dark: #74d7ca,
+    ),
+    chart-aqua-fill-6: (
+      light: #a1e7dd,
+      dark: #a1e7dd,
+    ),
+    chart-aqua-fill-7: (
+      light: #ccf2ec,
+      dark: #ccf2ec,
+    ),
+    chart-aqua-fill-8: (
+      light: #e1f9f5,
+      dark: #e1f9f5,
+    ),
+    chart-aqua-fill-core: (
+      light: #a1e7dd,
+      dark: #a1e7dd,
+    ),
+    chart-aqua-lollipop-connector: (
+      light: #ccf2ec,
+      dark: #ccf2ec,
+    ),
+    chart-aqua-lollipop-head: (
+      light: #a1e7dd,
+      dark: #a1e7dd,
+    ),
+    chart-blue-bar-gradient-start: (
+      light: #79abff,
+      dark: #79abff,
+    ),
+    chart-blue-bar-gradient-end: (
+      light: #79abff,
+      dark: #79abff,
+    ),
+    chart-blue-fill-1: (
+      light: #3862a7,
+      dark: #3862a7,
+    ),
+    chart-blue-fill-2: (
+      light: #4a7dd1,
+      dark: #4a7dd1,
+    ),
+    chart-blue-fill-3: (
+      light: #6194ea,
+      dark: #6194ea,
+    ),
+    chart-blue-fill-4: (
+      light: #79abff,
+      dark: #79abff,
+    ),
+    chart-blue-fill-5: (
+      light: #a5c7ff,
+      dark: #a5c7ff,
+    ),
+    chart-blue-fill-6: (
+      light: #c5dbff,
+      dark: #c5dbff,
+    ),
+    chart-blue-fill-7: (
+      light: #dfebff,
+      dark: #dfebff,
+    ),
+    chart-blue-fill-8: (
+      light: #edf4ff,
+      dark: #edf4ff,
+    ),
+    chart-blue-fill-9: (
+      light: #2f5088,
+      dark: #2f5088,
+    ),
+    chart-blue-fill-10: (
+      light: #1a335c,
+      dark: #1a335c,
+    ),
+    chart-blue-fill-core: (
+      light: #79abff,
+      dark: #79abff,
+    ),
+    chart-blue-lollipop-connector: (
+      light: #c5dbff,
+      dark: #c5dbff,
+    ),
+    chart-blue-lollipop-head: (
+      light: #79abff,
+      dark: #79abff,
+    ),
+    chart-indigo-bar-gradient-start: (
+      light: #b8acff,
+      dark: #b8acff,
+    ),
+    chart-indigo-bar-gradient-end: (
+      light: #b8acff,
+      dark: #b8acff,
+    ),
+    chart-indigo-fill-1: (
+      light: #6755ad,
+      dark: #6755ad,
+    ),
+    chart-indigo-fill-2: (
+      light: #836dd7,
+      dark: #836dd7,
+    ),
+    chart-indigo-fill-3: (
+      light: #9885f1,
+      dark: #9885f1,
+    ),
+    chart-indigo-fill-4: (
+      light: #ad9eff,
+      dark: #ad9eff,
+    ),
+    chart-indigo-fill-5: (
+      light: #c6beff,
+      dark: #c6beff,
+    ),
+    chart-indigo-fill-6: (
+      light: #dad5ff,
+      dark: #dad5ff,
+    ),
+    chart-indigo-fill-7: (
+      light: #eae8ff,
+      dark: #eae8ff,
+    ),
+    chart-indigo-fill-8: (
+      light: #f4f2ff,
+      dark: #f4f2ff,
+    ),
+    chart-indigo-fill-core: (
+      light: #b8acff,
+      dark: #b8acff,
+    ),
+    chart-indigo-lollipop-connector: (
+      light: #dad5ff,
+      dark: #dad5ff,
+    ),
+    chart-indigo-lollipop-head: (
+      light: #b8acff,
+      dark: #b8acff,
+    ),
+    chart-purple-bar-gradient-start: (
+      light: #e39ef2,
+      dark: #e39ef2,
+    ),
+    chart-purple-bar-gradient-end: (
+      light: #e39ef2,
+      dark: #e39ef2,
+    ),
+    chart-purple-fill-1: (
+      light: #8c459c,
+      dark: #8c459c,
+    ),
+    chart-purple-fill-2: (
+      light: #b05dc3,
+      dark: #b05dc3,
+    ),
+    chart-purple-fill-3: (
+      light: #c773da,
+      dark: #c773da,
+    ),
+    chart-purple-fill-4: (
+      light: #d98eea,
+      dark: #d98eea,
+    ),
+    chart-purple-fill-5: (
+      light: #ecb2fa,
+      dark: #ecb2fa,
+    ),
+    chart-purple-fill-6: (
+      light: #f5ccfe,
+      dark: #f5ccfe,
+    ),
+    chart-purple-fill-7: (
+      light: #f8e3fd,
+      dark: #f8e3fd,
+    ),
+    chart-purple-fill-8: (
+      light: #fcf0ff,
+      dark: #fcf0ff,
+    ),
+    chart-purple-fill-core: (
+      light: #e39ef2,
+      dark: #e39ef2,
+    ),
+    chart-purple-lollipop-connector: (
+      light: #f5ccfe,
+      dark: #f5ccfe,
+    ),
+    chart-purple-lollipop-head: (
+      light: #e39ef2,
+      dark: #e39ef2,
+    ),
+    chart-magenta-bar-gradient-start: (
+      light: #faaee9,
+      dark: #faaee9,
+    ),
+    chart-magenta-bar-gradient-end: (
+      light: #faaee9,
+      dark: #faaee9,
+    ),
+    chart-magenta-fill-1: (
+      light: #9d3c8c,
+      dark: #9d3c8c,
+    ),
+    chart-magenta-fill-2: (
+      light: #c352af,
+      dark: #c352af,
+    ),
+    chart-magenta-fill-3: (
+      light: #dd6ac7,
+      dark: #dd6ac7,
+    ),
+    chart-magenta-fill-4: (
+      light: #ee87d9,
+      dark: #ee87d9,
+    ),
+    chart-magenta-fill-5: (
+      light: #faaee9,
+      dark: #faaee9,
+    ),
+    chart-magenta-fill-6: (
+      light: #ffc9f2,
+      dark: #ffc9f2,
+    ),
+    chart-magenta-fill-7: (
+      light: #fee2f7,
+      dark: #fee2f7,
+    ),
+    chart-magenta-fill-8: (
+      light: #ffeffb,
+      dark: #ffeffb,
+    ),
+    chart-magenta-fill-core: (
+      light: #faaee9,
+      dark: #faaee9,
+    ),
+    chart-magenta-lollipop-connector: (
+      light: #ffc9f2,
+      dark: #ffc9f2,
+    ),
+    chart-magenta-lollipop-head: (
+      light: #faaee9,
+      dark: #faaee9,
+    ),
+    chart-hot-pink-bar-gradient-start: (
+      light: #ff95c9,
+      dark: #ff95c9,
+    ),
+    chart-hot-pink-bar-gradient-end: (
+      light: #ff95c9,
+      dark: #ff95c9,
+    ),
+    chart-hot-pink-fill-1: (
+      light: #aa3576,
+      dark: #aa3576,
+    ),
+    chart-hot-pink-fill-2: (
+      light: #d14e95,
+      dark: #d14e95,
+    ),
+    chart-hot-pink-fill-3: (
+      light: #ea65aa,
+      dark: #ea65aa,
+    ),
+    chart-hot-pink-fill-4: (
+      light: #fb83bf,
+      dark: #fb83bf,
+    ),
+    chart-hot-pink-fill-5: (
+      light: #ffaed4,
+      dark: #ffaed4,
+    ),
+    chart-hot-pink-fill-6: (
+      light: #ffcbe2,
+      dark: #ffcbe2,
+    ),
+    chart-hot-pink-fill-7: (
+      light: #ffe3ef,
+      dark: #ffe3ef,
+    ),
+    chart-hot-pink-fill-8: (
+      light: #fff0f7,
+      dark: #fff0f7,
+    ),
+    chart-hot-pink-fill-core: (
+      light: #ff95c9,
+      dark: #ff95c9,
+    ),
+    chart-hot-pink-lollipop-connector: (
+      light: #ffcbe2,
+      dark: #ffcbe2,
+    ),
+    chart-hot-pink-lollipop-head: (
+      light: #ff95c9,
+      dark: #ff95c9,
+    ),
+    chart-pink-bar-gradient-start: (
+      light: #ffafc1,
+      dark: #ffafc1,
+    ),
+    chart-pink-bar-gradient-end: (
+      light: #ffafc1,
+      dark: #ffafc1,
+    ),
+    chart-pink-fill-1: (
+      light: #b6285b,
+      dark: #b6285b,
+    ),
+    chart-pink-fill-2: (
+      light: #dd4677,
+      dark: #dd4677,
+    ),
+    chart-pink-fill-3: (
+      light: #f65d8c,
+      dark: #f65d8c,
+    ),
+    chart-pink-fill-4: (
+      light: #ff82a2,
+      dark: #ff82a2,
+    ),
+    chart-pink-fill-5: (
+      light: #ffafc1,
+      dark: #ffafc1,
+    ),
+    chart-pink-fill-6: (
+      light: #ffcdd7,
+      dark: #ffcdd7,
+    ),
+    chart-pink-fill-7: (
+      light: #ffe3e8,
+      dark: #ffe3e8,
+    ),
+    chart-pink-fill-8: (
+      light: #fff0f3,
+      dark: #fff0f3,
+    ),
+    chart-pink-fill-core: (
+      light: #ffafc1,
+      dark: #ffafc1,
+    ),
+    chart-pink-lollipop-connector: (
+      light: #ffcdd7,
+      dark: #ffcdd7,
+    ),
+    chart-pink-lollipop-head: (
+      light: #ffafc1,
+      dark: #ffafc1,
+    ),
+    chart-cool-gray-bar-gradient-start: (
+      light: #d9d9d9,
+      dark: #d9d9d9,
+    ),
+    chart-cool-gray-bar-gradient-end: (
+      light: #d9d9d9,
+      dark: #d9d9d9,
+    ),
+    chart-cool-gray-fill-1: (
+      light: #636363,
+      dark: #636363,
+    ),
+    chart-cool-gray-fill-2: (
+      light: #7f7f7f,
+      dark: #7f7f7f,
+    ),
+    chart-cool-gray-fill-3: (
+      light: #949494,
+      dark: #949494,
+    ),
+    chart-cool-gray-fill-4: (
+      light: #aaa,
+      dark: #aaa,
+    ),
+    chart-cool-gray-fill-5: (
+      light: #c5c5c5,
+      dark: #c5c5c5,
+    ),
+    chart-cool-gray-fill-6: (
+      light: #d9d9d9,
+      dark: #d9d9d9,
+    ),
+    chart-cool-gray-fill-7: (
+      light: #eaeaea,
+      dark: #eaeaea,
+    ),
+    chart-cool-gray-fill-8: (
+      light: #f3f3f3,
+      dark: #f3f3f3,
+    ),
+    chart-cool-gray-fill-core: (
+      light: #d9d9d9,
+      dark: #d9d9d9,
+    ),
+    chart-cool-gray-lollipop-connector: (
+      light: #eaeaea,
+      dark: #eaeaea,
+    ),
+    chart-cool-gray-lollipop-head: (
+      light: #d9d9d9,
+      dark: #d9d9d9,
+    ),
+    chart-none-bar-gradient-start: (
+      light: #c7c4c4,
+      dark: #c7c4c4,
+    ),
+    chart-none-bar-gradient-end: (
+      light: #c7c4c4,
+      dark: #c7c4c4,
+    ),
+    chart-none-fill-1: (
+      light: #706f6f,
+      dark: #706f6f,
+    ),
+    chart-none-fill-2: (
+      light: #888686,
+      dark: #888686,
+    ),
+    chart-none-fill-3: (
+      light: #9c9a9a,
+      dark: #9c9a9a,
+    ),
+    chart-none-fill-4: (
+      light: #b1aeae,
+      dark: #b1aeae,
+    ),
+    chart-none-fill-5: (
+      light: #c3c0c0,
+      dark: #c3c0c0,
+    ),
+    chart-none-fill-6: (
+      light: #d7d5d5,
+      dark: #d7d5d5,
+    ),
+    chart-none-fill-7: (
+      light: #e7e6e6,
+      dark: #e7e6e6,
+    ),
+    chart-none-fill-8: (
+      light: #f0efef,
+      dark: #f0efef,
+    ),
+    chart-none-fill-core: (
+      light: #c7c4c4,
+      dark: #c7c4c4,
+    ),
+    chart-none-lollipop-connector: (
+      light: #d7d5d5,
+      dark: #d7d5d5,
+    ),
+    chart-none-lollipop-head: (
+      light: #c7c4c4,
+      dark: #c7c4c4,
+    ),
+    chart-festival-vibes-fill-1: (
+      light: #b8acff,
+      dark: #b8acff,
+    ),
+    chart-festival-vibes-fill-2: (
+      light: #c3e684,
+      dark: #c3e684,
+    ),
+    chart-festival-vibes-fill-3: (
+      light: #ff95c9,
+      dark: #ff95c9,
+    ),
+    chart-festival-vibes-fill-4: (
+      light: #77d3e9,
+      dark: #77d3e9,
+    ),
+    chart-festival-vibes-fill-5: (
+      light: #79abff,
+      dark: #79abff,
+    ),
+    chart-festival-vibes-fill-6: (
+      light: #ffb68d,
+      dark: #ffb68d,
+    ),
+    chart-festival-vibes-fill-7: (
+      light: #d9d9d9,
+      dark: #d9d9d9,
+    ),
+    chart-festival-vibes-fill-8: (
+      light: #ff878a,
+      dark: #ff878a,
+    ),
+    chart-festival-vibes-fill-9: (
+      light: #e39ef2,
+      dark: #e39ef2,
+    ),
+    chart-festival-vibes-fill-10: (
+      light: #f6d861,
+      dark: #f6d861,
+    ),
+    chart-festival-vibes-fill-11: (
+      light: #ff95c9,
+      dark: #ff95c9,
+    ),
+    chart-festival-vibes-fill-12: (
+      light: #ccf2ec,
+      dark: #ccf2ec,
+    ),
+    chart-festival-vibes-fill-13: (
+      light: #fea06a,
+      dark: #fea06a,
+    ),
+    chart-festival-vibes-fill-14: (
+      light: #faaee9,
+      dark: #faaee9,
+    ),
+    chart-festival-vibes-fill-15: (
+      light: #949494,
+      dark: #949494,
+    ),
+    chart-festival-vibes-fill-16: (
+      light: #6fc991,
+      dark: #6fc991,
+    ),
+    chart-festival-vibes-fill-core: (
+      light: #b8acff,
+      dark: #b8acff,
+    ),
+    chart-status-on-track: (
+      light: #5da182,
+      dark: #5da182,
+      deuteranopia: #62d26f,
+      darkDeuteranopia: #50ab5b,
+    ),
+    chart-status-off-track: (
+      light: #e35a71,
+      dark: #d43d5d,
+      deuteranopia: #aa411e,
+      darkDeuteranopia: #fd6b39,
+    ),
+    chart-status-at-risk: (
+      light: #ecbd85,
+      dark: #ecbd85,
+      deuteranopia: #d6ce38,
+      darkDeuteranopia: #a29b4e,
+    ),
+    chart-status-on-hold: (
+      light: #335fb5,
+      dark: #4273d1,
+    ),
+    chart-status-completed: (
+      light: #c0e7d3,
+      dark: #124b35,
+      deuteranopia: #bfedc5,
+      darkDeuteranopia: #19361d,
+    ),
+    chart-status-achieved: (
+      light: #c0e7d3,
+      dark: #124b35,
+      deuteranopia: #bfedc5,
+      darkDeuteranopia: #19361d,
+    ),
+    chart-status-partial: (
+      light: #fee7c2,
+      dark: #825b00,
+    ),
+    chart-status-missed: (
+      light: #ffcccb,
+      dark: #b82d3c,
+    ),
+    chart-status-dropped: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    chart-status-none: (
+      light: #c7c4c4,
+      dark: #c7c4c4,
+    ),
+    chart-customization-other: (
+      light: #c4c6c8,
+      dark: #c4c6c8,
+    ),
+    chart-customization-none: (
+      light: #a9abad,
+      dark: #a9abad,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$chart-background-export: ColorTokenHelpers.defineColorToken($tokens, chart-background-export);
+$chart-background-benchmark-tooltip: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-background-benchmark-tooltip
+);
+$chart-border: ColorTokenHelpers.defineColorToken($tokens, chart-border);
+$chart-border-benchmark-tooltip: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-border-benchmark-tooltip
+);
+$chart-text: ColorTokenHelpers.defineColorToken($tokens, chart-text);
+$chart-text-export: ColorTokenHelpers.defineColorToken($tokens, chart-text-export);
+$chart-text-weak: ColorTokenHelpers.defineColorToken($tokens, chart-text-weak);
+$chart-text-y-axis: ColorTokenHelpers.defineColorToken($tokens, chart-text-y-axis);
+$chart-text-y-axis-export: ColorTokenHelpers.defineColorToken($tokens, chart-text-y-axis-export);
+$chart-text-y-axis-benchmark: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-text-y-axis-benchmark
+);
+$chart-text-x-axis: ColorTokenHelpers.defineColorToken($tokens, chart-text-x-axis);
+$chart-text-x-axis-export: ColorTokenHelpers.defineColorToken($tokens, chart-text-x-axis-export);
+$chart-grid-line: ColorTokenHelpers.defineColorToken($tokens, chart-grid-line);
+$chart-grid-line-export: ColorTokenHelpers.defineColorToken($tokens, chart-grid-line-export);
+$chart-zero-baseline: ColorTokenHelpers.defineColorToken($tokens, chart-zero-baseline);
+$chart-zero-baseline-export: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-zero-baseline-export
+);
+$chart-benchmark: ColorTokenHelpers.defineColorToken($tokens, chart-benchmark);
+$chart-shadow-small-benchmark-tooltip: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-shadow-small-benchmark-tooltip
+);
+$chart-shadow-small-benchmark-line: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-shadow-small-benchmark-line
+);
+$chart-red-bar-gradient-start: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-red-bar-gradient-start
+);
+$chart-red-bar-gradient-end: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-red-bar-gradient-end
+);
+$chart-red-fill-1: ColorTokenHelpers.defineColorToken($tokens, chart-red-fill-1);
+$chart-red-fill-2: ColorTokenHelpers.defineColorToken($tokens, chart-red-fill-2);
+$chart-red-fill-3: ColorTokenHelpers.defineColorToken($tokens, chart-red-fill-3);
+$chart-red-fill-4: ColorTokenHelpers.defineColorToken($tokens, chart-red-fill-4);
+$chart-red-fill-5: ColorTokenHelpers.defineColorToken($tokens, chart-red-fill-5);
+$chart-red-fill-6: ColorTokenHelpers.defineColorToken($tokens, chart-red-fill-6);
+$chart-red-fill-7: ColorTokenHelpers.defineColorToken($tokens, chart-red-fill-7);
+$chart-red-fill-8: ColorTokenHelpers.defineColorToken($tokens, chart-red-fill-8);
+$chart-red-fill-core: ColorTokenHelpers.defineColorToken($tokens, chart-red-fill-core);
+$chart-red-lollipop-connector: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-red-lollipop-connector
+);
+$chart-red-lollipop-head: ColorTokenHelpers.defineColorToken($tokens, chart-red-lollipop-head);
+$chart-orange-bar-gradient-start: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-orange-bar-gradient-start
+);
+$chart-orange-bar-gradient-end: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-orange-bar-gradient-end
+);
+$chart-orange-fill-1: ColorTokenHelpers.defineColorToken($tokens, chart-orange-fill-1);
+$chart-orange-fill-2: ColorTokenHelpers.defineColorToken($tokens, chart-orange-fill-2);
+$chart-orange-fill-3: ColorTokenHelpers.defineColorToken($tokens, chart-orange-fill-3);
+$chart-orange-fill-4: ColorTokenHelpers.defineColorToken($tokens, chart-orange-fill-4);
+$chart-orange-fill-5: ColorTokenHelpers.defineColorToken($tokens, chart-orange-fill-5);
+$chart-orange-fill-6: ColorTokenHelpers.defineColorToken($tokens, chart-orange-fill-6);
+$chart-orange-fill-7: ColorTokenHelpers.defineColorToken($tokens, chart-orange-fill-7);
+$chart-orange-fill-8: ColorTokenHelpers.defineColorToken($tokens, chart-orange-fill-8);
+$chart-orange-fill-core: ColorTokenHelpers.defineColorToken($tokens, chart-orange-fill-core);
+$chart-orange-lollipop-connector: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-orange-lollipop-connector
+);
+$chart-orange-lollipop-head: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-orange-lollipop-head
+);
+$chart-yellow-orange-bar-gradient-start: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-orange-bar-gradient-start
+);
+$chart-yellow-orange-bar-gradient-end: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-orange-bar-gradient-end
+);
+$chart-yellow-orange-fill-1: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-orange-fill-1
+);
+$chart-yellow-orange-fill-2: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-orange-fill-2
+);
+$chart-yellow-orange-fill-3: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-orange-fill-3
+);
+$chart-yellow-orange-fill-4: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-orange-fill-4
+);
+$chart-yellow-orange-fill-5: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-orange-fill-5
+);
+$chart-yellow-orange-fill-6: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-orange-fill-6
+);
+$chart-yellow-orange-fill-7: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-orange-fill-7
+);
+$chart-yellow-orange-fill-8: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-orange-fill-8
+);
+$chart-yellow-orange-fill-core: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-orange-fill-core
+);
+$chart-yellow-orange-lollipop-connector: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-orange-lollipop-connector
+);
+$chart-yellow-orange-lollipop-head: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-orange-lollipop-head
+);
+$chart-yellow-bar-gradient-start: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-bar-gradient-start
+);
+$chart-yellow-bar-gradient-end: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-bar-gradient-end
+);
+$chart-yellow-fill-1: ColorTokenHelpers.defineColorToken($tokens, chart-yellow-fill-1);
+$chart-yellow-fill-2: ColorTokenHelpers.defineColorToken($tokens, chart-yellow-fill-2);
+$chart-yellow-fill-3: ColorTokenHelpers.defineColorToken($tokens, chart-yellow-fill-3);
+$chart-yellow-fill-4: ColorTokenHelpers.defineColorToken($tokens, chart-yellow-fill-4);
+$chart-yellow-fill-5: ColorTokenHelpers.defineColorToken($tokens, chart-yellow-fill-5);
+$chart-yellow-fill-6: ColorTokenHelpers.defineColorToken($tokens, chart-yellow-fill-6);
+$chart-yellow-fill-7: ColorTokenHelpers.defineColorToken($tokens, chart-yellow-fill-7);
+$chart-yellow-fill-8: ColorTokenHelpers.defineColorToken($tokens, chart-yellow-fill-8);
+$chart-yellow-fill-core: ColorTokenHelpers.defineColorToken($tokens, chart-yellow-fill-core);
+$chart-yellow-lollipop-connector: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-lollipop-connector
+);
+$chart-yellow-lollipop-head: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-lollipop-head
+);
+$chart-yellow-green-bar-gradient-start: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-green-bar-gradient-start
+);
+$chart-yellow-green-bar-gradient-end: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-green-bar-gradient-end
+);
+$chart-yellow-green-fill-1: ColorTokenHelpers.defineColorToken($tokens, chart-yellow-green-fill-1);
+$chart-yellow-green-fill-2: ColorTokenHelpers.defineColorToken($tokens, chart-yellow-green-fill-2);
+$chart-yellow-green-fill-3: ColorTokenHelpers.defineColorToken($tokens, chart-yellow-green-fill-3);
+$chart-yellow-green-fill-4: ColorTokenHelpers.defineColorToken($tokens, chart-yellow-green-fill-4);
+$chart-yellow-green-fill-5: ColorTokenHelpers.defineColorToken($tokens, chart-yellow-green-fill-5);
+$chart-yellow-green-fill-6: ColorTokenHelpers.defineColorToken($tokens, chart-yellow-green-fill-6);
+$chart-yellow-green-fill-7: ColorTokenHelpers.defineColorToken($tokens, chart-yellow-green-fill-7);
+$chart-yellow-green-fill-8: ColorTokenHelpers.defineColorToken($tokens, chart-yellow-green-fill-8);
+$chart-yellow-green-fill-core: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-green-fill-core
+);
+$chart-yellow-green-lollipop-connector: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-green-lollipop-connector
+);
+$chart-yellow-green-lollipop-head: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-yellow-green-lollipop-head
+);
+$chart-green-bar-gradient-start: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-green-bar-gradient-start
+);
+$chart-green-bar-gradient-end: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-green-bar-gradient-end
+);
+$chart-green-fill-1: ColorTokenHelpers.defineColorToken($tokens, chart-green-fill-1);
+$chart-green-fill-2: ColorTokenHelpers.defineColorToken($tokens, chart-green-fill-2);
+$chart-green-fill-3: ColorTokenHelpers.defineColorToken($tokens, chart-green-fill-3);
+$chart-green-fill-4: ColorTokenHelpers.defineColorToken($tokens, chart-green-fill-4);
+$chart-green-fill-5: ColorTokenHelpers.defineColorToken($tokens, chart-green-fill-5);
+$chart-green-fill-6: ColorTokenHelpers.defineColorToken($tokens, chart-green-fill-6);
+$chart-green-fill-7: ColorTokenHelpers.defineColorToken($tokens, chart-green-fill-7);
+$chart-green-fill-8: ColorTokenHelpers.defineColorToken($tokens, chart-green-fill-8);
+$chart-green-fill-core: ColorTokenHelpers.defineColorToken($tokens, chart-green-fill-core);
+$chart-green-lollipop-connector: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-green-lollipop-connector
+);
+$chart-green-lollipop-head: ColorTokenHelpers.defineColorToken($tokens, chart-green-lollipop-head);
+$chart-blue-green-bar-gradient-start: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-blue-green-bar-gradient-start
+);
+$chart-blue-green-bar-gradient-end: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-blue-green-bar-gradient-end
+);
+$chart-blue-green-fill-1: ColorTokenHelpers.defineColorToken($tokens, chart-blue-green-fill-1);
+$chart-blue-green-fill-2: ColorTokenHelpers.defineColorToken($tokens, chart-blue-green-fill-2);
+$chart-blue-green-fill-3: ColorTokenHelpers.defineColorToken($tokens, chart-blue-green-fill-3);
+$chart-blue-green-fill-4: ColorTokenHelpers.defineColorToken($tokens, chart-blue-green-fill-4);
+$chart-blue-green-fill-5: ColorTokenHelpers.defineColorToken($tokens, chart-blue-green-fill-5);
+$chart-blue-green-fill-6: ColorTokenHelpers.defineColorToken($tokens, chart-blue-green-fill-6);
+$chart-blue-green-fill-7: ColorTokenHelpers.defineColorToken($tokens, chart-blue-green-fill-7);
+$chart-blue-green-fill-8: ColorTokenHelpers.defineColorToken($tokens, chart-blue-green-fill-8);
+$chart-blue-green-fill-core: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-blue-green-fill-core
+);
+$chart-blue-green-lollipop-connector: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-blue-green-lollipop-connector
+);
+$chart-blue-green-lollipop-head: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-blue-green-lollipop-head
+);
+$chart-aqua-bar-gradient-start: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-aqua-bar-gradient-start
+);
+$chart-aqua-bar-gradient-end: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-aqua-bar-gradient-end
+);
+$chart-aqua-fill-1: ColorTokenHelpers.defineColorToken($tokens, chart-aqua-fill-1);
+$chart-aqua-fill-2: ColorTokenHelpers.defineColorToken($tokens, chart-aqua-fill-2);
+$chart-aqua-fill-3: ColorTokenHelpers.defineColorToken($tokens, chart-aqua-fill-3);
+$chart-aqua-fill-4: ColorTokenHelpers.defineColorToken($tokens, chart-aqua-fill-4);
+$chart-aqua-fill-5: ColorTokenHelpers.defineColorToken($tokens, chart-aqua-fill-5);
+$chart-aqua-fill-6: ColorTokenHelpers.defineColorToken($tokens, chart-aqua-fill-6);
+$chart-aqua-fill-7: ColorTokenHelpers.defineColorToken($tokens, chart-aqua-fill-7);
+$chart-aqua-fill-8: ColorTokenHelpers.defineColorToken($tokens, chart-aqua-fill-8);
+$chart-aqua-fill-core: ColorTokenHelpers.defineColorToken($tokens, chart-aqua-fill-core);
+$chart-aqua-lollipop-connector: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-aqua-lollipop-connector
+);
+$chart-aqua-lollipop-head: ColorTokenHelpers.defineColorToken($tokens, chart-aqua-lollipop-head);
+$chart-blue-bar-gradient-start: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-blue-bar-gradient-start
+);
+$chart-blue-bar-gradient-end: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-blue-bar-gradient-end
+);
+$chart-blue-fill-1: ColorTokenHelpers.defineColorToken($tokens, chart-blue-fill-1);
+$chart-blue-fill-2: ColorTokenHelpers.defineColorToken($tokens, chart-blue-fill-2);
+$chart-blue-fill-3: ColorTokenHelpers.defineColorToken($tokens, chart-blue-fill-3);
+$chart-blue-fill-4: ColorTokenHelpers.defineColorToken($tokens, chart-blue-fill-4);
+$chart-blue-fill-5: ColorTokenHelpers.defineColorToken($tokens, chart-blue-fill-5);
+$chart-blue-fill-6: ColorTokenHelpers.defineColorToken($tokens, chart-blue-fill-6);
+$chart-blue-fill-7: ColorTokenHelpers.defineColorToken($tokens, chart-blue-fill-7);
+$chart-blue-fill-8: ColorTokenHelpers.defineColorToken($tokens, chart-blue-fill-8);
+$chart-blue-fill-9: ColorTokenHelpers.defineColorToken($tokens, chart-blue-fill-9);
+$chart-blue-fill-10: ColorTokenHelpers.defineColorToken($tokens, chart-blue-fill-10);
+$chart-blue-fill-core: ColorTokenHelpers.defineColorToken($tokens, chart-blue-fill-core);
+$chart-blue-lollipop-connector: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-blue-lollipop-connector
+);
+$chart-blue-lollipop-head: ColorTokenHelpers.defineColorToken($tokens, chart-blue-lollipop-head);
+$chart-indigo-bar-gradient-start: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-indigo-bar-gradient-start
+);
+$chart-indigo-bar-gradient-end: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-indigo-bar-gradient-end
+);
+$chart-indigo-fill-1: ColorTokenHelpers.defineColorToken($tokens, chart-indigo-fill-1);
+$chart-indigo-fill-2: ColorTokenHelpers.defineColorToken($tokens, chart-indigo-fill-2);
+$chart-indigo-fill-3: ColorTokenHelpers.defineColorToken($tokens, chart-indigo-fill-3);
+$chart-indigo-fill-4: ColorTokenHelpers.defineColorToken($tokens, chart-indigo-fill-4);
+$chart-indigo-fill-5: ColorTokenHelpers.defineColorToken($tokens, chart-indigo-fill-5);
+$chart-indigo-fill-6: ColorTokenHelpers.defineColorToken($tokens, chart-indigo-fill-6);
+$chart-indigo-fill-7: ColorTokenHelpers.defineColorToken($tokens, chart-indigo-fill-7);
+$chart-indigo-fill-8: ColorTokenHelpers.defineColorToken($tokens, chart-indigo-fill-8);
+$chart-indigo-fill-core: ColorTokenHelpers.defineColorToken($tokens, chart-indigo-fill-core);
+$chart-indigo-lollipop-connector: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-indigo-lollipop-connector
+);
+$chart-indigo-lollipop-head: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-indigo-lollipop-head
+);
+$chart-purple-bar-gradient-start: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-purple-bar-gradient-start
+);
+$chart-purple-bar-gradient-end: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-purple-bar-gradient-end
+);
+$chart-purple-fill-1: ColorTokenHelpers.defineColorToken($tokens, chart-purple-fill-1);
+$chart-purple-fill-2: ColorTokenHelpers.defineColorToken($tokens, chart-purple-fill-2);
+$chart-purple-fill-3: ColorTokenHelpers.defineColorToken($tokens, chart-purple-fill-3);
+$chart-purple-fill-4: ColorTokenHelpers.defineColorToken($tokens, chart-purple-fill-4);
+$chart-purple-fill-5: ColorTokenHelpers.defineColorToken($tokens, chart-purple-fill-5);
+$chart-purple-fill-6: ColorTokenHelpers.defineColorToken($tokens, chart-purple-fill-6);
+$chart-purple-fill-7: ColorTokenHelpers.defineColorToken($tokens, chart-purple-fill-7);
+$chart-purple-fill-8: ColorTokenHelpers.defineColorToken($tokens, chart-purple-fill-8);
+$chart-purple-fill-core: ColorTokenHelpers.defineColorToken($tokens, chart-purple-fill-core);
+$chart-purple-lollipop-connector: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-purple-lollipop-connector
+);
+$chart-purple-lollipop-head: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-purple-lollipop-head
+);
+$chart-magenta-bar-gradient-start: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-magenta-bar-gradient-start
+);
+$chart-magenta-bar-gradient-end: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-magenta-bar-gradient-end
+);
+$chart-magenta-fill-1: ColorTokenHelpers.defineColorToken($tokens, chart-magenta-fill-1);
+$chart-magenta-fill-2: ColorTokenHelpers.defineColorToken($tokens, chart-magenta-fill-2);
+$chart-magenta-fill-3: ColorTokenHelpers.defineColorToken($tokens, chart-magenta-fill-3);
+$chart-magenta-fill-4: ColorTokenHelpers.defineColorToken($tokens, chart-magenta-fill-4);
+$chart-magenta-fill-5: ColorTokenHelpers.defineColorToken($tokens, chart-magenta-fill-5);
+$chart-magenta-fill-6: ColorTokenHelpers.defineColorToken($tokens, chart-magenta-fill-6);
+$chart-magenta-fill-7: ColorTokenHelpers.defineColorToken($tokens, chart-magenta-fill-7);
+$chart-magenta-fill-8: ColorTokenHelpers.defineColorToken($tokens, chart-magenta-fill-8);
+$chart-magenta-fill-core: ColorTokenHelpers.defineColorToken($tokens, chart-magenta-fill-core);
+$chart-magenta-lollipop-connector: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-magenta-lollipop-connector
+);
+$chart-magenta-lollipop-head: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-magenta-lollipop-head
+);
+$chart-hot-pink-bar-gradient-start: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-hot-pink-bar-gradient-start
+);
+$chart-hot-pink-bar-gradient-end: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-hot-pink-bar-gradient-end
+);
+$chart-hot-pink-fill-1: ColorTokenHelpers.defineColorToken($tokens, chart-hot-pink-fill-1);
+$chart-hot-pink-fill-2: ColorTokenHelpers.defineColorToken($tokens, chart-hot-pink-fill-2);
+$chart-hot-pink-fill-3: ColorTokenHelpers.defineColorToken($tokens, chart-hot-pink-fill-3);
+$chart-hot-pink-fill-4: ColorTokenHelpers.defineColorToken($tokens, chart-hot-pink-fill-4);
+$chart-hot-pink-fill-5: ColorTokenHelpers.defineColorToken($tokens, chart-hot-pink-fill-5);
+$chart-hot-pink-fill-6: ColorTokenHelpers.defineColorToken($tokens, chart-hot-pink-fill-6);
+$chart-hot-pink-fill-7: ColorTokenHelpers.defineColorToken($tokens, chart-hot-pink-fill-7);
+$chart-hot-pink-fill-8: ColorTokenHelpers.defineColorToken($tokens, chart-hot-pink-fill-8);
+$chart-hot-pink-fill-core: ColorTokenHelpers.defineColorToken($tokens, chart-hot-pink-fill-core);
+$chart-hot-pink-lollipop-connector: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-hot-pink-lollipop-connector
+);
+$chart-hot-pink-lollipop-head: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-hot-pink-lollipop-head
+);
+$chart-pink-bar-gradient-start: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-pink-bar-gradient-start
+);
+$chart-pink-bar-gradient-end: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-pink-bar-gradient-end
+);
+$chart-pink-fill-1: ColorTokenHelpers.defineColorToken($tokens, chart-pink-fill-1);
+$chart-pink-fill-2: ColorTokenHelpers.defineColorToken($tokens, chart-pink-fill-2);
+$chart-pink-fill-3: ColorTokenHelpers.defineColorToken($tokens, chart-pink-fill-3);
+$chart-pink-fill-4: ColorTokenHelpers.defineColorToken($tokens, chart-pink-fill-4);
+$chart-pink-fill-5: ColorTokenHelpers.defineColorToken($tokens, chart-pink-fill-5);
+$chart-pink-fill-6: ColorTokenHelpers.defineColorToken($tokens, chart-pink-fill-6);
+$chart-pink-fill-7: ColorTokenHelpers.defineColorToken($tokens, chart-pink-fill-7);
+$chart-pink-fill-8: ColorTokenHelpers.defineColorToken($tokens, chart-pink-fill-8);
+$chart-pink-fill-core: ColorTokenHelpers.defineColorToken($tokens, chart-pink-fill-core);
+$chart-pink-lollipop-connector: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-pink-lollipop-connector
+);
+$chart-pink-lollipop-head: ColorTokenHelpers.defineColorToken($tokens, chart-pink-lollipop-head);
+$chart-cool-gray-bar-gradient-start: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-cool-gray-bar-gradient-start
+);
+$chart-cool-gray-bar-gradient-end: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-cool-gray-bar-gradient-end
+);
+$chart-cool-gray-fill-1: ColorTokenHelpers.defineColorToken($tokens, chart-cool-gray-fill-1);
+$chart-cool-gray-fill-2: ColorTokenHelpers.defineColorToken($tokens, chart-cool-gray-fill-2);
+$chart-cool-gray-fill-3: ColorTokenHelpers.defineColorToken($tokens, chart-cool-gray-fill-3);
+$chart-cool-gray-fill-4: ColorTokenHelpers.defineColorToken($tokens, chart-cool-gray-fill-4);
+$chart-cool-gray-fill-5: ColorTokenHelpers.defineColorToken($tokens, chart-cool-gray-fill-5);
+$chart-cool-gray-fill-6: ColorTokenHelpers.defineColorToken($tokens, chart-cool-gray-fill-6);
+$chart-cool-gray-fill-7: ColorTokenHelpers.defineColorToken($tokens, chart-cool-gray-fill-7);
+$chart-cool-gray-fill-8: ColorTokenHelpers.defineColorToken($tokens, chart-cool-gray-fill-8);
+$chart-cool-gray-fill-core: ColorTokenHelpers.defineColorToken($tokens, chart-cool-gray-fill-core);
+$chart-cool-gray-lollipop-connector: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-cool-gray-lollipop-connector
+);
+$chart-cool-gray-lollipop-head: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-cool-gray-lollipop-head
+);
+$chart-none-bar-gradient-start: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-none-bar-gradient-start
+);
+$chart-none-bar-gradient-end: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-none-bar-gradient-end
+);
+$chart-none-fill-1: ColorTokenHelpers.defineColorToken($tokens, chart-none-fill-1);
+$chart-none-fill-2: ColorTokenHelpers.defineColorToken($tokens, chart-none-fill-2);
+$chart-none-fill-3: ColorTokenHelpers.defineColorToken($tokens, chart-none-fill-3);
+$chart-none-fill-4: ColorTokenHelpers.defineColorToken($tokens, chart-none-fill-4);
+$chart-none-fill-5: ColorTokenHelpers.defineColorToken($tokens, chart-none-fill-5);
+$chart-none-fill-6: ColorTokenHelpers.defineColorToken($tokens, chart-none-fill-6);
+$chart-none-fill-7: ColorTokenHelpers.defineColorToken($tokens, chart-none-fill-7);
+$chart-none-fill-8: ColorTokenHelpers.defineColorToken($tokens, chart-none-fill-8);
+$chart-none-fill-core: ColorTokenHelpers.defineColorToken($tokens, chart-none-fill-core);
+$chart-none-lollipop-connector: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-none-lollipop-connector
+);
+$chart-none-lollipop-head: ColorTokenHelpers.defineColorToken($tokens, chart-none-lollipop-head);
+$chart-festival-vibes-fill-1: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-festival-vibes-fill-1
+);
+$chart-festival-vibes-fill-2: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-festival-vibes-fill-2
+);
+$chart-festival-vibes-fill-3: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-festival-vibes-fill-3
+);
+$chart-festival-vibes-fill-4: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-festival-vibes-fill-4
+);
+$chart-festival-vibes-fill-5: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-festival-vibes-fill-5
+);
+$chart-festival-vibes-fill-6: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-festival-vibes-fill-6
+);
+$chart-festival-vibes-fill-7: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-festival-vibes-fill-7
+);
+$chart-festival-vibes-fill-8: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-festival-vibes-fill-8
+);
+$chart-festival-vibes-fill-9: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-festival-vibes-fill-9
+);
+$chart-festival-vibes-fill-10: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-festival-vibes-fill-10
+);
+$chart-festival-vibes-fill-11: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-festival-vibes-fill-11
+);
+$chart-festival-vibes-fill-12: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-festival-vibes-fill-12
+);
+$chart-festival-vibes-fill-13: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-festival-vibes-fill-13
+);
+$chart-festival-vibes-fill-14: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-festival-vibes-fill-14
+);
+$chart-festival-vibes-fill-15: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-festival-vibes-fill-15
+);
+$chart-festival-vibes-fill-16: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-festival-vibes-fill-16
+);
+$chart-festival-vibes-fill-core: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-festival-vibes-fill-core
+);
+$chart-status-on-track: ColorTokenHelpers.defineColorToken($tokens, chart-status-on-track);
+$chart-status-off-track: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  chart-status-off-track 
+);
+$chart-status-at-risk: ColorTokenHelpers.defineColorToken($tokens, chart-status-at-risk);
+$chart-status-on-hold: ColorTokenHelpers.defineColorToken($tokens, chart-status-on-hold);
+$chart-status-completed: ColorTokenHelpers.defineColorToken($tokens, chart-status-completed);
+$chart-status-achieved: ColorTokenHelpers.defineColorToken($tokens, chart-status-achieved);
+$chart-status-partial: ColorTokenHelpers.defineColorToken($tokens, chart-status-partial);
+$chart-status-missed: ColorTokenHelpers.defineColorToken($tokens, chart-status-missed);
+$chart-status-dropped: ColorTokenHelpers.defineColorToken($tokens, chart-status-dropped);
+$chart-status-none: ColorTokenHelpers.defineColorToken($tokens, chart-status-none);
+$chart-customization-other: ColorTokenHelpers.defineColorToken($tokens, chart-customization-other);
+$chart-customization-none: ColorTokenHelpers.defineColorToken($tokens, chart-customization-none);
+

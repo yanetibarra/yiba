@@ -1,0 +1,12 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+
+$borderWidth: SpacingTokens.$spacing-4;
+
+@mixin defaultLeftBorder() {
+  border-left: $borderWidth solid transparent;
+}
+
+@mixin hasBlueLeftBorderOnHighlight() {
+  border-left: $borderWidth solid A11yColorTokens.$a11y-selected-border-active;
+}

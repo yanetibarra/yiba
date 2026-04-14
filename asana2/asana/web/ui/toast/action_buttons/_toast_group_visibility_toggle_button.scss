@@ -1,0 +1,7 @@
+.ToastGroupVisibilityToggleButton {
+  transform: rotate(0deg);
+
+  &.ToastGroupVisibilityToggleButton--expanded {
+    transform: rotate(180deg);
+  }
+}

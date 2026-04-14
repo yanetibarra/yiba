@@ -1,0 +1,53 @@
+@use "asana/web/ui/icons/mini_icon" as MiniIcon;
+@use "asana/web/ui/icons/icon" as Icon;
+@use "asana/web/ui/avatar/avatar_photo" as AvatarPhoto;
+$sizeSmallMiniIcon: MiniIcon.$xs;
+$sizeSmallIcon: Icon.$m;
+$sizeXSmallAvatar: AvatarPhoto.$diameterXSmall;
+$sizeSmallAvatar: AvatarPhoto.$diameterSmall;
+$sizeLargeMiniIcon: MiniIcon.$xl;
+$sizeMediumAvatar: AvatarPhoto.$diameterMedium;
+$sizeLargeIcon: Icon.$xxl;
+$sizeLargeAvatar: AvatarPhoto.$diameterLarge;
+$sizeXLargeAvatar: AvatarPhoto.$diameterXLarge;
+$sizeHugeAvatar: AvatarPhoto.$diameterHuge;
+
+@mixin height($height) {
+  height: $height;
+  min-height: $height;
+  min-width: $height;
+  width: $height;
+}
+
+.Logo {
+  &.Logo--smallMiniIcon {
+    @include height($sizeSmallMiniIcon);
+  }
+  &.Logo--smallIcon {
+    @include height($sizeSmallIcon);
+  }
+  &.Logo--xsmallAvatar {
+    @include height($sizeXSmallAvatar);
+  }
+  &.Logo--smallAvatar {
+    @include height($sizeSmallAvatar);
+  }
+  &.Logo--largeMiniIcon {
+    @include height($sizeLargeMiniIcon);
+  }
+  &.Logo--mediumAvatar {
+    @include height($sizeMediumAvatar);
+  }
+  &.Logo--largeIcon {
+    @include height($sizeLargeIcon);
+  }
+  &.Logo--largeAvatar {
+    @include height($sizeLargeAvatar);
+  }
+  &.Logo--xlargeAvatar {
+    @include height($sizeXLargeAvatar);
+  }
+  &.Logo--hugeAvatar {
+    @include height($sizeHugeAvatar);
+  }
+}

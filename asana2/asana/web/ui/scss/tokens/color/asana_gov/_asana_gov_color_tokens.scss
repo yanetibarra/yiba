@@ -1,0 +1,17 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    asana-gov-chip-background: (
+      light: #cbefff,
+      dark: #222875,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$asana-gov-chip-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  asana-gov-chip-background 
+);
+

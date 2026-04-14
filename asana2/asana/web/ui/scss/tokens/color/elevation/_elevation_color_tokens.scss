@@ -1,0 +1,194 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    elevation-small: (
+      light: (
+        0 0 0 1px #e0e1e3,
+        0 1px 4px 0 rgba(117, 118, 119, 0.08),
+      ),
+      dark: (
+        0 0 0 1px #404244,
+        0 1px 4px 0 rgba(29, 31, 33, 0.3),
+      ),
+    ),
+    elevation-medium: (
+      light: (
+        0 0 0 1px #e0e1e3,
+        0 3px 8px 0 rgba(117, 118, 119, 0.1),
+      ),
+      dark: (
+        0 0 0 1px #404244,
+        0 3px 8px 0 rgba(29, 31, 33, 0.3),
+      ),
+    ),
+    elevation-medium-hover: (
+      light: (
+        0 0 0 1px #a9abad,
+        0 3px 8px 0 rgba(117, 118, 119, 0.1),
+      ),
+      dark: (
+        0 0 0 1px #626364,
+        0 3px 8px 0 rgba(29, 31, 33, 0.3),
+      ),
+    ),
+    elevation-medium-active: (
+      light: (
+        0 0 0 1px #757677,
+        0 3px 8px 0 rgba(117, 118, 119, 0.1),
+      ),
+      dark: (
+        0 0 0 1px #9ea0a2,
+        0 3px 8px 0 rgba(29, 31, 33, 0.3),
+      ),
+    ),
+    elevation-large: (
+      light: (
+        0 0 0 1px #e0e1e3,
+        0 6px 12px 0 rgba(117, 118, 119, 0.12),
+      ),
+      dark: (
+        0 0 0 1px #404244,
+        0 6px 12px 0 rgba(29, 31, 33, 0.3),
+      ),
+    ),
+    elevation-selected-small: (
+      light: (
+        0 0 0 1px #335fb5,
+        0 1px 4px 0 rgba(117, 118, 119, 0.08),
+      ),
+      dark: 0 0 0 1px #4273d1,
+    ),
+    elevation-selected-medium-hover: (
+      light: (
+        0 0 0 1px #335fb5,
+        0 2px 10px 0 rgba(117, 118, 119, 0.08),
+      ),
+      dark: 0 0 0 1px #4273d1,
+    ),
+    elevation-selected-medium-active: (
+      light: (
+        0 0 0 1px #335fb5,
+        0 2px 10px 0 rgba(117, 118, 119, 0.08),
+      ),
+      dark: 0 0 0 1px #4273d1,
+    ),
+    elevation-selected-large-active: (
+      light: (
+        0 0 0 1px #335fb5,
+        0 5px 20px 0 rgba(117, 118, 119, 0.08),
+      ),
+      dark: 0 0 0 1px #4273d1,
+    ),
+    elevation-danger-small: (
+      light: (
+        0 0 0 1px #f1a2aa,
+        0 1px 4px 0 rgba(117, 118, 119, 0.08),
+      ),
+      dark: 0 0 0 1px #b4304c,
+    ),
+  ),
+  maroon: (
+    elevation-small: (
+      light: 0 0 0 1px #ede1e6,
+      dark: 0 0 0 1px #3d2e35,
+    ),
+    elevation-medium: (
+      light: 0 0 0 1px #ede1e6,
+      dark: 0 0 0 1px #3d2e35,
+    ),
+    elevation-medium-hover: (
+      light: 0 0 0 1px #b29fa7,
+      dark: 0 0 0 1px #715c66,
+    ),
+    elevation-medium-active: (
+      light: 0 0 0 1px #86707a,
+      dark: 0 0 0 1px #b29fa7,
+    ),
+    elevation-large: (
+      light: 0 0 0 1px #ede1e6,
+      dark: 0 0 0 1px #3d2e35,
+    ),
+  ),
+  forest: (
+    elevation-small: (
+      light: 0 0 0 1px #dbe8e4,
+      dark: 0 0 0 1px #253732,
+    ),
+    elevation-medium: (
+      light: 0 0 0 1px #dbe8e4,
+      dark: 0 0 0 1px #253732,
+    ),
+    elevation-medium-hover: (
+      light: 0 0 0 1px #95aaa4,
+      dark: 0 0 0 1px #526962,
+    ),
+    elevation-medium-active: (
+      light: 0 0 0 1px #657d76,
+      dark: 0 0 0 1px #95aaa4,
+    ),
+    elevation-large: (
+      light: 0 0 0 1px #dbe8e4,
+      dark: 0 0 0 1px #253732,
+    ),
+  ),
+  midnight: (
+    elevation-small: (
+      light: 0 0 0 1px #e0e5ef,
+      dark: 0 0 0 1px #2d3340,
+    ),
+    elevation-medium: (
+      light: 0 0 0 1px #e0e5ef,
+      dark: 0 0 0 1px #2d3340,
+    ),
+    elevation-medium-hover: (
+      light: 0 0 0 1px #9da5b5,
+      dark: 0 0 0 1px #5b6375,
+    ),
+    elevation-medium-active: (
+      light: 0 0 0 1px #6f778a,
+      dark: 0 0 0 1px #9da5b5,
+    ),
+    elevation-large: (
+      light: 0 0 0 1px #e0e5ef,
+      dark: 0 0 0 1px #2d3340,
+    ),
+  ),
+  shadowRefreshNoShadow: (
+    elevation-small: (
+      light: 0 0 0 1px #e0e1e3,
+      dark: 0 0 0 1px #404244,
+    ),
+    elevation-medium: (
+      light: 0 0 0 1px #e0e1e3,
+      dark: 0 0 0 1px #404244,
+    ),
+
+    elevation-large: (
+      light: 0 0 0 1px #e0e1e3,
+      dark: 0 0 0 1px #404244,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$elevation-small: ColorTokenHelpers.defineColorToken($tokens, elevation-small);
+$elevation-medium: ColorTokenHelpers.defineColorToken($tokens, elevation-medium);
+$elevation-medium-hover: ColorTokenHelpers.defineColorToken($tokens, elevation-medium-hover);
+$elevation-medium-active: ColorTokenHelpers.defineColorToken($tokens, elevation-medium-active);
+$elevation-large: ColorTokenHelpers.defineColorToken($tokens, elevation-large);
+$elevation-selected-small: ColorTokenHelpers.defineColorToken($tokens, elevation-selected-small);
+$elevation-selected-medium-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  elevation-selected-medium-hover
+);
+$elevation-selected-medium-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  elevation-selected-medium-active
+);
+$elevation-selected-large-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  elevation-selected-large-active
+);
+$elevation-danger-small: ColorTokenHelpers.defineColorToken($tokens, elevation-danger-small);
+

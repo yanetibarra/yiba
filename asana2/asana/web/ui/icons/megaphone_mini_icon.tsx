@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const MegaphoneMiniIcon: MiniIconType = defineMiniIcon("MegaphoneMiniIcon", "M23.584.189a1.001 1.001 0 0 0-.901-.138L10.837 4H3C1.346 4 0 5.346 0 7v6c0 1.654 1.346 3 3 3h.239l2.074 6.763c.227.74.9 1.237 1.673 1.237h3.264c.965 0 1.75-.785 1.75-1.75v-5.862l10.684 3.561A.998.998 0 0 0 24 19V1a1 1 0 0 0-.415-.811h-.001ZM9.999 22H7.171l-1.84-6H10l-.001 6Zm0-8h-7c-.552 0-1-.449-1-1V7c0-.551.448-1 1-1h7v8Zm12 3.613-10-3.333V5.721l10-3.333v15.226-.001Z");

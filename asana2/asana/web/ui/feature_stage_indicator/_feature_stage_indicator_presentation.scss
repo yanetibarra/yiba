@@ -1,0 +1,77 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/text" as Text;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/deprecated_link" as DeprecatedLink;
+
+@mixin linkFontSize($fontSize) {
+  .FeatureStageIndicatorPresentation,
+  .FeatureStageIndicatorPresentation-feedbackLink,
+  .FeatureStageIndicatorPresentation-inverseFeedbackLink {
+    font-size: $fontSize;
+  }
+}
+
+.FeatureStageIndicatorPresentation {
+  @include Text.deprecatedApplyStyles(Text.$small);
+
+  > *:not(:last-child) {
+    margin-right: SpacingTokens.$spacing-8;
+  }
+}
+
+.FeatureStageIndicatorPresentation-comingSoonText {
+  color: ColorTokens.$beta-text;
+  font-weight: Variables.$fontWeight-medium;
+}
+
+.FeatureStageIndicatorPresentation-alphaText,
+.FeatureStageIndicatorPresentation-betaText {
+  color: ColorTokens.$beta-text;
+  font-weight: Variables.$fontWeight-medium;
+  .FeatureStageIndicatorPresentation--withoutCustomTypeText & {
+    text-transform: uppercase;
+  }
+}
+
+.FeatureStageIndicatorPresentation-alphaText--inverse,
+.FeatureStageIndicatorPresentation-betaText--inverse {
+  color: ColorTokens.$beta-text-weak-deprecated;
+}
+
+.FeatureStageIndicatorPresentation-newText {
+  color: ColorTokens.$beta-text;
+  font-weight: Variables.$fontWeight-medium;
+}
+
+.FeatureStageIndicatorPresentation-feedbackLink--withType,
+.FeatureStageIndicatorPresentation-inverseFeedbackLink--withType,
+.FeatureStageIndicatorPresentation-secondaryLink {
+  font-weight: Variables.$fontWeight-normal;
+}
+
+.FeatureStageIndicatorPresentation-feedbackLink--withType {
+  @include DeprecatedLink.secondary;
+}
+
+.FeatureStageIndicatorPresentation-feedbackLink--withoutType {
+  @include DeprecatedLink.secondary(ColorTokens.$beta-text);
+}
+
+.FeatureStageIndicatorPresentation-feedbackLink--withoutType,
+.FeatureStageIndicatorPresentation-inverseFeedbackLink--withoutType {
+  border-bottom: 0;
+  font-size: Variables.$fontSize-small;
+  line-height: 18px;
+}
+
+.FeatureStageIndicatorPresentation-alphaText,
+.FeatureStageIndicatorPresentation-betaText,
+.FeatureStageIndicatorPresentation-comingSoonText,
+.FeatureStageIndicatorPresentation-newText,
+.FeatureStageIndicatorPresentation-feedbackLink,
+.FeatureStageIndicatorPresentation-inverseFeedbackLink,
+.FeatureStageIndicatorPresentation-secondaryLink {
+  display: inline-block;
+  white-space: nowrap;
+}

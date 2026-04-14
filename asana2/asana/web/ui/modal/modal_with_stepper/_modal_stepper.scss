@@ -1,0 +1,9 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$padding: SpacingTokens.$spacing-32;
+
+.ModalStepper {
+  background-color: ColorTokens.$background-medium;
+  padding: $padding;
+}

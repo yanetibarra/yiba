@@ -1,0 +1,19 @@
+@use "asana/web/ui/scrollable/dynamic_border_scrollable" as DynamicBorderScrollable;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/drawers/constants/drawer_constants" as DrawerConstants;
+
+.DrawerStepScrollable-scrollable {
+  @include DynamicBorderScrollable.flexContent;
+  flex-grow: 1;
+}
+
+.DrawerStepScrollable-scrollingContent {
+  padding: SpacingTokens.$spacing-24 DrawerConstants.$horizontalPadding;
+  
+  &--spacingSmall {
+    padding: (SpacingTokens.$spacing-24 * 0.5) (DrawerConstants.$horizontalPadding * 0.5);
+  }
+  &--spacingLarge {
+    padding: (SpacingTokens.$spacing-24 * 2) (DrawerConstants.$horizontalPadding * 2);
+  }
+}

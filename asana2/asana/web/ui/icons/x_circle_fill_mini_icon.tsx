@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const XCircleFillMiniIcon: MiniIconType = defineMiniIcon("XCircleFillMiniIcon", "M12,0C5.4,0,0,5.4,0,12s5.4,12,12,12s12-5.4,12-12S18.6,0,12,0z M17.2,15.8c0.4,0.4,0.4,1,0,1.4c-0.2,0.2-0.5,0.3-0.7,0.3 s-0.5-0.1-0.7-0.3L12,13.4l-3.8,3.8c-0.2,0.2-0.5,0.3-0.7,0.3S7,17.4,6.8,17.2c-0.4-0.4-0.4-1,0-1.4l3.8-3.8L6.8,8.2 c-0.4-0.4-0.4-1,0-1.4s1-0.4,1.4,0l3.8,3.8l3.8-3.8c0.4-0.4,1-0.4,1.4,0s0.4,1,0,1.4L13.4,12L17.2,15.8z");

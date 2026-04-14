@@ -1,0 +1,64 @@
+@use "asana/web/ui/scss/tokens/z_index/z_index_tokens" as ZIndexTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/modal/modal_color_tokens" as ModalColorTokens;
+
+@mixin inline {
+  .DecorativeModalLayer {
+    bottom: initial;
+    left: initial;
+    min-height: 1px;
+    position: initial;
+    right: initial;
+    top: initial;
+  }
+}
+
+@mixin relativePosition {
+  .DecorativeModalLayer {
+    position: relative;
+  }
+}
+
+.DecorativeModalLayer {
+  align-items: center;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  left: 0;
+  position: fixed;
+  right: 0;
+  top: 0;
+
+  
+  
+  
+  
+  z-index: ZIndexTokens.$level-modal;
+}
+
+.DecorativeModalLayer-scrollable {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+}
+
+@media print {
+  .DecorativeModalLayer {
+    display: block;
+    
+    
+    position: absolute;
+  }
+}
+
+.DecorativeModalLayer-desktopTopbarBuffer {
+  background-color: ModalColorTokens.$modal-shroud;
+  flex-shrink: 0;
+  width: 100%;
+
+  &.DecorativeModalLayer-desktopTopbarBuffer--isDesktop {
+    height: SizingTokens.$sizing-48;
+  }
+}

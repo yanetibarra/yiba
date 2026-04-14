@@ -1,0 +1,16 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/date/date_picker/calendar/date_picker_calendar_date" as DatePickerCalendarDate;
+
+.DatePickerCalendarWeekHeader-day {
+  align-items: center;
+  color: ColorTokens.$text-weak;
+  display: flex;
+  flex: 0 0 DatePickerCalendarDate.$dayWidth;
+  font-weight: Variables.$fontWeight-medium;
+  justify-content: center;
+
+  &:not(:first-child) {
+    margin-left: DatePickerCalendarDate.$daySpacingV2;
+  }
+}

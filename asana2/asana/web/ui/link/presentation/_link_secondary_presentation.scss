@@ -1,0 +1,29 @@
+@use "asana/web/ui/colors/sentiment_helpers" as SentimentHelpers;
+@use "asana/web/ui/link/presentation/link_themeable_presentation" as LinkThemeablePresentation;
+
+@mixin colorStyle($sentiment) {
+  $themes: (
+    default: (
+      color: SentimentHelpers.sentimentValue($sentiment, "text"),
+      fill: SentimentHelpers.sentimentValue($sentiment, "text"),
+    ),
+    active: (
+      color: SentimentHelpers.sentimentValue($sentiment, "text-hover"),
+      fill: SentimentHelpers.sentimentValue($sentiment, "text-hover"),
+    ),
+    hover: (
+      color: SentimentHelpers.sentimentValue($sentiment, "text-hover"),
+      fill: SentimentHelpers.sentimentValue($sentiment, "text-hover"),
+    ),
+  );
+
+  &.LinkSecondaryPresentation--sentiment#{SentimentHelpers.classNameForSentiment($sentiment)} {
+    @include LinkThemeablePresentation.applyThemes($themes);
+  }
+}
+
+.LinkSecondaryPresentation {
+  @each $sentiment in SentimentHelpers.$sentiments {
+    @include colorStyle($sentiment);
+  }
+}

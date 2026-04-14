@@ -1,0 +1,5 @@
+@use "asana/web/ui/empty_state/deprecated_empty_state" as DeprecatedEmptyState;
+
+.EmptyStateText {
+  max-width: DeprecatedEmptyState.$width;
+}

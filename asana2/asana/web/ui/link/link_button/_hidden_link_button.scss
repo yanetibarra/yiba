@@ -1,0 +1,62 @@
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+
+@mixin _applyDisabledColor($color) {
+  &.HiddenLinkButton--isDisabled {
+    color: $color;
+    fill: $color;
+
+    &:hover {
+      color: $color;
+      fill: $color;
+    }
+  }
+}
+
+@mixin _applyColor($color) {
+  &.HiddenLinkButton--isEnabled {
+    color: $color;
+    fill: $color;
+
+    &:hover {
+      color: ColorTokens.$primary-text-hover;
+      
+      fill: ColorTokens.$primary-text-hover;
+    }
+  }
+}
+
+.HiddenLinkButton {
+  outline: none;
+
+  &.HiddenLinkButton--isEnabled {
+    cursor: pointer;
+  }
+
+  &.HiddenLinkButton--isDisabled {
+    cursor: default;
+  }
+
+  &:focus {
+    &:focus-visible {
+      outline: FocusStyle.A11y-focusOutline(A11yColorTokens.$a11y-selected-border-active);
+      outline-offset: 0;
+    }
+  }
+
+  &.HiddenLinkButton--default {
+    @include _applyColor(ColorTokens.$text);
+    @include _applyDisabledColor(ColorTokens.$text);
+  }
+
+  &.HiddenLinkButton--darkGray2 {
+    @include _applyColor(ColorTokens.$text);
+    @include _applyDisabledColor(ColorTokens.$text);
+  }
+
+  &.HiddenLinkButton--darkGray1 {
+    @include _applyColor(ColorTokens.$text-weak);
+    @include _applyDisabledColor(ColorTokens.$text-weak);
+  }
+}

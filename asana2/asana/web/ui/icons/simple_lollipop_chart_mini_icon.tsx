@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const SimpleLollipopChartMiniIcon: MiniIconType = defineMiniIcon("SimpleLollipopChartMiniIcon", "M3 12a1 1 0 0 1 1 1v10a1 1 0 0 1-2 0V13a1 1 0 0 1 1-1Zm7-5v16a1 1 0 0 0 2 0V7a1 1 0 0 0-2 0Zm8 4v12a1 1 0 0 0 2 0V11a1 1 0 0 0-2 0ZM5 8a2 2 0 1 0-3.999-.001A2 2 0 0 0 5 8Zm8-6a2 2 0 1 0-3.999-.001A2 2 0 0 0 13 2Zm8 4a2 2 0 1 0-3.999-.001A2 2 0 0 0 21 6Z");

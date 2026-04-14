@@ -1,0 +1,34 @@
+@use "asana/web/ui/scrollable/scrollable" as Scrollable;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/breakpoint/breakpoint" as Breakpoint;
+
+$typeaheadScrollableWidth: 450px;
+
+@mixin maxHeight($maxHeight) {
+  @include Scrollable.maxHeight($maxHeight);
+}
+
+@mixin maxWidth($maxWidth) {
+  @include Scrollable.maxWidth($maxWidth);
+}
+
+@mixin width($width) {
+  &.TypeaheadScrollable {
+    width: $width;
+  }
+}
+
+.TypeaheadScrollable {
+  @include maxHeight(190px);
+
+  @include Breakpoint.mobile {
+    width: SizingTokens.$sizing-320;
+  }
+  width: $typeaheadScrollableWidth;
+}
+
+.TypeaheadScrollable-contents {
+  &--noPointerEvents {
+    pointer-events: none;
+  }
+}

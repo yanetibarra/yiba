@@ -1,0 +1,45 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/modal/modal_scaffold/modal_variables" as ModalVariables;
+
+$height: SizingTokens.$sizing-64;
+
+.ModalHeader {
+  border-bottom: 1px solid ModalVariables.$borderColor;
+  box-sizing: border-box;
+  height: $height;
+
+  &.ModalHeader--borderHidden {
+    border-bottom: 0;
+  }
+
+  &.ModalHeader--sizeSmall {
+    padding: 0 ModalVariables.$smallHorizontalPadding;
+  }
+  &.ModalHeader--sizeMedium {
+    padding: 0 ModalVariables.$mediumHorizontalPadding;
+  }
+  &.ModalHeader--sizeLarge {
+    padding: 0 ModalVariables.$largeHorizontalPadding;
+  }
+  &.ModalHeader--sizeXlarge {
+    padding: 0 ModalVariables.$xlargeHorizontalPadding;
+  }
+}
+
+.ModalHeader-headingTextContainer {
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.ModalHeader-leftButtonContainer {
+  margin: 0 SpacingTokens.$spacing-8 0 0;
+}
+
+.ModalHeader-rightButtonsContainer {
+  margin: 0 0 0 SpacingTokens.$spacing-16;
+}
+
+.ModalHeader-closeButton {
+  flex-grow: 0;
+}

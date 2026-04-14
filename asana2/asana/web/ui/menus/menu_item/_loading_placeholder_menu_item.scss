@@ -1,0 +1,12 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "sass:map";
+@use "asana/web/ui/scss/text" as Text;
+@use "luna-ui/src/components/placeholders/placeholder_variables" as PlaceholderVariables;
+
+.LoadingPlaceholderMenuItem-placeholder {
+  @include PlaceholderVariables.PlaceholderContent;
+  box-sizing: border-box;
+  height: map.get(Text.$body, "font-size");
+  margin: (map.get(Text.$body, "line-height") - map.get(Text.$body, "font-size")) * 0.5;
+  width: SizingTokens.$sizing-160;
+}

@@ -1,0 +1,16 @@
+@use "asana/web/ui/drawers/drawer_footer" as DrawerFooter;
+
+.DrawerSteppableFooter {
+  @extend #{DrawerFooter.$boxStyles};
+
+  
+  &.DrawerSteppableFooter--spacingSmall {
+    @extend #{DrawerFooter.$smallBoxStyles};
+  }
+  &.DrawerSteppableFooter--spacingLarge {
+    @extend #{DrawerFooter.$largeBoxStyles};
+  }
+  &.DrawerSteppableFooter--hidden {
+    display: none;
+  }
+}

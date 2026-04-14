@@ -1,0 +1,6 @@
+@use "asana/web/ui/drawers/presentation/drawer_panel_themeable_presentation" as
+  DrawerPanelThemeablePresentation;
+
+.DrawerPanelInlinePresentation {
+  @include DrawerPanelThemeablePresentation.border;
+}

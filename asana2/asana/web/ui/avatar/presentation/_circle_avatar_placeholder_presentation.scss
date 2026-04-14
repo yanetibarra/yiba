@@ -1,0 +1,45 @@
+@use "asana/web/ui/avatar/presentation/circle_avatar_themeable_presentation" as
+  CircleAvatarThemeablePresentation;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$_defaultTheme: (
+  "background": transparent,
+  "border": ColorTokens.$icon,
+  "icon": ColorTokens.$icon,
+);
+
+.CircleAvatarPlaceholderPresentation {
+  @include CircleAvatarThemeablePresentation.applyDashedBorder;
+
+  @include CircleAvatarThemeablePresentation.applyThemes(
+    (
+      "default": $_defaultTheme,
+      "disabled": (
+        "border": ColorTokens.$icon-disabled,
+        "icon": ColorTokens.$icon-disabled,
+      ),
+    )
+  );
+
+  &.CircleAvatarPlaceholderPresentation--interactive {
+    @include CircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $_defaultTheme,
+        "hover": (
+          "background": ColorTokens.$background-hover,
+          "border": ColorTokens.$icon-hover,
+          "icon": ColorTokens.$icon-hover,
+        ),
+        "active": (
+          "background": ColorTokens.$background-active,
+          "border": ColorTokens.$icon-active,
+          "icon": ColorTokens.$icon-active,
+        ),
+        "disabled": (
+          "border": ColorTokens.$icon-disabled,
+          "icon": ColorTokens.$icon-disabled,
+        ),
+      )
+    );
+  }
+}

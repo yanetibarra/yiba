@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const IntakeIcon: IconType = defineIcon("IntakeIcon", "M30 8v16c0 3.309-2.691 6-6 6H8c-3.309 0-6-2.691-6-6V11a1 1 0 1 1 2 0v13c0 2.206 1.794 4 4 4h16c2.206 0 4-1.794 4-4V8c0-2.206-1.794-4-4-4H11a1 1 0 1 1 0-2h13c3.309 0 6 2.691 6 6ZM18.586 20H9a1 1 0 1 0 0 2h12a1 1 0 0 0 1-1V9a1 1 0 1 0-2 0v9.586L3.707 2.293a.999.999 0 1 0-1.414 1.414L18.586 20Z");

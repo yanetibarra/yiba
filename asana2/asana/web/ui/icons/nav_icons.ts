@@ -1,0 +1,17 @@
+import { BellNavIcon } from "asana/web/ui/icons/bell_nav_icon";
+import { CheckNavIcon } from "asana/web/ui/icons/check_nav_icon";
+import { DoNotDisturbNavIcon } from "asana/web/ui/icons/do_not_disturb_nav_icon";
+import { EmailNavIcon } from "asana/web/ui/icons/email_nav_icon";
+import { GoalNavIcon } from "asana/web/ui/icons/goal_nav_icon";
+import { HomeNavIcon } from "asana/web/ui/icons/home_nav_icon";
+import { NoteNavIcon } from "asana/web/ui/icons/note_nav_icon";
+import { PortfolioNavIcon } from "asana/web/ui/icons/portfolio_nav_icon";
+import { PremiumNavIcon } from "asana/web/ui/icons/premium_nav_icon";
+import { ProjectNavIcon } from "asana/web/ui/icons/project_nav_icon";
+import { QuestionMarkCircleNavIcon } from "asana/web/ui/icons/question_mark_circle_nav_icon";
+import { ReportingNavIcon } from "asana/web/ui/icons/reporting_nav_icon";
+import { ResourcingNavIcon } from "asana/web/ui/icons/resourcing_nav_icon";
+import { StarNavIcon } from "asana/web/ui/icons/star_nav_icon";
+import { TimerNavIcon } from "asana/web/ui/icons/timer_nav_icon";
+import { UsersNavIcon } from "asana/web/ui/icons/users_nav_icon";
+export { BellNavIcon, CheckNavIcon, DoNotDisturbNavIcon, GoalNavIcon, HomeNavIcon, NoteNavIcon, PortfolioNavIcon, PremiumNavIcon, ProjectNavIcon, ReportingNavIcon, StarNavIcon, UsersNavIcon, EmailNavIcon, QuestionMarkCircleNavIcon, TimerNavIcon, ResourcingNavIcon, };

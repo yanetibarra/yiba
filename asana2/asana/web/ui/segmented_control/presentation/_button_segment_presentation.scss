@@ -1,0 +1,65 @@
+@use "asana/web/ui/buttons/presentation/button_themeable_presentation" as
+  ButtonThemeablePresentation;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$unselectedThemes: (
+  default: (
+    background: transparent,
+    borderColor: transparent,
+    color: ColorTokens.$text-weak,
+  ),
+  hover: (
+    background: ColorTokens.$background-hover,
+    borderColor: transparent,
+    color: ColorTokens.$text-weak-hover,
+  ),
+  active: (
+    background: ColorTokens.$background-active,
+    borderColor: transparent,
+    color: ColorTokens.$text-weak-hover,
+  ),
+  focus: (
+    outline: A11yColorTokens.$a11y-selected-border-active,
+  ),
+  disabled: (
+    background: transparent,
+    borderColor: transparent,
+    color: ColorTokens.$text-disabled,
+  ),
+);
+
+$selectedThemes: (
+  default: (
+    background: transparent,
+    borderColor: transparent,
+    color: ColorTokens.$text,
+  ),
+  hover: (
+    background: transparent,
+    borderColor: transparent,
+    color: ColorTokens.$text,
+  ),
+  active: (
+    background: transparent,
+    borderColor: transparent,
+    color: ColorTokens.$text,
+  ),
+  focus: (
+    outline: A11yColorTokens.$a11y-selected-border-active,
+  ),
+  disabled: (
+    background: transparent,
+    borderColor: transparent,
+    color: ColorTokens.$text-disabled,
+  ),
+);
+
+.ButtonSegmentPresentation {
+  @include ButtonThemeablePresentation.applyThemes($unselectedThemes);
+  @include ButtonThemeablePresentation.borderless;
+
+  &.ButtonSegmentPresentation--selected {
+    @include ButtonThemeablePresentation.applyThemes($selectedThemes);
+  }
+}

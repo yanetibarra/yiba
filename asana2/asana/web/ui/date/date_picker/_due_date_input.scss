@@ -1,0 +1,80 @@
+@use "asana/web/ui/scss/tokens/z_index/z_index_tokens" as ZIndexTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/forms/text_input/text_input" as TextInput;
+
+$iconSize: SizingTokens.$sizing-28;
+$width: SizingTokens.$sizing-200;
+$flatWidth: 250px;
+
+@mixin inputWidth($DueDateInput-variableWidth: $width) {
+  .DueDateInput-input {
+    @include TextInput.width($DueDateInput-variableWidth);
+  }
+}
+
+@mixin input {
+  & .DueDateInput-input {
+    @content;
+  }
+}
+
+.DueDateInput {
+  @include TextInput.width($flatWidth);
+  align-items: center;
+  color: ColorTokens.$text;
+  display: inline-block;
+  font-size: Variables.$fontSize-small;
+  position: relative;
+}
+
+.DueDateInput-datePickerDialog {
+  
+  
+  margin: 2px;
+}
+
+.DueDateInput-inputContainer {
+  align-items: center;
+  display: flex;
+  height: 100%;
+}
+
+.DueDateInput-icon {
+  align-items: center;
+  
+  border: 1px dashed ColorTokens.$icon;
+  border-radius: 50%;
+  bottom: 0; 
+  box-sizing: border-box;
+  display: inline-flex;
+  fill: ColorTokens.$icon;
+  height: $iconSize;
+  justify-content: center;
+  left: SpacingTokens.$spacing-8 + TextInput.$borderWidth;
+  margin: auto;
+  position: absolute;
+  top: 0;
+  width: $iconSize;
+  z-index: ZIndexTokens.$level-1;
+
+  .DueDateInput.DueDateInput--hasDueDate & {
+    border-style: solid;
+  }
+}
+
+.DueDateInput-input {
+  @include TextInput.insetLeft(TextInput.$borderWidth);
+  border-color: ColorTokens.$border-strong;
+  width: 100%;
+
+  &.DueDateInput-input--hasIcon {
+    @include TextInput.insetLeft(SpacingTokens.$spacing-8 + $iconSize + TextInput.$borderWidth);
+  }
+}
+
+.DueDateInput--fullWidth {
+  width: 100%;
+}

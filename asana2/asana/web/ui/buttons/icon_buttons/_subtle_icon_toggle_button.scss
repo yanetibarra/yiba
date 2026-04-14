@@ -1,0 +1,32 @@
+@use "asana/web/ui/buttons/button_group/button_group" as ButtonGroup;
+@use "asana/web/ui/buttons/presentation/button_subtle_icon_presentation" as
+  ButtonSubtleIconPresentation;
+@use "asana/web/ui/buttons/subtle_toggle_button" as SubtleToggleButton;
+@use "asana/web/ui/buttons/inverse_subtle_toggle_button" as InverseSubtleToggleButton;
+@use "asana/web/ui/buttons/presentation/button_constants" as ButtonConstants;
+@use "asana/web/ui/buttons/presentation/themeable_icon_button" as ThemeableIconButton;
+$isNotPressedThemes: ButtonSubtleIconPresentation.$themes;
+$isPressedThemes: SubtleToggleButton.$isPressedThemes;
+
+.SubtleIconToggleButton {
+  @include ButtonGroup.whenNotFirstChildSpacingLeft(1px);
+  @include ThemeableIconButton.borderRadius(ButtonConstants.$borderRadius);
+}
+
+.SubtleIconToggleButton--standardTheme {
+  &.SubtleIconToggleButton--isNotPressed {
+    @include ThemeableIconButton.applyThemes($isNotPressedThemes);
+  }
+  &.SubtleIconToggleButton--isPressed {
+    @include ThemeableIconButton.applyThemes($isPressedThemes);
+  }
+}
+
+.SubtleIconToggleButton--inverseTheme {
+  &.SubtleIconToggleButton--isNotPressed {
+    @include ThemeableIconButton.applyThemes(ButtonSubtleIconPresentation.$inverseThemes);
+  }
+  &.SubtleIconToggleButton--isPressed {
+    @include ThemeableIconButton.applyThemes(InverseSubtleToggleButton.$isPressedThemes);
+  }
+}

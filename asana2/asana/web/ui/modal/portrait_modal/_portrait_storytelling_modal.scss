@@ -1,0 +1,22 @@
+@use "asana/web/ui/scss/tokens/color/storytelling/storytelling_color_tokens" as
+  StorytellingColorTokens;
+
+.PortraitStorytellingModal-assetContainer {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+
+  .PortraitStorytellingModal--blue & {
+    background-color: StorytellingColorTokens.$storytelling-blue-background;
+  }
+  .PortraitStorytellingModal--coral & {
+    background-color: StorytellingColorTokens.$storytelling-coral-background;
+  }
+  .PortraitStorytellingModal--green & {
+    background-color: StorytellingColorTokens.$storytelling-green-background;
+  }
+  .PortraitStorytellingModal--purple & {
+    background-color: StorytellingColorTokens.$storytelling-purple-background;
+  }
+}

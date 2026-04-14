@@ -1,0 +1,48 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+$labelWidth: 105px;
+
+@mixin baseHeight($height) {
+  
+  .FormRowLayout-label--labelPlacementLeft {
+    height: $height;
+  }
+}
+
+.FormRowLayout {
+  display: flex;
+  
+  flex: 1 1 auto;
+  min-width: 1px;
+}
+
+.FormRowLayout--labelPlacementLeft {
+  flex-direction: row;
+}
+
+.FormRowLayout--labelPlacementTop {
+  flex-direction: column;
+}
+
+.FormRowLayout-label {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 auto;
+
+  .FormRowLayout--labelPlacementLeft & {
+    align-items: center;
+    justify-content: flex-end;
+    margin-right: SpacingTokens.$spacing-8;
+    width: $labelWidth;
+  }
+
+  .FormRowLayout--labelPlacementTop & {
+    margin-bottom: SpacingTokens.$spacing-8;
+  }
+}
+
+.FormRowLayout-contents {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 1px;
+}

@@ -1,0 +1,3407 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    avatar-none-background: (
+      light: #f8f8f8,
+      dark: #1e1e1e,
+    ),
+    avatar-none-background-hover: (
+      light: #f3f3f3,
+      dark: #262626,
+    ),
+    avatar-none-background-active: (
+      light: #eaeaea,
+      dark: #2b2b2b,
+    ),
+    avatar-none-background-primary: (
+      light: #c5c5c5,
+      dark: #c5c5c5,
+    ),
+    avatar-none-background-navigation: (
+      light: #1e1e1e,
+      dark: #1e1e1e,
+    ),
+    avatar-none-background-navigation-hover: (
+      light: #262626,
+      dark: #262626,
+    ),
+    avatar-none-background-navigation-active: (
+      light: #2b2b2b,
+      dark: #2b2b2b,
+    ),
+    avatar-none-border: (
+      light: #f3f3f3,
+      dark: #262626,
+    ),
+    avatar-none-border-hover: (
+      light: #eaeaea,
+      dark: #2b2b2b,
+    ),
+    avatar-none-border-active: (
+      light: #e1e1e1,
+      dark: #333,
+    ),
+    avatar-none-border-navigation: (
+      light: #262626,
+      dark: #262626,
+    ),
+    avatar-none-border-navigation-hover: (
+      light: #2b2b2b,
+      dark: #2b2b2b,
+    ),
+    avatar-none-border-navigation-active: (
+      light: #333,
+      dark: #333,
+    ),
+    avatar-none-icon: (
+      light: #878787,
+      dark: #878787,
+    ),
+    avatar-none-icon-hover: (
+      light: #7f7f7f,
+      dark: #949494,
+    ),
+    avatar-none-icon-active: (
+      light: #767676,
+      dark: #a0a0a0,
+    ),
+    avatar-none-icon-primary: (
+      light: #2b2b2b,
+      dark: #2b2b2b,
+    ),
+    avatar-none-icon-navigation: (
+      light: #878787,
+      dark: #878787,
+    ),
+    avatar-none-icon-navigation-hover: (
+      light: #949494,
+      dark: #949494,
+    ),
+    avatar-none-icon-navigation-active: (
+      light: #a0a0a0,
+      dark: #a0a0a0,
+    ),
+    avatar-none-text: (
+      light: #878787,
+      dark: #878787,
+    ),
+    avatar-none-text-hover: (
+      light: #7f7f7f,
+      dark: #949494,
+    ),
+    avatar-none-text-active: (
+      light: #767676,
+      dark: #a0a0a0,
+    ),
+    avatar-red-background: (
+      light: #fff0f0,
+      dark: #491418,
+    ),
+    avatar-red-background-hover: (
+      light: #ffe4e3,
+      dark: #4f1a1d,
+    ),
+    avatar-red-background-active: (
+      light: #ffd8d7,
+      dark: #6e0018,
+    ),
+    avatar-red-background-primary: (
+      light: #ff878a,
+      dark: #ff878a,
+    ),
+    avatar-red-background-navigation: (
+      light: #491418,
+      dark: #491418,
+    ),
+    avatar-red-background-navigation-hover: (
+      light: #4f1a1d,
+      dark: #4f1a1d,
+    ),
+    avatar-red-background-navigation-active: (
+      light: #6e0018,
+      dark: #6e0018,
+    ),
+    avatar-red-border: (
+      light: #ffe4e3,
+      dark: #4f1a1d,
+    ),
+    avatar-red-border-hover: (
+      light: #ffd8d7,
+      dark: #6e0018,
+    ),
+    avatar-red-border-active: (
+      light: #ffcccb,
+      dark: #9c182c,
+    ),
+    avatar-red-border-navigation: (
+      light: #4f1a1d,
+      dark: #4f1a1d,
+    ),
+    avatar-red-border-navigation-hover: (
+      light: #6e0018,
+      dark: #6e0018,
+    ),
+    avatar-red-border-navigation-active: (
+      light: #9c182c,
+      dark: #9c182c,
+    ),
+    avatar-red-icon: (
+      light: #ec515d,
+      dark: #ec515d,
+    ),
+    avatar-red-icon-hover: (
+      light: #e04553,
+      dark: #fb5f69,
+    ),
+    avatar-red-icon-active: (
+      light: #d73c4c,
+      dark: #fd767b,
+    ),
+    avatar-red-icon-primary: (
+      light: #4f1a1d,
+      dark: #4f1a1d,
+    ),
+    avatar-red-icon-navigation: (
+      light: #ec515d,
+      dark: #ec515d,
+    ),
+    avatar-red-icon-navigation-hover: (
+      light: #fb5f69,
+      dark: #fb5f69,
+    ),
+    avatar-red-icon-navigation-active: (
+      light: #fd767b,
+      dark: #fd767b,
+    ),
+    avatar-red-text: (
+      light: #b82d3c,
+      dark: #fb5f69,
+    ),
+    avatar-red-text-hover: (
+      light: #9c182c,
+      dark: #fd767b,
+    ),
+    avatar-red-text-active: (
+      light: #6e0018,
+      dark: #ff878a,
+    ),
+    avatar-orange-background: (
+      light: #fff1ea,
+      dark: #431a00,
+    ),
+    avatar-orange-background-hover: (
+      light: #ffe5d8,
+      dark: #4b1f00,
+    ),
+    avatar-orange-background-active: (
+      light: #ffdac7,
+      dark: #572500,
+    ),
+    avatar-orange-background-primary: (
+      light: #fea06a,
+      dark: #fea06a,
+    ),
+    avatar-orange-background-navigation: (
+      light: #431a00,
+      dark: #431a00,
+    ),
+    avatar-orange-background-navigation-hover: (
+      light: #4b1f00,
+      dark: #4b1f00,
+    ),
+    avatar-orange-background-navigation-active: (
+      light: #572500,
+      dark: #572500,
+    ),
+    avatar-orange-border: (
+      light: #ffe5d8,
+      dark: #4b1f00,
+    ),
+    avatar-orange-border-hover: (
+      light: #ffdac7,
+      dark: #572500,
+    ),
+    avatar-orange-border-active: (
+      light: #ffcfb5,
+      dark: #833b00,
+    ),
+    avatar-orange-border-navigation: (
+      light: #4b1f00,
+      dark: #4b1f00,
+    ),
+    avatar-orange-border-navigation-hover: (
+      light: #572500,
+      dark: #572500,
+    ),
+    avatar-orange-border-navigation-active: (
+      light: #833b00,
+      dark: #833b00,
+    ),
+    avatar-orange-icon: (
+      light: #dc6700,
+      dark: #dc6700,
+    ),
+    avatar-orange-icon-hover: (
+      light: #cd5f00,
+      dark: #e8721c,
+    ),
+    avatar-orange-icon-active: (
+      light: #bf5900,
+      dark: #f58136,
+    ),
+    avatar-orange-icon-primary: (
+      light: #4b1f00,
+      dark: #4b1f00,
+    ),
+    avatar-orange-icon-navigation: (
+      light: #dc6700,
+      dark: #dc6700,
+    ),
+    avatar-orange-icon-navigation-hover: (
+      light: #e8721c,
+      dark: #e8721c,
+    ),
+    avatar-orange-icon-navigation-active: (
+      light: #f58136,
+      dark: #f58136,
+    ),
+    avatar-orange-text: (
+      light: #a04900,
+      dark: #e8721c,
+    ),
+    avatar-orange-text-hover: (
+      light: #833b00,
+      dark: #f58136,
+    ),
+    avatar-orange-text-active: (
+      light: #572500,
+      dark: #f88f4f,
+    ),
+    avatar-yellow-orange-background: (
+      light: #fff2de,
+      dark: #352300,
+    ),
+    avatar-yellow-orange-background-hover: (
+      light: #fee7c2,
+      dark: #3c2800,
+    ),
+    avatar-yellow-orange-background-active: (
+      light: #ffdda6,
+      dark: #462f00,
+    ),
+    avatar-yellow-orange-background-primary: (
+      light: #f7bd51,
+      dark: #f7bd51,
+    ),
+    avatar-yellow-orange-background-navigation: (
+      light: #352300,
+      dark: #352300,
+    ),
+    avatar-yellow-orange-background-navigation-hover: (
+      light: #3c2800,
+      dark: #3c2800,
+    ),
+    avatar-yellow-orange-background-navigation-active: (
+      light: #462f00,
+      dark: #462f00,
+    ),
+    avatar-yellow-orange-border: (
+      light: #fee7c2,
+      dark: #3c2800,
+    ),
+    avatar-yellow-orange-border-hover: (
+      light: #ffdda6,
+      dark: #462f00,
+    ),
+    avatar-yellow-orange-border-active: (
+      light: #ffd38a,
+      dark: #6b4a00,
+    ),
+    avatar-yellow-orange-border-navigation: (
+      light: #3c2800,
+      dark: #3c2800,
+    ),
+    avatar-yellow-orange-border-navigation-hover: (
+      light: #462f00,
+      dark: #462f00,
+    ),
+    avatar-yellow-orange-border-navigation-active: (
+      light: #6b4a00,
+      dark: #6b4a00,
+    ),
+    avatar-yellow-orange-icon: (
+      light: #b27f00,
+      dark: #b27f00,
+    ),
+    avatar-yellow-orange-icon-hover: (
+      light: #a67600,
+      dark: #c28b00,
+    ),
+    avatar-yellow-orange-icon-active: (
+      light: #9b6e00,
+      dark: #d0960c,
+    ),
+    avatar-yellow-orange-icon-primary: (
+      light: #3c2800,
+      dark: #3c2800,
+    ),
+    avatar-yellow-orange-icon-navigation: (
+      light: #b27f00,
+      dark: #b27f00,
+    ),
+    avatar-yellow-orange-icon-navigation-hover: (
+      light: #c28b00,
+      dark: #c28b00,
+    ),
+    avatar-yellow-orange-icon-navigation-active: (
+      light: #d0960c,
+      dark: #d0960c,
+    ),
+    avatar-yellow-orange-text: (
+      light: #825b00,
+      dark: #c28b00,
+    ),
+    avatar-yellow-orange-text-hover: (
+      light: #6b4a00,
+      dark: #d0960c,
+    ),
+    avatar-yellow-orange-text-active: (
+      light: #462f00,
+      dark: #dc9e12,
+    ),
+    avatar-yellow-background: (
+      light: #faf4de,
+      dark: #2f2600,
+    ),
+    avatar-yellow-background-hover: (
+      light: #f7eab9,
+      dark: #352b00,
+    ),
+    avatar-yellow-background-active: (
+      light: #f6e193,
+      dark: #3d3200,
+    ),
+    avatar-yellow-background-primary: (
+      light: #f6d861,
+      dark: #f6d861,
+    ),
+    avatar-yellow-background-navigation: (
+      light: #2f2600,
+      dark: #2f2600,
+    ),
+    avatar-yellow-background-navigation-hover: (
+      light: #352b00,
+      dark: #352b00,
+    ),
+    avatar-yellow-background-navigation-active: (
+      light: #3d3200,
+      dark: #3d3200,
+    ),
+    avatar-yellow-border: (
+      light: #f7eab9,
+      dark: #352b00,
+    ),
+    avatar-yellow-border-hover: (
+      light: #f6e193,
+      dark: #3d3200,
+    ),
+    avatar-yellow-border-active: (
+      light: #f6d861,
+      dark: #5f4f00,
+    ),
+    avatar-yellow-border-navigation: (
+      light: #352b00,
+      dark: #352b00,
+    ),
+    avatar-yellow-border-navigation-hover: (
+      light: #3d3200,
+      dark: #3d3200,
+    ),
+    avatar-yellow-border-navigation-active: (
+      light: #5f4f00,
+      dark: #5f4f00,
+    ),
+    avatar-yellow-icon: (
+      light: #a08600,
+      dark: #a08600,
+    ),
+    avatar-yellow-icon-hover: (
+      light: #957d00,
+      dark: #ae9200,
+    ),
+    avatar-yellow-icon-active: (
+      light: #8b7400,
+      dark: #bd9e00,
+    ),
+    avatar-yellow-icon-primary: (
+      light: #352b00,
+      dark: #352b00,
+    ),
+    avatar-yellow-icon-navigation: (
+      light: #a08600,
+      dark: #a08600,
+    ),
+    avatar-yellow-icon-navigation-hover: (
+      light: #ae9200,
+      dark: #ae9200,
+    ),
+    avatar-yellow-icon-navigation-active: (
+      light: #bd9e00,
+      dark: #bd9e00,
+    ),
+    avatar-yellow-text: (
+      light: #746000,
+      dark: #ae9200,
+    ),
+    avatar-yellow-text-hover: (
+      light: #5f4f00,
+      dark: #bd9e00,
+    ),
+    avatar-yellow-text-active: (
+      light: #3d3200,
+      dark: #c9a800,
+    ),
+    avatar-yellow-green-background: (
+      light: #eef7e1,
+      dark: #1f2a06,
+    ),
+    avatar-yellow-green-background-hover: (
+      light: #dff0c5,
+      dark: #232f07,
+    ),
+    avatar-yellow-green-background-active: (
+      light: #d2eaa9,
+      dark: #2a380a,
+    ),
+    avatar-yellow-green-background-primary: (
+      light: #c3e684,
+      dark: #c3e684,
+    ),
+    avatar-yellow-green-background-navigation: (
+      light: #1f2a06,
+      dark: #1f2a06,
+    ),
+    avatar-yellow-green-background-navigation-hover: (
+      light: #232f07,
+      dark: #232f07,
+    ),
+    avatar-yellow-green-background-navigation-active: (
+      light: #2a380a,
+      dark: #2a380a,
+    ),
+    avatar-yellow-green-border: (
+      light: #dff0c5,
+      dark: #232f07,
+    ),
+    avatar-yellow-green-border-hover: (
+      light: #d2eaa9,
+      dark: #2a380a,
+    ),
+    avatar-yellow-green-border-active: (
+      light: #c3e684,
+      dark: #435716,
+    ),
+    avatar-yellow-green-border-navigation: (
+      light: #232f07,
+      dark: #232f07,
+    ),
+    avatar-yellow-green-border-navigation-hover: (
+      light: #2a380a,
+      dark: #2a380a,
+    ),
+    avatar-yellow-green-border-navigation-active: (
+      light: #435716,
+      dark: #435716,
+    ),
+    avatar-yellow-green-icon: (
+      light: #729229,
+      dark: #729229,
+    ),
+    avatar-yellow-green-icon-hover: (
+      light: #6a8824,
+      dark: #7ea02e,
+    ),
+    avatar-yellow-green-icon-active: (
+      light: #648024,
+      dark: #88ac35,
+    ),
+    avatar-yellow-green-icon-primary: (
+      light: #232f07,
+      dark: #232f07,
+    ),
+    avatar-yellow-green-icon-navigation: (
+      light: #729229,
+      dark: #729229,
+    ),
+    avatar-yellow-green-icon-navigation-hover: (
+      light: #7ea02e,
+      dark: #7ea02e,
+    ),
+    avatar-yellow-green-icon-navigation-active: (
+      light: #88ac35,
+      dark: #88ac35,
+    ),
+    avatar-yellow-green-text: (
+      light: #526a1b,
+      dark: #7ea02e,
+    ),
+    avatar-yellow-green-text-hover: (
+      light: #435716,
+      dark: #88ac35,
+    ),
+    avatar-yellow-green-text-active: (
+      light: #2a380a,
+      dark: #92b742,
+    ),
+    avatar-green-background: (
+      light: #e7f8ec,
+      dark: #062d18,
+    ),
+    avatar-green-background-hover: (
+      light: #d2f2dc,
+      dark: #06321b,
+    ),
+    avatar-green-background-active: (
+      light: #beeccc,
+      dark: #093b20,
+    ),
+    avatar-green-background-primary: (
+      light: #85d7a2,
+      dark: #85d7a2,
+    ),
+    avatar-green-background-navigation: (
+      light: #062d18,
+      dark: #062d18,
+    ),
+    avatar-green-background-navigation-hover: (
+      light: #06321b,
+      dark: #06321b,
+    ),
+    avatar-green-background-navigation-active: (
+      light: #093b20,
+      dark: #093b20,
+    ),
+    avatar-green-border: (
+      light: #d2f2dc,
+      dark: #06321b,
+    ),
+    avatar-green-border-hover: (
+      light: #beeccc,
+      dark: #093b20,
+    ),
+    avatar-green-border-active: (
+      light: #aae8be,
+      dark: #155b36,
+    ),
+    avatar-green-border-navigation: (
+      light: #06321b,
+      dark: #06321b,
+    ),
+    avatar-green-border-navigation-hover: (
+      light: #093b20,
+      dark: #093b20,
+    ),
+    avatar-green-border-navigation-active: (
+      light: #155b36,
+      dark: #155b36,
+    ),
+    avatar-green-icon: (
+      light: #299a5e,
+      dark: #299a5e,
+    ),
+    avatar-green-icon-hover: (
+      light: #1b9155,
+      dark: #3ba86b,
+    ),
+    avatar-green-icon-active: (
+      light: #248752,
+      dark: #4eb378,
+    ),
+    avatar-green-icon-primary: (
+      light: #06321b,
+      dark: #06321b,
+    ),
+    avatar-green-icon-navigation: (
+      light: #299a5e,
+      dark: #299a5e,
+    ),
+    avatar-green-icon-navigation-hover: (
+      light: #3ba86b,
+      dark: #3ba86b,
+    ),
+    avatar-green-icon-navigation-active: (
+      light: #4eb378,
+      dark: #4eb378,
+    ),
+    avatar-green-text: (
+      light: #1b7043,
+      dark: #3ba86b,
+    ),
+    avatar-green-text-hover: (
+      light: #155b36,
+      dark: #4eb378,
+    ),
+    avatar-green-text-active: (
+      light: #093b20,
+      dark: #5ebd83,
+    ),
+    avatar-blue-green-background: (
+      light: #e5f7fc,
+      dark: #002b34,
+    ),
+    avatar-blue-green-background-hover: (
+      light: #d0eff8,
+      dark: #00303a,
+    ),
+    avatar-blue-green-background-active: (
+      light: #bfe8f3,
+      dark: #003944,
+    ),
+    avatar-blue-green-background-primary: (
+      light: #4ab8d1,
+      dark: #4ab8d1,
+    ),
+    avatar-blue-green-background-navigation: (
+      light: #002b34,
+      dark: #002b34,
+    ),
+    avatar-blue-green-background-navigation-hover: (
+      light: #00303a,
+      dark: #00303a,
+    ),
+    avatar-blue-green-background-navigation-active: (
+      light: #003944,
+      dark: #003944,
+    ),
+    avatar-blue-green-border: (
+      light: #d0eff8,
+      dark: #00303a,
+    ),
+    avatar-blue-green-border-hover: (
+      light: #bfe8f3,
+      dark: #003944,
+    ),
+    avatar-blue-green-border-active: (
+      light: #a7e3f3,
+      dark: #005868,
+    ),
+    avatar-blue-green-border-navigation: (
+      light: #00303a,
+      dark: #00303a,
+    ),
+    avatar-blue-green-border-navigation-hover: (
+      light: #003944,
+      dark: #003944,
+    ),
+    avatar-blue-green-border-navigation-active: (
+      light: #005868,
+      dark: #005868,
+    ),
+    avatar-blue-green-icon: (
+      light: #0096af,
+      dark: #0096af,
+    ),
+    avatar-blue-green-icon-hover: (
+      light: #008ba2,
+      dark: #1fa1ba,
+    ),
+    avatar-blue-green-icon-active: (
+      light: #018197,
+      dark: #3cadc5,
+    ),
+    avatar-blue-green-icon-primary: (
+      light: #00303a,
+      dark: #00303a,
+    ),
+    avatar-blue-green-icon-navigation: (
+      light: #0096af,
+      dark: #0096af,
+    ),
+    avatar-blue-green-icon-navigation-hover: (
+      light: #1fa1ba,
+      dark: #1fa1ba,
+    ),
+    avatar-blue-green-icon-navigation-active: (
+      light: #3cadc5,
+      dark: #3cadc5,
+    ),
+    avatar-blue-green-text: (
+      light: #006c7f,
+      dark: #1fa1ba,
+    ),
+    avatar-blue-green-text-hover: (
+      light: #005868,
+      dark: #3cadc5,
+    ),
+    avatar-blue-green-text-active: (
+      light: #003944,
+      dark: #4ab8d1,
+    ),
+    avatar-aqua-background: (
+      light: #e1f9f5,
+      dark: #002c28,
+    ),
+    avatar-aqua-background-hover: (
+      light: #ccf2ec,
+      dark: #00312d,
+    ),
+    avatar-aqua-background-active: (
+      light: #bbebe4,
+      dark: #003a35,
+    ),
+    avatar-aqua-background-primary: (
+      light: #a1e7dd,
+      dark: #a1e7dd,
+    ),
+    avatar-aqua-background-navigation: (
+      light: #002c28,
+      dark: #002c28,
+    ),
+    avatar-aqua-background-navigation-hover: (
+      light: #00312d,
+      dark: #00312d,
+    ),
+    avatar-aqua-background-navigation-active: (
+      light: #003a35,
+      dark: #003a35,
+    ),
+    avatar-aqua-border: (
+      light: #ccf2ec,
+      dark: #00312d,
+    ),
+    avatar-aqua-border-hover: (
+      light: #bbebe4,
+      dark: #003a35,
+    ),
+    avatar-aqua-border-active: (
+      light: #a1e7dd,
+      dark: #005a52,
+    ),
+    avatar-aqua-border-navigation: (
+      light: #00312d,
+      dark: #00312d,
+    ),
+    avatar-aqua-border-navigation-hover: (
+      light: #003a35,
+      dark: #003a35,
+    ),
+    avatar-aqua-border-navigation-active: (
+      light: #005a52,
+      dark: #005a52,
+    ),
+    avatar-aqua-icon: (
+      light: #00988c,
+      dark: #00988c,
+    ),
+    avatar-aqua-icon-hover: (
+      light: #008e82,
+      dark: #24a699,
+    ),
+    avatar-aqua-icon-active: (
+      light: #00857a,
+      dark: #30b1a4,
+    ),
+    avatar-aqua-icon-primary: (
+      light: #00312d,
+      dark: #00312d,
+    ),
+    avatar-aqua-icon-navigation: (
+      light: #00988c,
+      dark: #00988c,
+    ),
+    avatar-aqua-icon-navigation-hover: (
+      light: #24a699,
+      dark: #24a699,
+    ),
+    avatar-aqua-icon-navigation-active: (
+      light: #30b1a4,
+      dark: #30b1a4,
+    ),
+    avatar-aqua-text: (
+      light: #006e65,
+      dark: #24a699,
+    ),
+    avatar-aqua-text-hover: (
+      light: #005a52,
+      dark: #30b1a4,
+    ),
+    avatar-aqua-text-active: (
+      light: #003a35,
+      dark: #3fbcaf,
+    ),
+    avatar-blue-background: (
+      light: #edf4ff,
+      dark: #112649,
+    ),
+    avatar-blue-background-hover: (
+      light: #dfebff,
+      dark: #142b51,
+    ),
+    avatar-blue-background-active: (
+      light: #d1e3ff,
+      dark: #1a335c,
+    ),
+    avatar-blue-background-primary: (
+      light: #79abff,
+      dark: #79abff,
+    ),
+    avatar-blue-background-navigation: (
+      light: #112649,
+      dark: #112649,
+    ),
+    avatar-blue-background-navigation-hover: (
+      light: #142b51,
+      dark: #142b51,
+    ),
+    avatar-blue-background-navigation-active: (
+      light: #1a335c,
+      dark: #1a335c,
+    ),
+    avatar-blue-border: (
+      light: #dfebff,
+      dark: #142b51,
+    ),
+    avatar-blue-border-hover: (
+      light: #d1e3ff,
+      dark: #1a335c,
+    ),
+    avatar-blue-border-active: (
+      light: #c5dbff,
+      dark: #2f5088,
+    ),
+    avatar-blue-border-navigation: (
+      light: #142b51,
+      dark: #142b51,
+    ),
+    avatar-blue-border-navigation-hover: (
+      light: #1a335c,
+      dark: #1a335c,
+    ),
+    avatar-blue-border-navigation-active: (
+      light: #2f5088,
+      dark: #2f5088,
+    ),
+    avatar-blue-icon: (
+      light: #58d,
+      dark: #58d,
+    ),
+    avatar-blue-icon-hover: (
+      light: #4a7dd1,
+      dark: #6194ea,
+    ),
+    avatar-blue-icon-active: (
+      light: #4876c3,
+      dark: #6b9ff6,
+    ),
+    avatar-blue-icon-primary: (
+      light: #142b51,
+      dark: #142b51,
+    ),
+    avatar-blue-icon-navigation: (
+      light: #58d,
+      dark: #58d,
+    ),
+    avatar-blue-icon-navigation-hover: (
+      light: #6194ea,
+      dark: #6194ea,
+    ),
+    avatar-blue-icon-navigation-active: (
+      light: #6b9ff6,
+      dark: #6b9ff6,
+    ),
+    avatar-blue-text: (
+      light: #3862a7,
+      dark: #6194ea,
+    ),
+    avatar-blue-text-hover: (
+      light: #2f5088,
+      dark: #6b9ff6,
+    ),
+    avatar-blue-text-active: (
+      light: #1a335c,
+      dark: #79abff,
+    ),
+    avatar-indigo-background: (
+      light: #f4f2ff,
+      dark: #291f4c,
+    ),
+    avatar-indigo-background-hover: (
+      light: #eae8ff,
+      dark: #2d2452,
+    ),
+    avatar-indigo-background-active: (
+      light: #e1deff,
+      dark: #362b62,
+    ),
+    avatar-indigo-background-primary: (
+      light: #b8acff,
+      dark: #b8acff,
+    ),
+    avatar-indigo-background-navigation: (
+      light: #291f4c,
+      dark: #291f4c,
+    ),
+    avatar-indigo-background-navigation-hover: (
+      light: #2d2452,
+      dark: #2d2452,
+    ),
+    avatar-indigo-background-navigation-active: (
+      light: #362b62,
+      dark: #362b62,
+    ),
+    avatar-indigo-border: (
+      light: #eae8ff,
+      dark: #2d2452,
+    ),
+    avatar-indigo-border-hover: (
+      light: #e1deff,
+      dark: #362b62,
+    ),
+    avatar-indigo-border-active: (
+      light: #dad5ff,
+      dark: #53448f,
+    ),
+    avatar-indigo-border-navigation: (
+      light: #2d2452,
+      dark: #2d2452,
+    ),
+    avatar-indigo-border-navigation-hover: (
+      light: #362b62,
+      dark: #362b62,
+    ),
+    avatar-indigo-border-navigation-active: (
+      light: #53448f,
+      dark: #53448f,
+    ),
+    avatar-indigo-icon: (
+      light: #8c78e3,
+      dark: #8c78e3,
+    ),
+    avatar-indigo-icon-hover: (
+      light: #836dd7,
+      dark: #9885f1,
+    ),
+    avatar-indigo-icon-active: (
+      light: #7b68c9,
+      dark: #a492fa,
+    ),
+    avatar-indigo-icon-primary: (
+      light: #2d2452,
+      dark: #2d2452,
+    ),
+    avatar-indigo-icon-navigation: (
+      light: #8c78e3,
+      dark: #8c78e3,
+    ),
+    avatar-indigo-icon-navigation-hover: (
+      light: #9885f1,
+      dark: #9885f1,
+    ),
+    avatar-indigo-icon-navigation-active: (
+      light: #a492fa,
+      dark: #a492fa,
+    ),
+    avatar-indigo-text: (
+      light: #6755ad,
+      dark: #9885f1,
+    ),
+    avatar-indigo-text-hover: (
+      light: #53448f,
+      dark: #a492fa,
+    ),
+    avatar-indigo-text-active: (
+      light: #362b62,
+      dark: #ad9eff,
+    ),
+    avatar-purple-background: (
+      light: #fcf0ff,
+      dark: #3a1941,
+    ),
+    avatar-purple-background-hover: (
+      light: #f8e3fd,
+      dark: #3f1f47,
+    ),
+    avatar-purple-background-active: (
+      light: #f7d6ff,
+      dark: #4f1f5a,
+    ),
+    avatar-purple-background-primary: (
+      light: #e39ef2,
+      dark: #e39ef2,
+    ),
+    avatar-purple-background-navigation: (
+      light: #3a1941,
+      dark: #3a1941,
+    ),
+    avatar-purple-background-navigation-hover: (
+      light: #3f1f47,
+      dark: #3f1f47,
+    ),
+    avatar-purple-background-navigation-active: (
+      light: #4f1f5a,
+      dark: #4f1f5a,
+    ),
+    avatar-purple-border: (
+      light: #f8e3fd,
+      dark: #3f1f47,
+    ),
+    avatar-purple-border-hover: (
+      light: #f7d6ff,
+      dark: #4f1f5a,
+    ),
+    avatar-purple-border-active: (
+      light: #f5ccfe,
+      dark: #723780,
+    ),
+    avatar-purple-border-navigation: (
+      light: #3f1f47,
+      dark: #3f1f47,
+    ),
+    avatar-purple-border-navigation-hover: (
+      light: #4f1f5a,
+      dark: #4f1f5a,
+    ),
+    avatar-purple-border-navigation-active: (
+      light: #723780,
+      dark: #723780,
+    ),
+    avatar-purple-icon: (
+      light: #bb68ce,
+      dark: #bb68ce,
+    ),
+    avatar-purple-icon-hover: (
+      light: #b05dc3,
+      dark: #c773da,
+    ),
+    avatar-purple-icon-active: (
+      light: #a555b7,
+      dark: #d282e4,
+    ),
+    avatar-purple-icon-primary: (
+      light: #3f1f47,
+      dark: #3f1f47,
+    ),
+    avatar-purple-icon-navigation: (
+      light: #bb68ce,
+      dark: #bb68ce,
+    ),
+    avatar-purple-icon-navigation-hover: (
+      light: #c773da,
+      dark: #c773da,
+    ),
+    avatar-purple-icon-navigation-active: (
+      light: #d282e4,
+      dark: #d282e4,
+    ),
+    avatar-purple-text: (
+      light: #8c459c,
+      dark: #c773da,
+    ),
+    avatar-purple-text-hover: (
+      light: #723780,
+      dark: #d282e4,
+    ),
+    avatar-purple-text-active: (
+      light: #4f1f5a,
+      dark: #d98eea,
+    ),
+    avatar-magenta-background: (
+      light: #ffeffb,
+      dark: #401738,
+    ),
+    avatar-magenta-background-hover: (
+      light: #fee2f7,
+      dark: #461c3e,
+    ),
+    avatar-magenta-background-active: (
+      light: #ffd5f4,
+      dark: #5a174f,
+    ),
+    avatar-magenta-background-primary: (
+      light: #faaee9,
+      dark: #faaee9,
+    ),
+    avatar-magenta-background-navigation: (
+      light: #401738,
+      dark: #401738,
+    ),
+    avatar-magenta-background-navigation-hover: (
+      light: #461c3e,
+      dark: #461c3e,
+    ),
+    avatar-magenta-background-navigation-active: (
+      light: #5a174f,
+      dark: #5a174f,
+    ),
+    avatar-magenta-border: (
+      light: #fee2f7,
+      dark: #461c3e,
+    ),
+    avatar-magenta-border-hover: (
+      light: #ffd5f4,
+      dark: #5a174f,
+    ),
+    avatar-magenta-border-active: (
+      light: #ffc9f2,
+      dark: #823073,
+    ),
+    avatar-magenta-border-navigation: (
+      light: #461c3e,
+      dark: #461c3e,
+    ),
+    avatar-magenta-border-navigation-hover: (
+      light: #5a174f,
+      dark: #5a174f,
+    ),
+    avatar-magenta-border-navigation-active: (
+      light: #823073,
+      dark: #823073,
+    ),
+    avatar-magenta-icon: (
+      light: #cf5dba,
+      dark: #cf5dba,
+    ),
+    avatar-magenta-icon-hover: (
+      light: #c352af,
+      dark: #dd6ac7,
+    ),
+    avatar-magenta-icon-active: (
+      light: #b94ca6,
+      dark: #e47acf,
+    ),
+    avatar-magenta-icon-primary: (
+      light: #461c3e,
+      dark: #461c3e,
+    ),
+    avatar-magenta-icon-navigation: (
+      light: #cf5dba,
+      dark: #cf5dba,
+    ),
+    avatar-magenta-icon-navigation-hover: (
+      light: #dd6ac7,
+      dark: #dd6ac7,
+    ),
+    avatar-magenta-icon-navigation-active: (
+      light: #e47acf,
+      dark: #e47acf,
+    ),
+    avatar-magenta-text: (
+      light: #9d3c8c,
+      dark: #dd6ac7,
+    ),
+    avatar-magenta-text-hover: (
+      light: #823073,
+      dark: #e47acf,
+    ),
+    avatar-magenta-text-active: (
+      light: #5a174f,
+      dark: #ee87d9,
+    ),
+    avatar-hot-pink-background: (
+      light: #fff0f7,
+      dark: #44152e,
+    ),
+    avatar-hot-pink-background-hover: (
+      light: #ffe3ef,
+      dark: #4a1a34,
+    ),
+    avatar-hot-pink-background-active: (
+      light: #ffd6e8,
+      dark: #630f40,
+    ),
+    avatar-hot-pink-background-primary: (
+      light: #ff95c9,
+      dark: #ff95c9,
+    ),
+    avatar-hot-pink-background-navigation: (
+      light: #44152e,
+      dark: #44152e,
+    ),
+    avatar-hot-pink-background-navigation-hover: (
+      light: #4a1a34,
+      dark: #4a1a34,
+    ),
+    avatar-hot-pink-background-navigation-active: (
+      light: #630f40,
+      dark: #630f40,
+    ),
+    avatar-hot-pink-border: (
+      light: #ffe3ef,
+      dark: #4a1a34,
+    ),
+    avatar-hot-pink-border-hover: (
+      light: #ffd6e8,
+      dark: #630f40,
+    ),
+    avatar-hot-pink-border-active: (
+      light: #ffcbe2,
+      dark: #8e2660,
+    ),
+    avatar-hot-pink-border-navigation: (
+      light: #4a1a34,
+      dark: #4a1a34,
+    ),
+    avatar-hot-pink-border-navigation-hover: (
+      light: #630f40,
+      dark: #630f40,
+    ),
+    avatar-hot-pink-border-navigation-active: (
+      light: #8e2660,
+      dark: #8e2660,
+    ),
+    avatar-hot-pink-icon: (
+      light: #dc589e,
+      dark: #dc589e,
+    ),
+    avatar-hot-pink-icon-hover: (
+      light: #d14e95,
+      dark: #ea65aa,
+    ),
+    avatar-hot-pink-icon-active: (
+      light: #c7458b,
+      dark: #f076b5,
+    ),
+    avatar-hot-pink-icon-primary: (
+      light: #4a1a34,
+      dark: #4a1a34,
+    ),
+    avatar-hot-pink-icon-navigation: (
+      light: #dc589e,
+      dark: #dc589e,
+    ),
+    avatar-hot-pink-icon-navigation-hover: (
+      light: #ea65aa,
+      dark: #ea65aa,
+    ),
+    avatar-hot-pink-icon-navigation-active: (
+      light: #f076b5,
+      dark: #f076b5,
+    ),
+    avatar-hot-pink-text: (
+      light: #aa3576,
+      dark: #ea65aa,
+    ),
+    avatar-hot-pink-text-hover: (
+      light: #8e2660,
+      dark: #f076b5,
+    ),
+    avatar-hot-pink-text-active: (
+      light: #630f40,
+      dark: #fb83bf,
+    ),
+    avatar-pink-background: (
+      light: #fff0f3,
+      dark: #471423,
+    ),
+    avatar-pink-background-hover: (
+      light: #ffe3e8,
+      dark: #4e1929,
+    ),
+    avatar-pink-background-active: (
+      light: #ffd7df,
+      dark: #6c002f,
+    ),
+    avatar-pink-background-primary: (
+      light: #ffafc1,
+      dark: #ffafc1,
+    ),
+    avatar-pink-background-navigation: (
+      light: #471423,
+      dark: #471423,
+    ),
+    avatar-pink-background-navigation-hover: (
+      light: #4e1929,
+      dark: #4e1929,
+    ),
+    avatar-pink-background-navigation-active: (
+      light: #6c002f,
+      dark: #6c002f,
+    ),
+    avatar-pink-border: (
+      light: #ffe3e8,
+      dark: #4e1929,
+    ),
+    avatar-pink-border-hover: (
+      light: #ffd7df,
+      dark: #6c002f,
+    ),
+    avatar-pink-border-active: (
+      light: #ffcdd7,
+      dark: #9c154a,
+    ),
+    avatar-pink-border-navigation: (
+      light: #4e1929,
+      dark: #4e1929,
+    ),
+    avatar-pink-border-navigation-hover: (
+      light: #6c002f,
+      dark: #6c002f,
+    ),
+    avatar-pink-border-navigation-active: (
+      light: #9c154a,
+      dark: #9c154a,
+    ),
+    avatar-pink-icon: (
+      light: #e85080,
+      dark: #e85080,
+    ),
+    avatar-pink-icon-hover: (
+      light: #dd4677,
+      dark: #f65d8c,
+    ),
+    avatar-pink-icon-active: (
+      light: #d33b6e,
+      dark: #fe7199,
+    ),
+    avatar-pink-icon-primary: (
+      light: #4e1929,
+      dark: #4e1929,
+    ),
+    avatar-pink-icon-navigation: (
+      light: #e85080,
+      dark: #e85080,
+    ),
+    avatar-pink-icon-navigation-hover: (
+      light: #f65d8c,
+      dark: #f65d8c,
+    ),
+    avatar-pink-icon-navigation-active: (
+      light: #fe7199,
+      dark: #fe7199,
+    ),
+    avatar-pink-text: (
+      light: #b6285b,
+      dark: #f65d8c,
+    ),
+    avatar-pink-text-hover: (
+      light: #9c154a,
+      dark: #fe7199,
+    ),
+    avatar-pink-text-active: (
+      light: #6c002f,
+      dark: #ff82a2,
+    ),
+    avatar-cool-gray-background: (
+      light: #f3f3f3,
+      dark: #262626,
+    ),
+    avatar-cool-gray-background-hover: (
+      light: #eaeaea,
+      dark: #2b2b2b,
+    ),
+    avatar-cool-gray-background-active: (
+      light: #e1e1e1,
+      dark: #333,
+    ),
+    avatar-cool-gray-background-primary: (
+      light: #aaa,
+      dark: #aaa,
+    ),
+    avatar-cool-gray-background-navigation: (
+      light: #262626,
+      dark: #262626,
+    ),
+    avatar-cool-gray-background-navigation-hover: (
+      light: #2b2b2b,
+      dark: #2b2b2b,
+    ),
+    avatar-cool-gray-background-navigation-active: (
+      light: #333,
+      dark: #333,
+    ),
+    avatar-cool-gray-border: (
+      light: #eaeaea,
+      dark: #2b2b2b,
+    ),
+    avatar-cool-gray-border-hover: (
+      light: #e1e1e1,
+      dark: #333,
+    ),
+    avatar-cool-gray-border-active: (
+      light: #d9d9d9,
+      dark: #505050,
+    ),
+    avatar-cool-gray-border-navigation: (
+      light: #2b2b2b,
+      dark: #2b2b2b,
+    ),
+    avatar-cool-gray-border-navigation-hover: (
+      light: #333,
+      dark: #333,
+    ),
+    avatar-cool-gray-border-navigation-active: (
+      light: #505050,
+      dark: #505050,
+    ),
+    avatar-cool-gray-icon: (
+      light: #878787,
+      dark: #878787,
+    ),
+    avatar-cool-gray-icon-hover: (
+      light: #7f7f7f,
+      dark: #949494,
+    ),
+    avatar-cool-gray-icon-active: (
+      light: #767676,
+      dark: #a0a0a0,
+    ),
+    avatar-cool-gray-icon-primary: (
+      light: #2b2b2b,
+      dark: #2b2b2b,
+    ),
+    avatar-cool-gray-icon-navigation: (
+      light: #878787,
+      dark: #878787,
+    ),
+    avatar-cool-gray-icon-navigation-hover: (
+      light: #949494,
+      dark: #949494,
+    ),
+    avatar-cool-gray-icon-navigation-active: (
+      light: #a0a0a0,
+      dark: #a0a0a0,
+    ),
+    avatar-cool-gray-text: (
+      light: #636363,
+      dark: #949494,
+    ),
+    avatar-cool-gray-text-hover: (
+      light: #505050,
+      dark: #a0a0a0,
+    ),
+    avatar-cool-gray-text-active: (
+      light: #333,
+      dark: #aaa,
+    ),
+    avatar-tertiary-background: (
+      light: #e8e9ea,
+      dark: #2a2c2e,
+    ),
+    avatar-tertiary-background-hover: (
+      light: #e0e1e3,
+      dark: #313436,
+    ),
+    avatar-tertiary-background-active: (
+      light: #d2d4d6,
+      dark: #404244,
+    ),
+    avatar-tertiary-background-navigation: (
+      light: #2a2c2e,
+      dark: #2a2c2e,
+    ),
+    avatar-tertiary-background-navigation-hover: (
+      light: #313436,
+      dark: #313436,
+    ),
+    avatar-tertiary-background-navigation-active: (
+      light: #404244,
+      dark: #404244,
+    ),
+    avatar-tertiary-border: (
+      light: #e0e1e3,
+      dark: #404244,
+    ),
+    avatar-tertiary-border-hover: (
+      light: #d2d4d6,
+      dark: #4f5052,
+    ),
+    avatar-tertiary-border-active: (
+      light: #c4c6c8,
+      dark: #626364,
+    ),
+    avatar-tertiary-border-navigation: (
+      light: #404244,
+      dark: #404244,
+    ),
+    avatar-tertiary-border-navigation-hover: (
+      light: #4f5052,
+      dark: #4f5052,
+    ),
+    avatar-tertiary-border-navigation-active: (
+      light: #626364,
+      dark: #626364,
+    ),
+    avatar-tertiary-icon: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    avatar-tertiary-icon-hover: (
+      light: #626364,
+      dark: #a9abad,
+    ),
+    avatar-tertiary-icon-active: (
+      light: #4f5052,
+      dark: #b4b6b8,
+    ),
+    avatar-tertiary-icon-navigation: (
+      light: #9ea0a2,
+      dark: #9ea0a2,
+    ),
+    avatar-tertiary-icon-navigation-hover: (
+      light: #a9abad,
+      dark: #a9abad,
+    ),
+    avatar-tertiary-icon-navigation-active: (
+      light: #b4b6b8,
+      dark: #b4b6b8,
+    ),
+  ),
+  grayNav: (
+    avatar-none-background-navigation: (
+      light: #f8f8f8,
+      dark: #1e1e1e,
+    ),
+    avatar-none-background-navigation-hover: (
+      light: #f3f3f3,
+      dark: #262626,
+    ),
+    avatar-none-background-navigation-active: (
+      light: #eaeaea,
+      dark: #2b2b2b,
+    ),
+
+    avatar-none-border-navigation: (
+      light: #f3f3f3,
+      dark: #262626,
+    ),
+    avatar-none-border-navigation-hover: (
+      light: #eaeaea,
+      dark: #2b2b2b,
+    ),
+    avatar-none-border-navigation-active: (
+      light: #e1e1e1,
+      dark: #333,
+    ),
+
+    avatar-none-icon-navigation: (
+      light: #878787,
+      dark: #878787,
+    ),
+    avatar-none-icon-navigation-hover: (
+      light: #7f7f7f,
+      dark: #949494,
+    ),
+    avatar-none-icon-navigation-active: (
+      light: #767676,
+      dark: #a0a0a0,
+    ),
+
+    avatar-red-background-navigation: (
+      light: #fff0f0,
+      dark: #491418,
+    ),
+    avatar-red-background-navigation-hover: (
+      light: #ffe4e3,
+      dark: #4f1a1d,
+    ),
+    avatar-red-background-navigation-active: (
+      light: #ffd8d7,
+      dark: #6e0018,
+    ),
+
+    avatar-red-border-navigation: (
+      light: #ffe4e3,
+      dark: #4f1a1d,
+    ),
+    avatar-red-border-navigation-hover: (
+      light: #ffd8d7,
+      dark: #6e0018,
+    ),
+    avatar-red-border-navigation-active: (
+      light: #ffcccb,
+      dark: #9c182c,
+    ),
+
+    avatar-red-icon-navigation: (
+      light: #ec515d,
+      dark: #ec515d,
+    ),
+    avatar-red-icon-navigation-hover: (
+      light: #e04553,
+      dark: #fb5f69,
+    ),
+    avatar-red-icon-navigation-active: (
+      light: #d73c4c,
+      dark: #fd767b,
+    ),
+
+    avatar-orange-background-navigation: (
+      light: #fff1ea,
+      dark: #431a00,
+    ),
+    avatar-orange-background-navigation-hover: (
+      light: #ffe5d8,
+      dark: #4b1f00,
+    ),
+    avatar-orange-background-navigation-active: (
+      light: #ffdac7,
+      dark: #572500,
+    ),
+
+    avatar-orange-border-navigation: (
+      light: #ffe5d8,
+      dark: #4b1f00,
+    ),
+    avatar-orange-border-navigation-hover: (
+      light: #ffdac7,
+      dark: #572500,
+    ),
+    avatar-orange-border-navigation-active: (
+      light: #ffcfb5,
+      dark: #833b00,
+    ),
+
+    avatar-orange-icon-navigation: (
+      light: #dc6700,
+      dark: #dc6700,
+    ),
+    avatar-orange-icon-navigation-hover: (
+      light: #cd5f00,
+      dark: #e8721c,
+    ),
+    avatar-orange-icon-navigation-active: (
+      light: #bf5900,
+      dark: #f58136,
+    ),
+
+    avatar-yellow-orange-background-navigation: (
+      light: #fff2de,
+      dark: #352300,
+    ),
+    avatar-yellow-orange-background-navigation-hover: (
+      light: #fee7c2,
+      dark: #3c2800,
+    ),
+    avatar-yellow-orange-background-navigation-active: (
+      light: #ffdda6,
+      dark: #462f00,
+    ),
+
+    avatar-yellow-orange-border-navigation: (
+      light: #fee7c2,
+      dark: #3c2800,
+    ),
+    avatar-yellow-orange-border-navigation-hover: (
+      light: #ffdda6,
+      dark: #462f00,
+    ),
+    avatar-yellow-orange-border-navigation-active: (
+      light: #ffd38a,
+      dark: #6b4a00,
+    ),
+
+    avatar-yellow-orange-icon-navigation: (
+      light: #b27f00,
+      dark: #b27f00,
+    ),
+    avatar-yellow-orange-icon-navigation-hover: (
+      light: #a67600,
+      dark: #c28b00,
+    ),
+    avatar-yellow-orange-icon-navigation-active: (
+      light: #9b6e00,
+      dark: #d0960c,
+    ),
+
+    avatar-yellow-background-navigation: (
+      light: #faf4de,
+      dark: #2f2600,
+    ),
+    avatar-yellow-background-navigation-hover: (
+      light: #f7eab9,
+      dark: #352b00,
+    ),
+    avatar-yellow-background-navigation-active: (
+      light: #f6e193,
+      dark: #3d3200,
+    ),
+
+    avatar-yellow-border-navigation: (
+      light: #f7eab9,
+      dark: #352b00,
+    ),
+    avatar-yellow-border-navigation-hover: (
+      light: #f6e193,
+      dark: #3d3200,
+    ),
+    avatar-yellow-border-navigation-active: (
+      light: #f6d861,
+      dark: #5f4f00,
+    ),
+
+    avatar-yellow-icon-navigation: (
+      light: #a08600,
+      dark: #a08600,
+    ),
+    avatar-yellow-icon-navigation-hover: (
+      light: #957d00,
+      dark: #ae9200,
+    ),
+    avatar-yellow-icon-navigation-active: (
+      light: #8b7400,
+      dark: #bd9e00,
+    ),
+
+    avatar-yellow-green-background-navigation: (
+      light: #eef7e1,
+      dark: #1f2a06,
+    ),
+    avatar-yellow-green-background-navigation-hover: (
+      light: #dff0c5,
+      dark: #232f07,
+    ),
+    avatar-yellow-green-background-navigation-active: (
+      light: #d2eaa9,
+      dark: #2a380a,
+    ),
+
+    avatar-yellow-green-border-navigation: (
+      light: #dff0c5,
+      dark: #232f07,
+    ),
+    avatar-yellow-green-border-navigation-hover: (
+      light: #d2eaa9,
+      dark: #2a380a,
+    ),
+    avatar-yellow-green-border-navigation-active: (
+      light: #c3e684,
+      dark: #435716,
+    ),
+
+    avatar-yellow-green-icon-navigation: (
+      light: #729229,
+      dark: #729229,
+    ),
+    avatar-yellow-green-icon-navigation-hover: (
+      light: #6a8824,
+      dark: #7ea02e,
+    ),
+    avatar-yellow-green-icon-navigation-active: (
+      light: #648024,
+      dark: #88ac35,
+    ),
+
+    avatar-green-background-navigation: (
+      light: #e7f8ec,
+      dark: #062d18,
+    ),
+    avatar-green-background-navigation-hover: (
+      light: #d2f2dc,
+      dark: #06321b,
+    ),
+    avatar-green-background-navigation-active: (
+      light: #beeccc,
+      dark: #093b20,
+    ),
+
+    avatar-green-border-navigation: (
+      light: #d2f2dc,
+      dark: #06321b,
+    ),
+    avatar-green-border-navigation-hover: (
+      light: #beeccc,
+      dark: #093b20,
+    ),
+    avatar-green-border-navigation-active: (
+      light: #aae8be,
+      dark: #155b36,
+    ),
+
+    avatar-green-icon-navigation: (
+      light: #299a5e,
+      dark: #299a5e,
+    ),
+    avatar-green-icon-navigation-hover: (
+      light: #1b9155,
+      dark: #3ba86b,
+    ),
+    avatar-green-icon-navigation-active: (
+      light: #248752,
+      dark: #4eb378,
+    ),
+
+    avatar-blue-green-background-navigation: (
+      light: #e5f7fc,
+      dark: #002b34,
+    ),
+    avatar-blue-green-background-navigation-hover: (
+      light: #d0eff8,
+      dark: #00303a,
+    ),
+    avatar-blue-green-background-navigation-active: (
+      light: #bfe8f3,
+      dark: #003944,
+    ),
+
+    avatar-blue-green-border-navigation: (
+      light: #d0eff8,
+      dark: #00303a,
+    ),
+    avatar-blue-green-border-navigation-hover: (
+      light: #bfe8f3,
+      dark: #003944,
+    ),
+    avatar-blue-green-border-navigation-active: (
+      light: #a7e3f3,
+      dark: #005868,
+    ),
+
+    avatar-blue-green-icon-navigation: (
+      light: #0096af,
+      dark: #0096af,
+    ),
+    avatar-blue-green-icon-navigation-hover: (
+      light: #008ba2,
+      dark: #1fa1ba,
+    ),
+    avatar-blue-green-icon-navigation-active: (
+      light: #018197,
+      dark: #3cadc5,
+    ),
+
+    avatar-aqua-background-navigation: (
+      light: #e1f9f5,
+      dark: #002c28,
+    ),
+    avatar-aqua-background-navigation-hover: (
+      light: #ccf2ec,
+      dark: #00312d,
+    ),
+    avatar-aqua-background-navigation-active: (
+      light: #bbebe4,
+      dark: #003a35,
+    ),
+
+    avatar-aqua-border-navigation: (
+      light: #ccf2ec,
+      dark: #00312d,
+    ),
+    avatar-aqua-border-navigation-hover: (
+      light: #bbebe4,
+      dark: #003a35,
+    ),
+    avatar-aqua-border-navigation-active: (
+      light: #a1e7dd,
+      dark: #005a52,
+    ),
+
+    avatar-aqua-icon-navigation: (
+      light: #00988c,
+      dark: #00988c,
+    ),
+    avatar-aqua-icon-navigation-hover: (
+      light: #008e82,
+      dark: #24a699,
+    ),
+    avatar-aqua-icon-navigation-active: (
+      light: #00857a,
+      dark: #30b1a4,
+    ),
+
+    avatar-blue-background-navigation: (
+      light: #edf4ff,
+      dark: #112649,
+    ),
+    avatar-blue-background-navigation-hover: (
+      light: #dfebff,
+      dark: #142b51,
+    ),
+    avatar-blue-background-navigation-active: (
+      light: #d1e3ff,
+      dark: #1a335c,
+    ),
+
+    avatar-blue-border-navigation: (
+      light: #dfebff,
+      dark: #142b51,
+    ),
+    avatar-blue-border-navigation-hover: (
+      light: #d1e3ff,
+      dark: #1a335c,
+    ),
+    avatar-blue-border-navigation-active: (
+      light: #c5dbff,
+      dark: #2f5088,
+    ),
+
+    avatar-blue-icon-navigation: (
+      light: #58d,
+      dark: #58d,
+    ),
+    avatar-blue-icon-navigation-hover: (
+      light: #4a7dd1,
+      dark: #6194ea,
+    ),
+    avatar-blue-icon-navigation-active: (
+      light: #4876c3,
+      dark: #6b9ff6,
+    ),
+
+    avatar-indigo-background-navigation: (
+      light: #f4f2ff,
+      dark: #291f4c,
+    ),
+    avatar-indigo-background-navigation-hover: (
+      light: #eae8ff,
+      dark: #2d2452,
+    ),
+    avatar-indigo-background-navigation-active: (
+      light: #e1deff,
+      dark: #362b62,
+    ),
+
+    avatar-indigo-border-navigation: (
+      light: #eae8ff,
+      dark: #2d2452,
+    ),
+    avatar-indigo-border-navigation-hover: (
+      light: #e1deff,
+      dark: #362b62,
+    ),
+    avatar-indigo-border-navigation-active: (
+      light: #dad5ff,
+      dark: #53448f,
+    ),
+
+    avatar-indigo-icon-navigation: (
+      light: #8c78e3,
+      dark: #8c78e3,
+    ),
+    avatar-indigo-icon-navigation-hover: (
+      light: #836dd7,
+      dark: #9885f1,
+    ),
+    avatar-indigo-icon-navigation-active: (
+      light: #7b68c9,
+      dark: #a492fa,
+    ),
+
+    avatar-purple-background-navigation: (
+      light: #fcf0ff,
+      dark: #3a1941,
+    ),
+    avatar-purple-background-navigation-hover: (
+      light: #f8e3fd,
+      dark: #3f1f47,
+    ),
+    avatar-purple-background-navigation-active: (
+      light: #f7d6ff,
+      dark: #4f1f5a,
+    ),
+
+    avatar-purple-border-navigation: (
+      light: #f8e3fd,
+      dark: #3f1f47,
+    ),
+    avatar-purple-border-navigation-hover: (
+      light: #f7d6ff,
+      dark: #4f1f5a,
+    ),
+    avatar-purple-border-navigation-active: (
+      light: #f5ccfe,
+      dark: #723780,
+    ),
+
+    avatar-purple-icon-navigation: (
+      light: #bb68ce,
+      dark: #bb68ce,
+    ),
+    avatar-purple-icon-navigation-hover: (
+      light: #b05dc3,
+      dark: #c773da,
+    ),
+    avatar-purple-icon-navigation-active: (
+      light: #a555b7,
+      dark: #d282e4,
+    ),
+
+    avatar-magenta-background-navigation: (
+      light: #ffeffb,
+      dark: #401738,
+    ),
+    avatar-magenta-background-navigation-hover: (
+      light: #fee2f7,
+      dark: #461c3e,
+    ),
+    avatar-magenta-background-navigation-active: (
+      light: #ffd5f4,
+      dark: #5a174f,
+    ),
+
+    avatar-magenta-border-navigation: (
+      light: #fee2f7,
+      dark: #461c3e,
+    ),
+    avatar-magenta-border-navigation-hover: (
+      light: #ffd5f4,
+      dark: #5a174f,
+    ),
+    avatar-magenta-border-navigation-active: (
+      light: #ffc9f2,
+      dark: #823073,
+    ),
+
+    avatar-magenta-icon-navigation: (
+      light: #cf5dba,
+      dark: #cf5dba,
+    ),
+    avatar-magenta-icon-navigation-hover: (
+      light: #c352af,
+      dark: #dd6ac7,
+    ),
+    avatar-magenta-icon-navigation-active: (
+      light: #b94ca6,
+      dark: #e47acf,
+    ),
+
+    avatar-hot-pink-background-navigation: (
+      light: #fff0f7,
+      dark: #44152e,
+    ),
+    avatar-hot-pink-background-navigation-hover: (
+      light: #ffe3ef,
+      dark: #4a1a34,
+    ),
+    avatar-hot-pink-background-navigation-active: (
+      light: #ffd6e8,
+      dark: #630f40,
+    ),
+
+    avatar-hot-pink-border-navigation: (
+      light: #ffe3ef,
+      dark: #4a1a34,
+    ),
+    avatar-hot-pink-border-navigation-hover: (
+      light: #ffd6e8,
+      dark: #630f40,
+    ),
+    avatar-hot-pink-border-navigation-active: (
+      light: #ffcbe2,
+      dark: #8e2660,
+    ),
+
+    avatar-hot-pink-icon-navigation: (
+      light: #dc589e,
+      dark: #dc589e,
+    ),
+    avatar-hot-pink-icon-navigation-hover: (
+      light: #d14e95,
+      dark: #ea65aa,
+    ),
+    avatar-hot-pink-icon-navigation-active: (
+      light: #c7458b,
+      dark: #f076b5,
+    ),
+
+    avatar-pink-background-navigation: (
+      light: #fff0f3,
+      dark: #471423,
+    ),
+    avatar-pink-background-navigation-hover: (
+      light: #ffe3e8,
+      dark: #4e1929,
+    ),
+    avatar-pink-background-navigation-active: (
+      light: #ffd7df,
+      dark: #6c002f,
+    ),
+
+    avatar-pink-border-navigation: (
+      light: #ffe3e8,
+      dark: #4e1929,
+    ),
+    avatar-pink-border-navigation-hover: (
+      light: #ffd7df,
+      dark: #6c002f,
+    ),
+    avatar-pink-border-navigation-active: (
+      light: #ffcdd7,
+      dark: #9c154a,
+    ),
+
+    avatar-pink-icon-navigation: (
+      light: #e85080,
+      dark: #e85080,
+    ),
+    avatar-pink-icon-navigation-hover: (
+      light: #dd4677,
+      dark: #f65d8c,
+    ),
+    avatar-pink-icon-navigation-active: (
+      light: #d33b6e,
+      dark: #fe7199,
+    ),
+
+    avatar-cool-gray-background-navigation: (
+      light: #f3f3f3,
+      dark: #262626,
+    ),
+    avatar-cool-gray-background-navigation-hover: (
+      light: #eaeaea,
+      dark: #2b2b2b,
+    ),
+    avatar-cool-gray-background-navigation-active: (
+      light: #e1e1e1,
+      dark: #333,
+    ),
+
+    avatar-cool-gray-border-navigation: (
+      light: #eaeaea,
+      dark: #2b2b2b,
+    ),
+    avatar-cool-gray-border-navigation-hover: (
+      light: #e1e1e1,
+      dark: #333,
+    ),
+    avatar-cool-gray-border-navigation-active: (
+      light: #d9d9d9,
+      dark: #505050,
+    ),
+
+    avatar-cool-gray-icon-navigation: (
+      light: #878787,
+      dark: #878787,
+    ),
+    avatar-cool-gray-icon-navigation-hover: (
+      light: #7f7f7f,
+      dark: #949494,
+    ),
+    avatar-cool-gray-icon-navigation-active: (
+      light: #767676,
+      dark: #a0a0a0,
+    ),
+
+    avatar-tertiary-background-navigation: (
+      light: #e8e9ea,
+      dark: #2a2c2e,
+    ),
+    avatar-tertiary-background-navigation-hover: (
+      light: #e0e1e3,
+      dark: #313436,
+    ),
+    avatar-tertiary-background-navigation-active: (
+      light: #d2d4d6,
+      dark: #404244,
+    ),
+
+    avatar-tertiary-border-navigation: (
+      light: #e0e1e3,
+      dark: #404244,
+    ),
+    avatar-tertiary-border-navigation-hover: (
+      light: #d2d4d6,
+      dark: #4f5052,
+    ),
+    avatar-tertiary-border-navigation-active: (
+      light: #c4c6c8,
+      dark: #626364,
+    ),
+
+    avatar-tertiary-icon-navigation: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    avatar-tertiary-icon-navigation-hover: (
+      light: #626364,
+      dark: #a9abad,
+    ),
+    avatar-tertiary-icon-navigation-active: (
+      light: #4f5052,
+      dark: #b4b6b8,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$avatar-none-background: ColorTokenHelpers.defineColorToken($tokens, avatar-none-background);
+$avatar-none-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-none-background-hover
+);
+$avatar-none-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-none-background-active
+);
+$avatar-none-background-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-none-background-primary
+);
+$avatar-none-background-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-none-background-navigation
+);
+$avatar-none-background-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-none-background-navigation-hover
+);
+$avatar-none-background-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-none-background-navigation-active
+);
+$avatar-none-border: ColorTokenHelpers.defineColorToken($tokens, avatar-none-border);
+$avatar-none-border-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-none-border-hover);
+$avatar-none-border-active: ColorTokenHelpers.defineColorToken($tokens, avatar-none-border-active);
+$avatar-none-border-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-none-border-navigation
+);
+$avatar-none-border-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-none-border-navigation-hover
+);
+$avatar-none-border-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-none-border-navigation-active
+);
+$avatar-none-icon: ColorTokenHelpers.defineColorToken($tokens, avatar-none-icon);
+$avatar-none-icon-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-none-icon-hover);
+$avatar-none-icon-active: ColorTokenHelpers.defineColorToken($tokens, avatar-none-icon-active);
+$avatar-none-icon-primary: ColorTokenHelpers.defineColorToken($tokens, avatar-none-icon-primary);
+$avatar-none-icon-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-none-icon-navigation
+);
+$avatar-none-icon-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-none-icon-navigation-hover
+);
+$avatar-none-icon-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-none-icon-navigation-active
+);
+$avatar-none-text: ColorTokenHelpers.defineColorToken($tokens, avatar-none-text);
+$avatar-none-text-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-none-text-hover);
+$avatar-none-text-active: ColorTokenHelpers.defineColorToken($tokens, avatar-none-text-active);
+$avatar-red-background: ColorTokenHelpers.defineColorToken($tokens, avatar-red-background);
+$avatar-red-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-red-background-hover
+);
+$avatar-red-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-red-background-active
+);
+$avatar-red-background-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-red-background-primary
+);
+$avatar-red-background-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-red-background-navigation
+);
+$avatar-red-background-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-red-background-navigation-hover
+);
+$avatar-red-background-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-red-background-navigation-active
+);
+$avatar-red-border: ColorTokenHelpers.defineColorToken($tokens, avatar-red-border);
+$avatar-red-border-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-red-border-hover);
+$avatar-red-border-active: ColorTokenHelpers.defineColorToken($tokens, avatar-red-border-active);
+$avatar-red-border-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-red-border-navigation
+);
+$avatar-red-border-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-red-border-navigation-hover
+);
+$avatar-red-border-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-red-border-navigation-active
+);
+$avatar-red-icon: ColorTokenHelpers.defineColorToken($tokens, avatar-red-icon);
+$avatar-red-icon-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-red-icon-hover);
+$avatar-red-icon-active: ColorTokenHelpers.defineColorToken($tokens, avatar-red-icon-active);
+$avatar-red-icon-primary: ColorTokenHelpers.defineColorToken($tokens, avatar-red-icon-primary);
+$avatar-red-icon-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-red-icon-navigation
+);
+$avatar-red-icon-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-red-icon-navigation-hover
+);
+$avatar-red-icon-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-red-icon-navigation-active
+);
+$avatar-red-text: ColorTokenHelpers.defineColorToken($tokens, avatar-red-text);
+$avatar-red-text-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-red-text-hover);
+$avatar-red-text-active: ColorTokenHelpers.defineColorToken($tokens, avatar-red-text-active);
+$avatar-orange-background: ColorTokenHelpers.defineColorToken($tokens, avatar-orange-background);
+$avatar-orange-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-orange-background-hover
+);
+$avatar-orange-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-orange-background-active
+);
+$avatar-orange-background-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-orange-background-primary
+);
+$avatar-orange-background-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-orange-background-navigation
+);
+$avatar-orange-background-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-orange-background-navigation-hover
+);
+$avatar-orange-background-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-orange-background-navigation-active
+);
+$avatar-orange-border: ColorTokenHelpers.defineColorToken($tokens, avatar-orange-border);
+$avatar-orange-border-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-orange-border-hover
+);
+$avatar-orange-border-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-orange-border-active
+);
+$avatar-orange-border-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-orange-border-navigation
+);
+$avatar-orange-border-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-orange-border-navigation-hover
+);
+$avatar-orange-border-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-orange-border-navigation-active
+);
+$avatar-orange-icon: ColorTokenHelpers.defineColorToken($tokens, avatar-orange-icon);
+$avatar-orange-icon-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-orange-icon-hover);
+$avatar-orange-icon-active: ColorTokenHelpers.defineColorToken($tokens, avatar-orange-icon-active);
+$avatar-orange-icon-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-orange-icon-primary
+);
+$avatar-orange-icon-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-orange-icon-navigation
+);
+$avatar-orange-icon-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-orange-icon-navigation-hover
+);
+$avatar-orange-icon-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-orange-icon-navigation-active
+);
+$avatar-orange-text: ColorTokenHelpers.defineColorToken($tokens, avatar-orange-text);
+$avatar-orange-text-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-orange-text-hover);
+$avatar-orange-text-active: ColorTokenHelpers.defineColorToken($tokens, avatar-orange-text-active);
+$avatar-yellow-orange-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-background
+);
+$avatar-yellow-orange-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-background-hover
+);
+$avatar-yellow-orange-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-background-active
+);
+$avatar-yellow-orange-background-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-background-primary
+);
+$avatar-yellow-orange-background-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-background-navigation
+);
+$avatar-yellow-orange-background-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-background-navigation-hover
+);
+$avatar-yellow-orange-background-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-background-navigation-active
+);
+$avatar-yellow-orange-border: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-border
+);
+$avatar-yellow-orange-border-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-border-hover
+);
+$avatar-yellow-orange-border-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-border-active
+);
+$avatar-yellow-orange-border-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-border-navigation
+);
+$avatar-yellow-orange-border-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-border-navigation-hover
+);
+$avatar-yellow-orange-border-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-border-navigation-active
+);
+$avatar-yellow-orange-icon: ColorTokenHelpers.defineColorToken($tokens, avatar-yellow-orange-icon);
+$avatar-yellow-orange-icon-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-icon-hover
+);
+$avatar-yellow-orange-icon-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-icon-active
+);
+$avatar-yellow-orange-icon-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-icon-primary
+);
+$avatar-yellow-orange-icon-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-icon-navigation
+);
+$avatar-yellow-orange-icon-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-icon-navigation-hover
+);
+$avatar-yellow-orange-icon-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-icon-navigation-active
+);
+$avatar-yellow-orange-text: ColorTokenHelpers.defineColorToken($tokens, avatar-yellow-orange-text);
+$avatar-yellow-orange-text-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-text-hover
+);
+$avatar-yellow-orange-text-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-orange-text-active
+);
+$avatar-yellow-background: ColorTokenHelpers.defineColorToken($tokens, avatar-yellow-background);
+$avatar-yellow-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-background-hover
+);
+$avatar-yellow-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-background-active
+);
+$avatar-yellow-background-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-background-primary
+);
+$avatar-yellow-background-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-background-navigation
+);
+$avatar-yellow-background-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-background-navigation-hover
+);
+$avatar-yellow-background-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-background-navigation-active
+);
+$avatar-yellow-border: ColorTokenHelpers.defineColorToken($tokens, avatar-yellow-border);
+$avatar-yellow-border-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-border-hover
+);
+$avatar-yellow-border-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-border-active
+);
+$avatar-yellow-border-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-border-navigation
+);
+$avatar-yellow-border-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-border-navigation-hover
+);
+$avatar-yellow-border-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-border-navigation-active
+);
+$avatar-yellow-icon: ColorTokenHelpers.defineColorToken($tokens, avatar-yellow-icon);
+$avatar-yellow-icon-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-yellow-icon-hover);
+$avatar-yellow-icon-active: ColorTokenHelpers.defineColorToken($tokens, avatar-yellow-icon-active);
+$avatar-yellow-icon-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-icon-primary
+);
+$avatar-yellow-icon-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-icon-navigation
+);
+$avatar-yellow-icon-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-icon-navigation-hover
+);
+$avatar-yellow-icon-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-icon-navigation-active
+);
+$avatar-yellow-text: ColorTokenHelpers.defineColorToken($tokens, avatar-yellow-text);
+$avatar-yellow-text-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-yellow-text-hover);
+$avatar-yellow-text-active: ColorTokenHelpers.defineColorToken($tokens, avatar-yellow-text-active);
+$avatar-yellow-green-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-background
+);
+$avatar-yellow-green-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-background-hover
+);
+$avatar-yellow-green-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-background-active
+);
+$avatar-yellow-green-background-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-background-primary
+);
+$avatar-yellow-green-background-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-background-navigation
+);
+$avatar-yellow-green-background-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-background-navigation-hover
+);
+$avatar-yellow-green-background-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-background-navigation-active
+);
+$avatar-yellow-green-border: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-border
+);
+$avatar-yellow-green-border-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-border-hover
+);
+$avatar-yellow-green-border-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-border-active
+);
+$avatar-yellow-green-border-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-border-navigation
+);
+$avatar-yellow-green-border-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-border-navigation-hover
+);
+$avatar-yellow-green-border-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-border-navigation-active
+);
+$avatar-yellow-green-icon: ColorTokenHelpers.defineColorToken($tokens, avatar-yellow-green-icon);
+$avatar-yellow-green-icon-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-icon-hover
+);
+$avatar-yellow-green-icon-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-icon-active
+);
+$avatar-yellow-green-icon-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-icon-primary
+);
+$avatar-yellow-green-icon-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-icon-navigation
+);
+$avatar-yellow-green-icon-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-icon-navigation-hover
+);
+$avatar-yellow-green-icon-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-icon-navigation-active
+);
+$avatar-yellow-green-text: ColorTokenHelpers.defineColorToken($tokens, avatar-yellow-green-text);
+$avatar-yellow-green-text-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-text-hover
+);
+$avatar-yellow-green-text-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-yellow-green-text-active
+);
+$avatar-green-background: ColorTokenHelpers.defineColorToken($tokens, avatar-green-background);
+$avatar-green-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-green-background-hover
+);
+$avatar-green-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-green-background-active
+);
+$avatar-green-background-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-green-background-primary
+);
+$avatar-green-background-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-green-background-navigation
+);
+$avatar-green-background-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-green-background-navigation-hover
+);
+$avatar-green-background-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-green-background-navigation-active
+);
+$avatar-green-border: ColorTokenHelpers.defineColorToken($tokens, avatar-green-border);
+$avatar-green-border-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-green-border-hover);
+$avatar-green-border-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-green-border-active
+);
+$avatar-green-border-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-green-border-navigation
+);
+$avatar-green-border-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-green-border-navigation-hover
+);
+$avatar-green-border-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-green-border-navigation-active
+);
+$avatar-green-icon: ColorTokenHelpers.defineColorToken($tokens, avatar-green-icon);
+$avatar-green-icon-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-green-icon-hover);
+$avatar-green-icon-active: ColorTokenHelpers.defineColorToken($tokens, avatar-green-icon-active);
+$avatar-green-icon-primary: ColorTokenHelpers.defineColorToken($tokens, avatar-green-icon-primary);
+$avatar-green-icon-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-green-icon-navigation
+);
+$avatar-green-icon-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-green-icon-navigation-hover
+);
+$avatar-green-icon-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-green-icon-navigation-active
+);
+$avatar-green-text: ColorTokenHelpers.defineColorToken($tokens, avatar-green-text);
+$avatar-green-text-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-green-text-hover);
+$avatar-green-text-active: ColorTokenHelpers.defineColorToken($tokens, avatar-green-text-active);
+$avatar-blue-green-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-background
+);
+$avatar-blue-green-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-background-hover
+);
+$avatar-blue-green-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-background-active
+);
+$avatar-blue-green-background-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-background-primary
+);
+$avatar-blue-green-background-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-background-navigation
+);
+$avatar-blue-green-background-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-background-navigation-hover
+);
+$avatar-blue-green-background-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-background-navigation-active
+);
+$avatar-blue-green-border: ColorTokenHelpers.defineColorToken($tokens, avatar-blue-green-border);
+$avatar-blue-green-border-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-border-hover
+);
+$avatar-blue-green-border-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-border-active
+);
+$avatar-blue-green-border-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-border-navigation
+);
+$avatar-blue-green-border-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-border-navigation-hover
+);
+$avatar-blue-green-border-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-border-navigation-active
+);
+$avatar-blue-green-icon: ColorTokenHelpers.defineColorToken($tokens, avatar-blue-green-icon);
+$avatar-blue-green-icon-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-icon-hover
+);
+$avatar-blue-green-icon-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-icon-active
+);
+$avatar-blue-green-icon-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-icon-primary
+);
+$avatar-blue-green-icon-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-icon-navigation
+);
+$avatar-blue-green-icon-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-icon-navigation-hover
+);
+$avatar-blue-green-icon-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-icon-navigation-active
+);
+$avatar-blue-green-text: ColorTokenHelpers.defineColorToken($tokens, avatar-blue-green-text);
+$avatar-blue-green-text-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-text-hover
+);
+$avatar-blue-green-text-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-green-text-active
+);
+$avatar-aqua-background: ColorTokenHelpers.defineColorToken($tokens, avatar-aqua-background);
+$avatar-aqua-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-aqua-background-hover
+);
+$avatar-aqua-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-aqua-background-active
+);
+$avatar-aqua-background-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-aqua-background-primary
+);
+$avatar-aqua-background-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-aqua-background-navigation
+);
+$avatar-aqua-background-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-aqua-background-navigation-hover
+);
+$avatar-aqua-background-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-aqua-background-navigation-active
+);
+$avatar-aqua-border: ColorTokenHelpers.defineColorToken($tokens, avatar-aqua-border);
+$avatar-aqua-border-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-aqua-border-hover);
+$avatar-aqua-border-active: ColorTokenHelpers.defineColorToken($tokens, avatar-aqua-border-active);
+$avatar-aqua-border-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-aqua-border-navigation
+);
+$avatar-aqua-border-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-aqua-border-navigation-hover
+);
+$avatar-aqua-border-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-aqua-border-navigation-active
+);
+$avatar-aqua-icon: ColorTokenHelpers.defineColorToken($tokens, avatar-aqua-icon);
+$avatar-aqua-icon-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-aqua-icon-hover);
+$avatar-aqua-icon-active: ColorTokenHelpers.defineColorToken($tokens, avatar-aqua-icon-active);
+$avatar-aqua-icon-primary: ColorTokenHelpers.defineColorToken($tokens, avatar-aqua-icon-primary);
+$avatar-aqua-icon-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-aqua-icon-navigation
+);
+$avatar-aqua-icon-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-aqua-icon-navigation-hover
+);
+$avatar-aqua-icon-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-aqua-icon-navigation-active
+);
+$avatar-aqua-text: ColorTokenHelpers.defineColorToken($tokens, avatar-aqua-text);
+$avatar-aqua-text-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-aqua-text-hover);
+$avatar-aqua-text-active: ColorTokenHelpers.defineColorToken($tokens, avatar-aqua-text-active);
+$avatar-blue-background: ColorTokenHelpers.defineColorToken($tokens, avatar-blue-background);
+$avatar-blue-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-background-hover
+);
+$avatar-blue-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-background-active
+);
+$avatar-blue-background-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-background-primary
+);
+$avatar-blue-background-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-background-navigation
+);
+$avatar-blue-background-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-background-navigation-hover
+);
+$avatar-blue-background-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-background-navigation-active
+);
+$avatar-blue-border: ColorTokenHelpers.defineColorToken($tokens, avatar-blue-border);
+$avatar-blue-border-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-blue-border-hover);
+$avatar-blue-border-active: ColorTokenHelpers.defineColorToken($tokens, avatar-blue-border-active);
+$avatar-blue-border-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-border-navigation
+);
+$avatar-blue-border-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-border-navigation-hover
+);
+$avatar-blue-border-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-border-navigation-active
+);
+$avatar-blue-icon: ColorTokenHelpers.defineColorToken($tokens, avatar-blue-icon);
+$avatar-blue-icon-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-blue-icon-hover);
+$avatar-blue-icon-active: ColorTokenHelpers.defineColorToken($tokens, avatar-blue-icon-active);
+$avatar-blue-icon-primary: ColorTokenHelpers.defineColorToken($tokens, avatar-blue-icon-primary);
+$avatar-blue-icon-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-icon-navigation
+);
+$avatar-blue-icon-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-icon-navigation-hover
+);
+$avatar-blue-icon-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-blue-icon-navigation-active
+);
+$avatar-blue-text: ColorTokenHelpers.defineColorToken($tokens, avatar-blue-text);
+$avatar-blue-text-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-blue-text-hover);
+$avatar-blue-text-active: ColorTokenHelpers.defineColorToken($tokens, avatar-blue-text-active);
+$avatar-indigo-background: ColorTokenHelpers.defineColorToken($tokens, avatar-indigo-background);
+$avatar-indigo-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-indigo-background-hover
+);
+$avatar-indigo-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-indigo-background-active
+);
+$avatar-indigo-background-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-indigo-background-primary
+);
+$avatar-indigo-background-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-indigo-background-navigation
+);
+$avatar-indigo-background-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-indigo-background-navigation-hover
+);
+$avatar-indigo-background-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-indigo-background-navigation-active
+);
+$avatar-indigo-border: ColorTokenHelpers.defineColorToken($tokens, avatar-indigo-border);
+$avatar-indigo-border-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-indigo-border-hover
+);
+$avatar-indigo-border-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-indigo-border-active
+);
+$avatar-indigo-border-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-indigo-border-navigation
+);
+$avatar-indigo-border-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-indigo-border-navigation-hover
+);
+$avatar-indigo-border-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-indigo-border-navigation-active
+);
+$avatar-indigo-icon: ColorTokenHelpers.defineColorToken($tokens, avatar-indigo-icon);
+$avatar-indigo-icon-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-indigo-icon-hover);
+$avatar-indigo-icon-active: ColorTokenHelpers.defineColorToken($tokens, avatar-indigo-icon-active);
+$avatar-indigo-icon-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-indigo-icon-primary
+);
+$avatar-indigo-icon-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-indigo-icon-navigation
+);
+$avatar-indigo-icon-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-indigo-icon-navigation-hover
+);
+$avatar-indigo-icon-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-indigo-icon-navigation-active
+);
+$avatar-indigo-text: ColorTokenHelpers.defineColorToken($tokens, avatar-indigo-text);
+$avatar-indigo-text-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-indigo-text-hover);
+$avatar-indigo-text-active: ColorTokenHelpers.defineColorToken($tokens, avatar-indigo-text-active);
+$avatar-purple-background: ColorTokenHelpers.defineColorToken($tokens, avatar-purple-background);
+$avatar-purple-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-purple-background-hover
+);
+$avatar-purple-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-purple-background-active
+);
+$avatar-purple-background-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-purple-background-primary
+);
+$avatar-purple-background-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-purple-background-navigation
+);
+$avatar-purple-background-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-purple-background-navigation-hover
+);
+$avatar-purple-background-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-purple-background-navigation-active
+);
+$avatar-purple-border: ColorTokenHelpers.defineColorToken($tokens, avatar-purple-border);
+$avatar-purple-border-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-purple-border-hover
+);
+$avatar-purple-border-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-purple-border-active
+);
+$avatar-purple-border-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-purple-border-navigation
+);
+$avatar-purple-border-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-purple-border-navigation-hover
+);
+$avatar-purple-border-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-purple-border-navigation-active
+);
+$avatar-purple-icon: ColorTokenHelpers.defineColorToken($tokens, avatar-purple-icon);
+$avatar-purple-icon-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-purple-icon-hover);
+$avatar-purple-icon-active: ColorTokenHelpers.defineColorToken($tokens, avatar-purple-icon-active);
+$avatar-purple-icon-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-purple-icon-primary
+);
+$avatar-purple-icon-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-purple-icon-navigation
+);
+$avatar-purple-icon-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-purple-icon-navigation-hover
+);
+$avatar-purple-icon-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-purple-icon-navigation-active
+);
+$avatar-purple-text: ColorTokenHelpers.defineColorToken($tokens, avatar-purple-text);
+$avatar-purple-text-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-purple-text-hover);
+$avatar-purple-text-active: ColorTokenHelpers.defineColorToken($tokens, avatar-purple-text-active);
+$avatar-magenta-background: ColorTokenHelpers.defineColorToken($tokens, avatar-magenta-background);
+$avatar-magenta-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-magenta-background-hover
+);
+$avatar-magenta-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-magenta-background-active
+);
+$avatar-magenta-background-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-magenta-background-primary
+);
+$avatar-magenta-background-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-magenta-background-navigation
+);
+$avatar-magenta-background-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-magenta-background-navigation-hover
+);
+$avatar-magenta-background-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-magenta-background-navigation-active
+);
+$avatar-magenta-border: ColorTokenHelpers.defineColorToken($tokens, avatar-magenta-border);
+$avatar-magenta-border-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-magenta-border-hover
+);
+$avatar-magenta-border-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-magenta-border-active
+);
+$avatar-magenta-border-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-magenta-border-navigation
+);
+$avatar-magenta-border-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-magenta-border-navigation-hover
+);
+$avatar-magenta-border-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-magenta-border-navigation-active
+);
+$avatar-magenta-icon: ColorTokenHelpers.defineColorToken($tokens, avatar-magenta-icon);
+$avatar-magenta-icon-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-magenta-icon-hover);
+$avatar-magenta-icon-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-magenta-icon-active
+);
+$avatar-magenta-icon-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-magenta-icon-primary
+);
+$avatar-magenta-icon-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-magenta-icon-navigation
+);
+$avatar-magenta-icon-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-magenta-icon-navigation-hover
+);
+$avatar-magenta-icon-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-magenta-icon-navigation-active
+);
+$avatar-magenta-text: ColorTokenHelpers.defineColorToken($tokens, avatar-magenta-text);
+$avatar-magenta-text-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-magenta-text-hover);
+$avatar-magenta-text-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-magenta-text-active
+);
+$avatar-hot-pink-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-background
+);
+$avatar-hot-pink-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-background-hover
+);
+$avatar-hot-pink-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-background-active
+);
+$avatar-hot-pink-background-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-background-primary
+);
+$avatar-hot-pink-background-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-background-navigation
+);
+$avatar-hot-pink-background-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-background-navigation-hover
+);
+$avatar-hot-pink-background-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-background-navigation-active
+);
+$avatar-hot-pink-border: ColorTokenHelpers.defineColorToken($tokens, avatar-hot-pink-border);
+$avatar-hot-pink-border-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-border-hover
+);
+$avatar-hot-pink-border-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-border-active
+);
+$avatar-hot-pink-border-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-border-navigation
+);
+$avatar-hot-pink-border-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-border-navigation-hover
+);
+$avatar-hot-pink-border-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-border-navigation-active
+);
+$avatar-hot-pink-icon: ColorTokenHelpers.defineColorToken($tokens, avatar-hot-pink-icon);
+$avatar-hot-pink-icon-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-icon-hover
+);
+$avatar-hot-pink-icon-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-icon-active
+);
+$avatar-hot-pink-icon-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-icon-primary
+);
+$avatar-hot-pink-icon-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-icon-navigation
+);
+$avatar-hot-pink-icon-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-icon-navigation-hover
+);
+$avatar-hot-pink-icon-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-icon-navigation-active
+);
+$avatar-hot-pink-text: ColorTokenHelpers.defineColorToken($tokens, avatar-hot-pink-text);
+$avatar-hot-pink-text-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-text-hover
+);
+$avatar-hot-pink-text-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-hot-pink-text-active
+);
+$avatar-pink-background: ColorTokenHelpers.defineColorToken($tokens, avatar-pink-background);
+$avatar-pink-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-pink-background-hover
+);
+$avatar-pink-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-pink-background-active
+);
+$avatar-pink-background-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-pink-background-primary
+);
+$avatar-pink-background-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-pink-background-navigation
+);
+$avatar-pink-background-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-pink-background-navigation-hover
+);
+$avatar-pink-background-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-pink-background-navigation-active
+);
+$avatar-pink-border: ColorTokenHelpers.defineColorToken($tokens, avatar-pink-border);
+$avatar-pink-border-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-pink-border-hover);
+$avatar-pink-border-active: ColorTokenHelpers.defineColorToken($tokens, avatar-pink-border-active);
+$avatar-pink-border-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-pink-border-navigation
+);
+$avatar-pink-border-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-pink-border-navigation-hover
+);
+$avatar-pink-border-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-pink-border-navigation-active
+);
+$avatar-pink-icon: ColorTokenHelpers.defineColorToken($tokens, avatar-pink-icon);
+$avatar-pink-icon-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-pink-icon-hover);
+$avatar-pink-icon-active: ColorTokenHelpers.defineColorToken($tokens, avatar-pink-icon-active);
+$avatar-pink-icon-primary: ColorTokenHelpers.defineColorToken($tokens, avatar-pink-icon-primary);
+$avatar-pink-icon-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-pink-icon-navigation
+);
+$avatar-pink-icon-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-pink-icon-navigation-hover
+);
+$avatar-pink-icon-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-pink-icon-navigation-active
+);
+$avatar-pink-text: ColorTokenHelpers.defineColorToken($tokens, avatar-pink-text);
+$avatar-pink-text-hover: ColorTokenHelpers.defineColorToken($tokens, avatar-pink-text-hover);
+$avatar-pink-text-active: ColorTokenHelpers.defineColorToken($tokens, avatar-pink-text-active);
+$avatar-cool-gray-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-background
+);
+$avatar-cool-gray-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-background-hover
+);
+$avatar-cool-gray-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-background-active
+);
+$avatar-cool-gray-background-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-background-primary
+);
+$avatar-cool-gray-background-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-background-navigation
+);
+$avatar-cool-gray-background-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-background-navigation-hover
+);
+$avatar-cool-gray-background-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-background-navigation-active
+);
+$avatar-cool-gray-border: ColorTokenHelpers.defineColorToken($tokens, avatar-cool-gray-border);
+$avatar-cool-gray-border-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-border-hover
+);
+$avatar-cool-gray-border-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-border-active
+);
+$avatar-cool-gray-border-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-border-navigation
+);
+$avatar-cool-gray-border-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-border-navigation-hover
+);
+$avatar-cool-gray-border-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-border-navigation-active
+);
+$avatar-cool-gray-icon: ColorTokenHelpers.defineColorToken($tokens, avatar-cool-gray-icon);
+$avatar-cool-gray-icon-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-icon-hover
+);
+$avatar-cool-gray-icon-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-icon-active
+);
+$avatar-cool-gray-icon-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-icon-primary
+);
+$avatar-cool-gray-icon-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-icon-navigation
+);
+$avatar-cool-gray-icon-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-icon-navigation-hover
+);
+$avatar-cool-gray-icon-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-icon-navigation-active
+);
+$avatar-cool-gray-text: ColorTokenHelpers.defineColorToken($tokens, avatar-cool-gray-text);
+$avatar-cool-gray-text-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-text-hover
+);
+$avatar-cool-gray-text-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-cool-gray-text-active
+);
+$avatar-tertiary-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-tertiary-background
+);
+$avatar-tertiary-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-tertiary-background-hover
+);
+$avatar-tertiary-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-tertiary-background-active
+);
+$avatar-tertiary-background-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-tertiary-background-navigation
+);
+$avatar-tertiary-background-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-tertiary-background-navigation-hover
+);
+$avatar-tertiary-background-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-tertiary-background-navigation-active
+);
+$avatar-tertiary-border: ColorTokenHelpers.defineColorToken($tokens, avatar-tertiary-border);
+$avatar-tertiary-border-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-tertiary-border-hover
+);
+$avatar-tertiary-border-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-tertiary-border-active
+);
+$avatar-tertiary-border-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-tertiary-border-navigation
+);
+$avatar-tertiary-border-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-tertiary-border-navigation-hover
+);
+$avatar-tertiary-border-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-tertiary-border-navigation-active
+);
+$avatar-tertiary-icon: ColorTokenHelpers.defineColorToken($tokens, avatar-tertiary-icon);
+$avatar-tertiary-icon-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-tertiary-icon-hover
+);
+$avatar-tertiary-icon-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-tertiary-icon-active
+);
+$avatar-tertiary-icon-navigation: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-tertiary-icon-navigation
+);
+$avatar-tertiary-icon-navigation-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-tertiary-icon-navigation-hover
+);
+$avatar-tertiary-icon-navigation-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  avatar-tertiary-icon-navigation-active
+);
+

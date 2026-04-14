@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const CalendarWeekMiniIcon: MiniIconType = defineMiniIcon("CalendarWeekMiniIcon", "m8,8h8v1.925l-4.818,9.075h-2.545l4.727-8.892h-5.364v-2.108Zm16-1v12c0,2.757-2.243,5-5,5H5c-2.757,0-5-2.243-5-5V7C0,4.243,2.243,2,5,2h1v-1c0-.552.448-1,1-1s1,.448,1,1v1h8v-1c0-.552.447-1,1-1s1,.448,1,1v1h1c2.757,0,5,2.243,5,5Zm-2,0c0-1.654-1.346-3-3-3h-1v1c0,.552-.447,1-1,1s-1-.448-1-1v-1h-8v1c0,.552-.448,1-1,1s-1-.448-1-1v-1h-1c-1.654,0-3,1.346-3,3v12c0,1.654,1.346,3,3,3h14c1.654,0,3-1.346,3-3V7Z");

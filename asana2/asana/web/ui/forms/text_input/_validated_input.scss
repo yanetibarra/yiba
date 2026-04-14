@@ -1,0 +1,12 @@
+@use "asana/web/ui/forms/text_input/deprecated_validated_text_input" as ValidatedTextInput;
+
+@mixin message {
+  .ValidatedInput-message {
+    @content;
+  }
+}
+
+.ValidatedInput-message {
+  margin-top: ValidatedTextInput.$ValidatedTextInput-messageMarginTop;
+  overflow-wrap: break-word;
+}

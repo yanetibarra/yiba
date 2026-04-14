@@ -1,0 +1,8 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/typeahead3/items/typeahead_item_structure" as TypeaheadItemStructure;
+.HintTextTypeaheadItem {
+  background: ColorTokens.$background-weak;
+  color: ColorTokens.$text-weak;
+  padding: SpacingTokens.$spacing-8 TypeaheadItemStructure.$hPadding;
+}

@@ -1,0 +1,64 @@
+@use "asana/web/ui/layer_core/layer" as Layer;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$borderRadius: Layer.$layer-borderRadius;
+$newBorderRadius: BorderRadiusTokens.$large;
+
+@mixin maxHeight($maxHeight) {
+  .ModalPaneWithBuffer-pane {
+    max-height: $maxHeight;
+  }
+}
+
+@mixin customPaneWidth($width, $minWidth, $maxWidth) {
+  .ModalPaneWithBuffer-pane {
+    max-width: $maxWidth;
+    min-width: $minWidth;
+    width: $width;
+  }
+}
+
+@mixin noOverflowHiddenWhenContainingThis {
+  .ModalPaneWithBuffer-pane:has(&) {
+    overflow: visible;
+  }
+}
+
+.ModalPaneWithBuffer-pane {
+  background: ColorTokens.$background-weak;
+  
+  
+  
+  
+  
+  
+  border-radius: $borderRadius;
+  display: flex;
+  flex-direction: column;
+  min-height: 1px;
+  overflow: hidden;
+
+  
+  &.ModalPaneWithBuffer-pane--isNewRoundedCorner {
+    
+    border-radius: $newBorderRadius;
+  }
+
+  &.ModalPaneWithBuffer-pane--playgroundBorderRadiusSoft {
+    border-radius: BorderRadiusTokens.$xlarge;
+  }
+
+  &.ModalPaneWithBuffer-pane--playgroundBorderRadiusSharp {
+    border-radius: 2px;
+  }
+}
+
+.ModalPaneWithBuffer-pane--responsive {
+  min-width: Variables.$appMinWidth;
+}
+
+.ModalPaneWithBuffer-pane--transparent {
+  background: transparent;
+}

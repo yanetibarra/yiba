@@ -1,0 +1,14 @@
+@use "asana/web/ui/buttons/presentation/icon_button_themeable_presentation" as
+  IconButtonThemeablePresentation;
+
+@mixin applyThemes($themes) {
+  @include IconButtonThemeablePresentation.applyThemes($themes);
+}
+
+@mixin borderless {
+  @include IconButtonThemeablePresentation.borderless;
+}
+
+@mixin borderRadius($borderRadius) {
+  @include IconButtonThemeablePresentation.borderRadius($borderRadius);
+}

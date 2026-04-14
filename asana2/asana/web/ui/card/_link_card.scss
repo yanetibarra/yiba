@@ -1,0 +1,5 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/link/link_base" as LinkBase;
+.LinkCard {
+  @include LinkBase.colorStyle(ColorTokens.$text);
+}

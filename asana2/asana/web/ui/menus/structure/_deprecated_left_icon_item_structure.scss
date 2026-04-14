@@ -1,0 +1,37 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/icons/icon" as Icon;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$spacing-gap: SpacingTokens.$spacing-8;
+
+.DeprecatedLeftIconItemStructure {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  gap: $spacing-gap;
+  min-width: 1px;
+
+  &.DeprecatedLeftIconItemStructure--alignTop {
+    align-items: flex-start;
+  }
+}
+
+.DeprecatedLeftIconItemStructure-label {
+  flex-grow: 1;
+}
+
+.DeprecatedLeftIconItemStructure-icon {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  min-width: Icon.$m;
+
+  .DeprecatedLeftIconItemStructure--alignTop & {
+    padding-top: SpacingTokens.$spacing-4;
+  }
+}
+
+.DeprecatedLeftIconItemStructure-icon--disabled {
+  fill: ColorTokens.$icon-disabled;
+}

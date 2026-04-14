@@ -1,0 +1,15 @@
+@use "asana/web/ui/typeahead3/shared/typeahead_scrollable" as TypeaheadScrollable;
+
+$width: 433px;
+
+@mixin maxHeight($maxHeight) {
+  @include TypeaheadScrollable.maxHeight($maxHeight);
+}
+
+@mixin maxWidth($maxWidth) {
+  @include TypeaheadScrollable.maxWidth($maxWidth);
+}
+
+@mixin width($width) {
+  @include TypeaheadScrollable.width($width);
+}

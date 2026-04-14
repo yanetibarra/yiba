@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const FileTypeSpreadsheetIcon: IconType = defineIcon("FileTypeSpreadsheetIcon", "M7.999 30h16c3.309 0 6-2.691 6-6V8c0-3.309-2.691-6-6-6h-16c-3.309 0-6 2.691-6 6v16c0 3.309 2.691 6 6 6Zm12-26h4c2.206 0 4 1.794 4 4v2h-8V4Zm0 8h8v4h-8v-4Zm0 6h8v4h-8v-4Zm0 6h8c0 2.206-1.794 4-4 4h-4v-4Zm-10-20h8v6h-8V4Zm0 8h8v4h-8v-4Zm0 6h8v4h-8v-4Zm0 6h8v4h-8v-4Zm-6-16c0-2.206 1.794-4 4-4v24c-2.206 0-4-1.794-4-4V8Z");

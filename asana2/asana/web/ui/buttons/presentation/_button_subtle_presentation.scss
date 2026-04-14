@@ -1,0 +1,96 @@
+@use "sass:map";
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/buttons/presentation/button_themeable_presentation" as
+  ButtonThemeablePresentation;
+@use "asana/web/ui/buttons/button_group/button_group" as ButtonGroup;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/colors/sentiment_helpers" as SentimentHelpers;
+
+$fontWeight: Variables.$fontWeight-medium;
+
+@mixin colorStyle($sentiment) {
+  $themes: (
+    default: (
+      background: transparent,
+      borderColor: transparent,
+      color: SentimentHelpers.sentimentValue($sentiment, "text"),
+      fill: SentimentHelpers.sentimentValue($sentiment, "icon"),
+      fontWeight: $fontWeight,
+    ),
+    active: (
+      background: SentimentHelpers.sentimentValue($sentiment, "background-active"),
+      borderColor: transparent,
+      color: SentimentHelpers.sentimentValue($sentiment, "text-hover"),
+      fill: SentimentHelpers.sentimentValue($sentiment, "icon-hover"),
+      fontWeight: $fontWeight,
+    ),
+    hover: (
+      background: SentimentHelpers.sentimentValue($sentiment, "background-hover"),
+      borderColor: transparent,
+      color: SentimentHelpers.sentimentValue($sentiment, "text-hover"),
+      fill: SentimentHelpers.sentimentValue($sentiment, "icon-hover"),
+      fontWeight: $fontWeight,
+    ),
+    focus: (
+      innerOutline: ColorTokens.$background-weak,
+      outline: A11yColorTokens.$a11y-selected-border-active,
+      fontWeight: $fontWeight,
+    ),
+    disabled: (
+      background: transparent,
+      borderColor: transparent,
+      color: ColorTokens.$text-disabled,
+      fontWeight: $fontWeight,
+    ),
+  );
+
+  $themesWithLighterText: (
+    default: map.merge(
+        map.get($themes, default),
+        (
+          fontWeight: Variables.$fontWeight-normal,
+        )
+      ),
+    active: map.merge(
+        map.get($themes, active),
+        (
+          fontWeight: Variables.$fontWeight-normal,
+        )
+      ),
+    hover: map.merge(
+        map.get($themes, hover),
+        (
+          fontWeight: Variables.$fontWeight-normal,
+        )
+      ),
+    focus: map.merge(
+        map.get($themes, focus),
+        (
+          fontWeight: Variables.$fontWeight-normal,
+        )
+      ),
+    disabled: map.merge(
+        map.get($themes, disabled),
+        (
+          fontWeight: Variables.$fontWeight-normal,
+        )
+      ),
+  );
+
+  &.ButtonSubtlePresentation--sentiment#{SentimentHelpers.classNameForSentiment($sentiment)} {
+    @include ButtonThemeablePresentation.applyThemes($themes);
+
+    &.ButtonSubtlePresentation--solPlaygroundLighterText {
+      @include ButtonThemeablePresentation.applyThemes($themesWithLighterText);
+    }
+  }
+}
+
+.ButtonSubtlePresentation {
+  @include ButtonGroup.whenNotFirstChildSpacingLeft(1px);
+
+  @each $sentiment in SentimentHelpers.$sentiments {
+    @include colorStyle($sentiment);
+  }
+}

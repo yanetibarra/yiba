@@ -1,0 +1,203 @@
+@use "asana/web/ui/date/due_date/due_date" as DueDate;
+@use "asana/web/ui/avatar/avatar_placeholder" as AvatarPlaceholder;
+@use "asana/web/ui/avatar/constants/avatar_constants" as AvatarConstants;
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/buttons/presentation/button_constants" as ButtonConstants;
+@use "asana/web/ui/buttons/presentation/icon_button_themeable_presentation" as
+  IconButtonThemeablePresentation;
+@use "asana/web/ui/buttons/subtle_button" as SubtleButton;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "sass:map";
+@use "sass:list";
+
+@mixin dateButtonMargin($margin) {
+  .DueDateContainerButton-dueDateButton {
+    margin: $margin;
+  }
+}
+
+@mixin longDateWrap {
+  .DueDateContainerButton-dueDate {
+    @include DueDate.longDateWrap;
+  }
+}
+
+.DueDateContainerButton:not(.DueDateContainerButton--disabled) {
+  cursor: pointer;
+
+  &:hover {
+    .DueDateContainerButton-avatarPlaceholder {
+      @include AvatarPlaceholder.structure(ColorTokens.$icon-hover);
+      background-color: ColorTokens.$background-hover;
+    }
+  }
+}
+
+.DueDateContainerButton--centerVertically {
+  align-items: center;
+  display: flex;
+}
+
+.DueDateContainerButton--oneLineWithOverflowEllipsis {
+  overflow: hidden;
+}
+
+.DueDateContainerButton-hiddenText {
+  display: none;
+}
+
+.DueDateContainerButton-avatarButton {
+  cursor: pointer;
+  display: inline-flex;
+
+  &:focus {
+    &:focus:not(:focus-visible) {
+      box-shadow: none;
+    }
+    outline: none;
+  }
+  &:focus:not(:active) {
+    &:focus-visible {
+      box-shadow: FocusStyle.A11y-focusBoxShadow(
+        (
+          color: A11yColorTokens.$a11y-selected-border-active,
+          innerColor: ColorTokens.$background-weak,
+        )
+      );
+    }
+  }
+
+  &.DueDateContainerButton-avatarButton--small {
+    border-radius: calc(AvatarConstants.$diameterSmall * 0.5 + FocusStyle.$spreadRadius);
+  }
+
+  &.DueDateContainerButton-avatarButton--medium {
+    border-radius: calc(AvatarConstants.$diameterMedium * 0.5 + FocusStyle.$spreadRadius);
+  }
+}
+
+.DueDateContainerButton-dueDateButton {
+  border-radius: BorderRadiusTokens.$small;
+
+  &:focus {
+    outline: none;
+  }
+
+  &:focus-visible {
+    box-shadow: FocusStyle.A11y-focusBoxShadow(
+      (
+        color: A11yColorTokens.$a11y-selected-border-active,
+      )
+    );
+  }
+}
+
+@mixin _dateNotSetApplyTheme($theme) {
+  $expectedThemeKeys: ("background", "borderColor", "color", "fill");
+  @each $key, $value in $theme {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @if (map.has-key($theme, "background")) {
+    background: map.get($theme, "background");
+  } @else {
+    @error "Theme must include a background";
+  }
+
+  @if (map.has-key($theme, "borderColor")) {
+    border-color: map.get($theme, "borderColor");
+  } @else {
+    border-color: map.get($theme, "background");
+  }
+
+  @if (map.has-key($theme, "fill")) {
+    fill: map.get($theme, "fill");
+  } @else if (map.has-key($theme, "color")) {
+    fill: map.get($theme, "color");
+  } @else {
+    @error "Theme must include a fill";
+  }
+}
+
+@mixin _dateNotSetFocusTheme($theme) {
+  @if (map.has-key($theme, "outline")) {
+    &.DueDateContainerButton-dateNotSetButton:focus {
+      &:not(:focus-visible) {
+        box-shadow: none;
+      }
+      outline: none;
+    }
+  } @else {
+    @error "Focus theme must include an outline";
+  }
+  &.DueDateContainerButton-dateNotSetButton:focus {
+    &:not(:active) {
+      &:focus-visible {
+        @if (map.has-key($theme, "outline")) {
+          @if (map.has-key($theme, "innerOutline")) {
+            box-shadow: FocusStyle.A11y-focusBoxShadow(
+              (
+                color: map.get($theme, "outline"),
+                innerColor: map.get($theme, "innerOutline"),
+              )
+            );
+          } @else {
+            box-shadow: FocusStyle.A11y-focusBoxShadow(
+              (
+                color: map.get($theme, "outline"),
+              )
+            );
+          }
+        }
+        @if (
+          map.has-key($theme, "background") and
+            (map.has-key($theme, "color") or map.has-key($theme, "fill"))
+        ) {
+          &:not(:hover) {
+            @include _dateNotSetApplyTheme(map.remove($theme, "outline"));
+          }
+        }
+      }
+    }
+  }
+}
+
+@mixin _dateNotSetButtonSize($size) {
+  &.DueDateContainerButton-dateNotSetButton {
+    height: $size;
+    min-height: $size;
+    min-width: $size;
+    width: $size;
+  }
+}
+
+.DueDateContainerButton-dateNotSetButton {
+  @include _dateNotSetApplyTheme(map.get(SubtleButton.$themes, "default"));
+  @include _dateNotSetFocusTheme(map.get(SubtleButton.$themes, "focus"));
+  align-items: center;
+  border-radius: ButtonConstants.$borderRadius;
+  box-sizing: border-box;
+  display: inline-flex;
+  justify-content: center;
+  transition-duration: IconButtonThemeablePresentation.$transitionDuration;
+  transition-property: IconButtonThemeablePresentation.$transitionProperties;
+
+  &:hover {
+    @include _dateNotSetApplyTheme(map.get(SubtleButton.$themes, "hover"));
+  }
+  &:active {
+    @include _dateNotSetApplyTheme(map.get(SubtleButton.$themes, "active"));
+  }
+
+  &.DueDateContainerButton-dateNotSetButton--medium {
+    @include _dateNotSetButtonSize(IconButtonThemeablePresentation.$mediumDiameter);
+  }
+
+  &.DueDateContainerButton-dateNotSetButton--large {
+    @include _dateNotSetButtonSize(IconButtonThemeablePresentation.$largeDiameter);
+  }
+}

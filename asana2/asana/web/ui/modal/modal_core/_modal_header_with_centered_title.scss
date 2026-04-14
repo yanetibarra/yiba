@@ -1,0 +1,37 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/modal/modal_scaffold/modal_variables" as ModalVariables;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+
+$padding: ModalVariables.$smallHorizontalPadding;
+$maxIconSize: SizingTokens.$sizing-120;
+
+.ModalHeaderWithCenteredTitle {
+  border-bottom: 1px solid ModalVariables.$borderColor;
+  box-sizing: border-box;
+  height: SizingTokens.$sizing-64;
+  padding: 0 $padding;
+  position: relative;
+}
+
+.ModalHeaderWithCenteredTitle--borderHidden {
+  border-bottom: 0;
+}
+
+.ModalHeaderWithCenteredTitle-left {
+  left: $padding;
+  position: absolute;
+}
+
+.ModalHeaderWithCenteredTitle-center {
+  left: $padding + $maxIconSize + $padding;
+  position: absolute;
+  right: $padding + $maxIconSize + $padding;
+}
+
+.ModalHeaderWithCenteredTitle-right {
+  align-items: center;
+  display: flex;
+  gap: SpacingTokens.$spacing-8;
+  position: absolute;
+  right: $padding;
+}

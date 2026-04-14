@@ -1,0 +1,106 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/inverse/inverse_color_tokens" as InverseColorTokens;
+@use "asana/web/ui/avatar/avatar_button" as AvatarButton;
+@use "asana/web/ui/avatar/facepile/facepile_button/facepile_button" as FacepileButton;
+@use "asana/web/ui/avatar/constants/avatar_constants" as AvatarConstants;
+
+@mixin _whenAncestorHovered {
+  @include AvatarButton.whenHovered {
+    @content;
+  }
+  @include FacepileButton.whenHovered {
+    @content;
+  }
+}
+
+@mixin onHover {
+  &.PlusAvatar {
+    &.PlusAvatar--standardTheme {
+      background: ColorTokens.$background-strong;
+      border: 1px solid ColorTokens.$border-strong;
+    }
+    &.PlusAvatar--inverseTheme {
+      background: InverseColorTokens.$inverse-background-medium;
+      border: 1px solid InverseColorTokens.$inverse-border;
+    }
+  }
+}
+
+.PlusAvatar {
+  @include _whenAncestorHovered {
+    @include onHover;
+  }
+  align-items: center;
+  box-sizing: border-box;
+  display: inline-flex;
+  justify-content: center;
+
+  &.PlusAvatar--standardTheme {
+    background: ColorTokens.$background-medium;
+    border: 1px solid ColorTokens.$border-strong;
+    fill: ColorTokens.$icon;
+  }
+
+  &.PlusAvatar--inverseTheme {
+    background: InverseColorTokens.$inverse-background-strong;
+    border: 1px solid InverseColorTokens.$inverse-border;
+    fill: InverseColorTokens.$inverse-icon;
+  }
+}
+
+.PlusAvatar--xsmall {
+  border-radius: calc(AvatarConstants.$diameterXSmall * 0.5);
+  height: AvatarConstants.$diameterXSmall;
+  min-width: AvatarConstants.$diameterXSmall;
+  padding: 0 SpacingTokens.$spacing-4;
+}
+
+.PlusAvatar--small {
+  border-radius: calc(AvatarConstants.$diameterSmall * 0.5);
+  height: AvatarConstants.$diameterSmall;
+  min-width: AvatarConstants.$diameterSmall;
+  padding: 0 SpacingTokens.$spacing-4;
+}
+
+.PlusAvatar--medium {
+  border-radius: calc(AvatarConstants.$diameterMedium * 0.5);
+  height: AvatarConstants.$diameterMedium;
+  min-width: AvatarConstants.$diameterMedium;
+  padding: 0 SpacingTokens.$spacing-4;
+}
+
+.PlusAvatar--large {
+  border-radius: calc(AvatarConstants.$diameterLarge * 0.5);
+  height: AvatarConstants.$diameterLarge;
+  min-width: AvatarConstants.$diameterLarge;
+  padding: 0 SpacingTokens.$spacing-8;
+}
+
+.PlusAvatar--xlarge {
+  border-radius: calc(AvatarConstants.$diameterXLarge * 0.5);
+  height: AvatarConstants.$diameterXLarge;
+  min-width: AvatarConstants.$diameterXLarge;
+  padding: 0 SpacingTokens.$spacing-8;
+}
+
+.PlusAvatar--huge {
+  border-radius: calc(AvatarConstants.$diameterHuge * 0.5);
+  height: AvatarConstants.$diameterHuge;
+  min-width: AvatarConstants.$diameterHuge;
+  padding: 0 SpacingTokens.$spacing-12;
+}
+
+.PlusAvatar--mega {
+  border-radius: calc(AvatarConstants.$diameterMega * 0.5);
+  height: AvatarConstants.$diameterMega;
+  min-width: AvatarConstants.$diameterMega;
+  padding: 0 SpacingTokens.$spacing-12;
+}
+
+.PlusAvatar--xmega {
+  border-radius: calc(AvatarConstants.$diameterXMega * 0.5);
+  height: AvatarConstants.$diameterXMega;
+  min-width: AvatarConstants.$diameterXMega;
+  padding: 0 SpacingTokens.$spacing-16;
+}

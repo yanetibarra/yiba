@@ -1,0 +1,129 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/text" as Text;
+@use "sass:list";
+@use "sass:map";
+
+@mixin _applyTheme($theme) {
+  $expectedThemeKeys: ("background-color", "fill", "color");
+  @each $key, $value in $theme {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @if (map.has-key($theme, "background-color")) {
+    background-color: map.get($theme, "background-color");
+  } @else {
+    @error "Theme must include a background-color";
+  }
+
+  @if (map.has-key($theme, "color")) {
+    color: map.get($theme, "color");
+  } @else {
+    @error "Theme must include a color";
+  }
+
+  
+  @if (map.has-key($theme, "fill")) {
+    fill: map.get($theme, "fill");
+  } @else {
+    fill: map.get($theme, "color");
+  }
+}
+
+@mixin _defaultTheme($theme) {
+  &.MessageBannerThemeablePresentation {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin applyThemes($themes) {
+  $expectedThemeKeys: ("default");
+
+  @each $key, $value in $themes {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @if (map.has-key($themes, "default")) {
+    @include _defaultTheme(map.get($themes, "default"));
+  } @else {
+    @error "Must include a default theme";
+  }
+}
+
+@mixin hPaddingOverride($spacing-left, $spacing-right: $spacing-left) {
+  &.MessageBannerThemeablePresentation {
+    padding-left: $spacing-left;
+    padding-right: $spacing-right;
+  }
+}
+
+@mixin vPaddingOverride($spacing-top, $spacing-bottom: $spacing-top) {
+  &.MessageBannerThemeablePresentation {
+    padding-bottom: $spacing-bottom;
+    padding-top: $spacing-top;
+  }
+}
+
+@mixin borderRadiusOverride($border-radius) {
+  &.MessageBannerThemeablePresentation {
+    border-radius: $border-radius;
+  }
+}
+
+@mixin linkLayout {
+  &.MessageBannerThemeablePresentation {
+    display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.MessageBannerThemeablePresentation {
+  box-sizing: border-box;
+  flex-shrink: 0; 
+  width: 100%;
+
+  &.MessageBannerThemeablePresentation--sizeMedium {
+    min-height: SizingTokens.$sizing-40;
+    padding: SpacingTokens.$spacing-4 SpacingTokens.$spacing-16;
+  }
+
+  &.MessageBannerThemeablePresentation--sizeSmall {
+    min-height: SizingTokens.$sizing-32;
+    padding: (SpacingTokens.$spacing-8 - Variables.$spacing-bufferDeprecated)
+      SpacingTokens.$spacing-8;
+  }
+
+  @each $token, $value in map.get(SpacingTokens.$spacingTokens, default) {
+    &.MessageBannerThemeablePresentation--hPadding-#{$token} {
+      padding-left: #{$value};
+      padding-right: #{$value};
+    }
+  }
+}
+
+.MessageBannerThemeablePresentation-content,
+.MessageBannerThemeablePresentation-message {
+  
+  min-width: 0;
+}
+
+.MessageBannerThemeablePresentation-icon {
+  .MessageBannerThemeablePresentation--sizeSmall & {
+    height: map.get(Text.$small, "line-height");
+  }
+
+  .MessageBannerThemeablePresentation--sizeMedium & {
+    height: map.get(Text.$body, "line-height");
+  }
+}
+
+.MessageBannerThemeablePresentation-button {
+  flex-shrink: 0;
+}

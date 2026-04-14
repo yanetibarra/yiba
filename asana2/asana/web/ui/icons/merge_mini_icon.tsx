@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const MergeMiniIcon: MiniIconType = defineMiniIcon("MergeMiniIcon", "M18.292 9.707a.998.998 0 0 0 1.414 0 .999.999 0 0 0 0-1.414l-7-7a.999.999 0 0 0-1.414 0l-7 7a.999.999 0 1 0 1.414 1.414L11 4.414V22a1 1 0 1 0 2 0v-7.586l5.293 5.293a.998.998 0 0 0 1.414 0 .999.999 0 0 0 0-1.414L13 11.586V4.414l5.293 5.293Z");

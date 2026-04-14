@@ -1,0 +1,60 @@
+
+@use "asana/web/ui/scss/tokens/sizing_token_helpers" as SizingTokenHelpers;
+
+$sizingTokens: (
+  default: (
+    sizing-12: 12px,
+    sizing-16: 16px,
+    sizing-20: 20px,
+    sizing-24: 24px,
+    sizing-28: 28px,
+    sizing-32: 32px,
+    sizing-36: 36px,
+    sizing-40: 40px,
+    sizing-48: 48px,
+    sizing-56: 56px,
+    sizing-64: 64px,
+    sizing-72: 72px,
+    sizing-80: 80px,
+    sizing-96: 96px,
+    sizing-120: 120px,
+    sizing-160: 160px,
+    sizing-200: 200px,
+    sizing-240: 240px,
+    sizing-280: 280px,
+    sizing-320: 320px,
+    sizing-360: 360px,
+    sizing-400: 400px,
+    sizing-480: 480px,
+    sizing-560: 560px,
+    sizing-640: 640px,
+    sizing-720: 720px,
+  ),
+);
+
+$sizing-12: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-12);
+$sizing-16: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-16);
+$sizing-20: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-20);
+$sizing-24: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-24);
+$sizing-28: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-28);
+$sizing-32: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-32);
+$sizing-36: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-36);
+$sizing-40: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-40);
+$sizing-48: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-48);
+$sizing-56: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-56);
+$sizing-64: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-64);
+$sizing-72: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-72);
+$sizing-80: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-80);
+$sizing-96: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-96);
+$sizing-120: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-120);
+$sizing-160: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-160);
+$sizing-200: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-200);
+$sizing-240: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-240);
+$sizing-280: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-280);
+$sizing-320: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-320);
+$sizing-360: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-360);
+$sizing-400: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-400);
+$sizing-480: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-480);
+$sizing-560: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-560);
+$sizing-640: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-640);
+$sizing-720: SizingTokenHelpers.defineSizingScalar($sizingTokens, sizing-720);

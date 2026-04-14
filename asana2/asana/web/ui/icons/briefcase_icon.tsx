@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const BriefcaseIcon: IconType = defineIcon("BriefcaseIcon", "M28 6h-4V4c0-2.206-1.794-4-4-4h-8C9.794 0 8 1.794 8 4v2H4c-2.206 0-4 1.794-4 4v14c0 2.206 1.794 4 4 4h24c2.206 0 4-1.794 4-4V10c0-2.206-1.794-4-4-4ZM10 4c0-1.103.897-2 2-2h8c1.103 0 2 .897 2 2v2H10V4ZM6 26H4c-1.103 0-2-.897-2-2V10c0-1.103.897-2 2-2h2v18Zm18 0H8V8h16v18Zm6-2c0 1.103-.897 2-2 2h-2V8h2c1.103 0 2 .897 2 2v14Z");

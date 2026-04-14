@@ -1,0 +1,353 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    inverse-text: (
+      light: #f2f3f4,
+      dark: #f2f3f4,
+    ),
+    inverse-text-disabled: (
+      light: #626364,
+      dark: #626364,
+    ),
+    inverse-text-weak: (
+      light: #9ea0a2,
+      dark: #9ea0a2,
+    ),
+    inverse-text-weak-hover: (
+      light: #f2f3f4,
+      dark: #f2f3f4,
+    ),
+    inverse-text-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    inverse-icon: (
+      light: #9ea0a2,
+      dark: #9ea0a2,
+    ),
+    inverse-icon-hover: (
+      light: #f2f3f4,
+      dark: #f2f3f4,
+    ),
+    inverse-icon-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    inverse-border: (
+      light: #404244,
+      dark: #404244,
+    ),
+    inverse-border-hover: (
+      light: #626364,
+      dark: #626364,
+    ),
+    inverse-border-active: (
+      light: #9ea0a2,
+      dark: #9ea0a2,
+    ),
+    inverse-border-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    inverse-background-hover: (
+      light: rgba(255, 255, 255, 0.06),
+      dark: rgba(255, 255, 255, 0.06),
+    ),
+    inverse-background-hover-rgb: (
+      static: #fff,
+      light: (
+        255,
+        255,
+        255,
+      ),
+      dark: (
+        255,
+        255,
+        255,
+      ),
+    ),
+    inverse-background-active: (
+      light: rgba(255, 255, 255, 0.11),
+      dark: rgba(255, 255, 255, 0.11),
+    ),
+    inverse-background-weak: (
+      light: #1d1f21,
+      dark: #2a2c2e,
+    ),
+    inverse-background-medium: (
+      light: #1d1f21,
+      dark: #313436,
+    ),
+    inverse-background-strong: (
+      light: #313436,
+      dark: #404244,
+    ),
+    inverse-dark-text: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    inverse-dark-text-disabled: (
+      light: #a9abad,
+      dark: #a9abad,
+    ),
+    inverse-dark-background-hover: (
+      light: rgba(37, 39, 40, 0.03),
+      dark: rgba(37, 39, 40, 0.03),
+    ),
+    inverse-dark-background-active: (
+      light: rgba(37, 39, 40, 0.06),
+      dark: rgba(37, 39, 40, 0.06),
+    ),
+  ),
+  maroon: (
+    inverse-text: (
+      light: #fbf5f7,
+      dark: #fbf5f7,
+    ),
+
+    inverse-text-weak: (
+      light: #b29fa7,
+      dark: #b29fa7,
+    ),
+    inverse-text-weak-hover: (
+      light: #fbf5f7,
+      dark: #fbf5f7,
+    ),
+    inverse-text-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    inverse-icon: (
+      light: #b29fa7,
+      dark: #b29fa7,
+    ),
+    inverse-icon-hover: (
+      light: #fbf5f7,
+      dark: #fbf5f7,
+    ),
+    inverse-icon-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    inverse-border: (
+      light: #3d2e35,
+      dark: #3d2e35,
+    ),
+    inverse-border-hover: (
+      light: #715c66,
+      dark: #715c66,
+    ),
+    inverse-border-active: (
+      light: #b29fa7,
+      dark: #b29fa7,
+    ),
+    inverse-border-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+
+    inverse-background-weak: (
+      light: #271b21,
+      dark: #33272d,
+    ),
+    inverse-background-medium: (
+      light: #2e2328,
+      dark: #3d2e35,
+    ),
+    inverse-background-strong: (
+      light: #3d2e35,
+      dark: #5d4952,
+    ),
+    inverse-dark-text: (
+      light: #271b21,
+      dark: #271b21,
+    ),
+  ),
+  forest: (
+    inverse-text: (
+      light: #f2f8f6,
+      dark: #f2f8f6,
+    ),
+
+    inverse-text-weak: (
+      light: #95aaa4,
+      dark: #95aaa4,
+    ),
+    inverse-text-weak-hover: (
+      light: #f2f8f6,
+      dark: #f2f8f6,
+    ),
+    inverse-text-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    inverse-icon: (
+      light: #95aaa4,
+      dark: #95aaa4,
+    ),
+    inverse-icon-hover: (
+      light: #f2f8f6,
+      dark: #f2f8f6,
+    ),
+    inverse-icon-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    inverse-border: (
+      light: #253732,
+      dark: #253732,
+    ),
+    inverse-border-hover: (
+      light: #526962,
+      dark: #526962,
+    ),
+    inverse-border-active: (
+      light: #95aaa4,
+      dark: #95aaa4,
+    ),
+    inverse-border-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+
+    inverse-background-weak: (
+      light: #15221f,
+      dark: #212f2b,
+    ),
+    inverse-background-medium: (
+      light: #1c2a26,
+      dark: #253732,
+    ),
+    inverse-background-strong: (
+      light: #253732,
+      dark: #3f554f,
+    ),
+    inverse-dark-text: (
+      light: #15221f,
+      dark: #15221f,
+    ),
+  ),
+  midnight: (
+    inverse-text: (
+      light: #f5f7fc,
+      dark: #f5f7fc,
+    ),
+
+    inverse-text-weak: (
+      light: #9da5b5,
+      dark: #9da5b5,
+    ),
+    inverse-text-weak-hover: (
+      light: #f5f7fc,
+      dark: #f5f7fc,
+    ),
+    inverse-text-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    inverse-icon: (
+      light: #9da5b5,
+      dark: #9da5b5,
+    ),
+    inverse-icon-hover: (
+      light: #f5f7fc,
+      dark: #f5f7fc,
+    ),
+    inverse-icon-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    inverse-border: (
+      light: #2d3340,
+      dark: #2d3340,
+    ),
+    inverse-border-hover: (
+      light: #5b6375,
+      dark: #5b6375,
+    ),
+    inverse-border-active: (
+      light: #9da5b5,
+      dark: #9da5b5,
+    ),
+    inverse-border-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+
+    inverse-background-weak: (
+      light: #1b1f29,
+      dark: #272b36,
+    ),
+    inverse-background-medium: (
+      light: #222630,
+      dark: #2d3340,
+    ),
+    inverse-background-strong: (
+      light: #2d3340,
+      dark: #485061,
+    ),
+    inverse-dark-text: (
+      light: #1b1f29,
+      dark: #1b1f29,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$inverse-text: ColorTokenHelpers.defineColorToken($tokens, inverse-text);
+$inverse-text-disabled: ColorTokenHelpers.defineColorToken($tokens, inverse-text-disabled);
+$inverse-text-weak: ColorTokenHelpers.defineColorToken($tokens, inverse-text-weak);
+$inverse-text-weak-hover: ColorTokenHelpers.defineColorToken($tokens, inverse-text-weak-hover);
+$inverse-text-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  inverse-text-strong
+    
+);
+$inverse-icon: ColorTokenHelpers.defineColorToken($tokens, inverse-icon);
+$inverse-icon-hover: ColorTokenHelpers.defineColorToken($tokens, inverse-icon-hover);
+$inverse-icon-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  inverse-icon-strong 
+);
+$inverse-border: ColorTokenHelpers.defineColorToken($tokens, inverse-border);
+$inverse-border-hover: ColorTokenHelpers.defineColorToken($tokens, inverse-border-hover);
+$inverse-border-active: ColorTokenHelpers.defineColorToken($tokens, inverse-border-active);
+$inverse-border-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  inverse-border-strong
+    
+);
+$inverse-background-hover: ColorTokenHelpers.defineColorToken($tokens, inverse-background-hover);
+$inverse-background-hover-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  inverse-background-hover-rgb
+);
+$inverse-background-active: ColorTokenHelpers.defineColorToken($tokens, inverse-background-active);
+$inverse-background-weak: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  inverse-background-weak 
+);
+$inverse-background-medium: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  inverse-background-medium
+    
+);
+$inverse-background-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  inverse-background-strong 
+);
+$inverse-dark-text: ColorTokenHelpers.defineColorToken($tokens, inverse-dark-text);
+$inverse-dark-text-disabled: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  inverse-dark-text-disabled
+);
+$inverse-dark-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  inverse-dark-background-hover
+);
+$inverse-dark-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  inverse-dark-background-active
+);
+

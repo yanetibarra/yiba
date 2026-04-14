@@ -1,0 +1,22 @@
+@use "asana/web/ui/scrollable/scrollable" as Scrollable;
+@use "asana/web/ui/dropdown/deprecated/menu/items/deprecated_static_menu_item" as
+  DeprecatedStaticMenuItem;
+@use "asana/web/ui/dropdown/deprecated/menu/reskin_menu" as ReskinMenu;
+
+.MenuScrollableSection {
+  margin: -(ReskinMenu.$menu-vPadding) 0;
+  padding: ReskinMenu.$menu-vPadding 0;
+}
+
+.MenuScrollableSection--medium {
+  @include Scrollable.maxHeight(
+    4.5 * DeprecatedStaticMenuItem.$mediumHeight - ReskinMenu.$menu-vPadding
+  );
+}
+
+.MenuScrollableSection--large {
+  @include Scrollable.maxHeight(
+    4.5 * DeprecatedStaticMenuItem.$largeHeight - ReskinMenu.$menu-vPadding
+  );
+}
+

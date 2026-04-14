@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const AlertFillMiniIcon: MiniIconType = defineMiniIcon("AlertFillMiniIcon", "M15.564 2.07A4.07 4.07 0 0 0 12 0a4.07 4.07 0 0 0-3.564 2.069L.558 15.796a4.112 4.112 0 0 0 .007 4.148A4.072 4.072 0 0 0 4.122 22h15.756a4.073 4.073 0 0 0 3.557-2.056 4.11 4.11 0 0 0 .007-4.148L15.564 2.07ZM12 18.5a1.5 1.5 0 1 1 .001-3.001A1.5 1.5 0 0 1 12 18.5Zm1.497-11.417-.5 6a1 1 0 0 1-1.994 0l-.5-6C10.5 6.159 11.158 5.5 12 5.5c.842 0 1.5.659 1.5 1.5 0 .028 0 .056-.003.083Z");

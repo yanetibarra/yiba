@@ -1,0 +1,101 @@
+@use "sass:map";
+@use "sass:list";
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+
+@mixin resetStyles {
+  cursor: pointer;
+  &:focus-visible {
+    outline: FocusStyle.A11y-focusOutline(A11yColorTokens.$a11y-selected-border-active);
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+@mixin colorStyle($color) {
+  color: $color;
+  fill: $color;
+}
+
+@mixin underlineStyle($isUnderlined, $underlineStyle) {
+  text-decoration-style: $underlineStyle;
+
+  @if ($isUnderlined) {
+    text-decoration: underline;
+  }
+}
+
+@mixin linkBaseUnderlineStyle {
+  .LinkBase {
+    @include underlineStyle($isUnderlined: true, $underlineStyle: "solid");
+  }
+}
+
+@mixin primaryLinkStructure($theme) {
+  @include resetStyles;
+
+  @include colorStyle($color: map.get($map: $theme, $key: "defaultColor"));
+  @include underlineStyle($isUnderlined: false, $underlineStyle: solid);
+  $expectedThemeKeys: ("defaultColor", "activeColor", "hoverColor");
+  @each $key, $value in $theme {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  &:active {
+    @include colorStyle($color: map.get($map: $theme, $key: "activeColor"));
+    @include underlineStyle($isUnderlined: true, $underlineStyle: solid);
+  }
+
+  &:hover {
+    @include colorStyle($color: map.get($map: $theme, $key: "hoverColor"));
+    @include underlineStyle($isUnderlined: true, $underlineStyle: solid);
+  }
+}
+
+@mixin secondaryLinkStructure($theme) {
+  @include resetStyles;
+
+  @include colorStyle($color: map.get($map: $theme, $key: "defaultColor"));
+  @include underlineStyle($isUnderlined: true, $underlineStyle: solid);
+
+  &:active {
+    @include colorStyle($color: map.get($map: $theme, $key: "activeColor"));
+    @include underlineStyle($isUnderlined: true, $underlineStyle: solid);
+  }
+
+  &:hover {
+    @include colorStyle($color: map.get($map: $theme, $key: "hoverColor"));
+    @include underlineStyle($isUnderlined: true, $underlineStyle: solid);
+  }
+}
+
+@mixin hiddenLinkStructure($theme) {
+  @include resetStyles;
+
+  @include colorStyle($color: map.get($map: $theme, $key: "defaultColor"));
+  @include underlineStyle($isUnderlined: false, $underlineStyle: none);
+
+  &:active {
+    @include colorStyle($color: map.get($map: $theme, $key: "activeColor"));
+    @include underlineStyle($isUnderlined: true, $underlineStyle: solid);
+  }
+
+  &:hover {
+    @include colorStyle($color: map.get($map: $theme, $key: "hoverColor"));
+    @include underlineStyle($isUnderlined: true, $underlineStyle: solid);
+  }
+}
+
+.LinkBase {
+  &:focus-visible {
+    outline: FocusStyle.A11y-focusOutline(A11yColorTokens.$a11y-selected-border-active);
+  }
+
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+}

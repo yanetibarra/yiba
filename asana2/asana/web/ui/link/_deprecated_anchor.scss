@@ -1,0 +1,6 @@
+@use "asana/web/ui/link/primary_link" as PrimaryLink;
+@use "asana/web/ui/link/link_base" as LinkBase;
+
+.DeprecatedAnchor {
+  @include LinkBase.primaryLinkStructure(PrimaryLink.$theme);
+}

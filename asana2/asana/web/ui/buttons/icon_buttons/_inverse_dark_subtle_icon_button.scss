@@ -1,0 +1,33 @@
+@use "asana/web/ui/scss/tokens/color/inverse/inverse_color_tokens" as InverseColorTokens;
+@use "asana/web/ui/buttons/presentation/button_constants" as ButtonConstants;
+@use "asana/web/ui/buttons/presentation/themeable_icon_button" as ThemeableIconButton;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+
+$themes: (
+  default: (
+    background: transparent,
+    color: InverseColorTokens.$inverse-dark-text,
+  ),
+  hover: (
+    background: InverseColorTokens.$inverse-dark-background-hover,
+    borderColor: transparent,
+    color: InverseColorTokens.$inverse-dark-text,
+  ),
+  active: (
+    background: InverseColorTokens.$inverse-dark-background-active,
+    borderColor: transparent,
+    color: InverseColorTokens.$inverse-dark-text,
+  ),
+  disabled: (
+    background: transparent,
+    color: InverseColorTokens.$inverse-dark-text-disabled,
+  ),
+  focus: (
+    outline: A11yColorTokens.$a11y-selected-border-active-inverse,
+  ),
+);
+
+.InverseDarkSubtleIconButton {
+  @include ThemeableIconButton.applyThemes($themes);
+  @include ThemeableIconButton.borderRadius(ButtonConstants.$borderRadius);
+}

@@ -1,0 +1,43 @@
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/avatar/avatar_photo" as AvatarPhoto;
+@use "luna-ui/src/components/placeholders/placeholder_variables" as PlaceholderVariables;
+@use "asana/web/ui/avatar/facepile/facepile_structure" as FacepileStructure;
+@mixin compactBorderShadow($color) {
+  .FacepilePlaceholder-compact {
+    
+    box-shadow:
+      0 0 0 2px $color,
+      inset 0 0 0 1px rgba(Variables.$black, 0.07);
+    
+  }
+}
+
+.FacepilePlaceholder {
+  
+  
+  
+  @include compactBorderShadow(Variables.$white);
+  display: flex;
+  
+  padding-left: FacepileStructure.$itemSpacing;
+}
+
+.FacepilePlaceholder-avatar--small {
+  @include PlaceholderVariables.PlaceholderCircle(AvatarPhoto.$diameterSmall);
+}
+
+.FacepilePlaceholder-avatar--medium {
+  @include PlaceholderVariables.PlaceholderCircle(AvatarPhoto.$diameterMedium);
+}
+
+.FacepilePlaceholder-avatar--large {
+  @include PlaceholderVariables.PlaceholderCircle(AvatarPhoto.$diameterLarge);
+}
+
+.FacepilePlaceholder-avatar--xlarge {
+  @include PlaceholderVariables.PlaceholderCircle(AvatarPhoto.$diameterXLarge);
+}
+
+.FacepilePlaceholder-compact {
+  margin-left: -(FacepileStructure.$itemSpacing);
+}

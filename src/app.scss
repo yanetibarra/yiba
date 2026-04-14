@@ -1,0 +1,32 @@
+@use "asana/web/ui/scss/tokens/color/navigation/navigation_color_tokens" as NavigationColorTokens;
+
+.App {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: NavigationColorTokens.$navigation-body-background;
+}
+
+.App-body {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    min-height: 0;
+}
+
+.App-main {
+    flex: 1;
+    background-color: NavigationColorTokens.$navigation-body-background;
+    isolation: isolate;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.App-emptyState {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}

@@ -1,0 +1,70 @@
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/modal/modal_scaffold/modal_variables" as ModalVariables;
+
+@mixin _smallResponsive {
+  max-width: 100%;
+  min-width: Variables.$appMinWidth;
+  transition: width Variables.$timing-s ease-out;
+}
+
+@mixin _mediumResponsive {
+  @include ModalVariables.modalResponsiveWidth(
+    ModalVariables.$smallWidth,
+    ModalVariables.$breakpointMediumWidth
+  );
+  @include _smallResponsive;
+}
+
+@mixin _largeResponsive {
+  @include ModalVariables.modalResponsiveWidth(
+    ModalVariables.$mediumWidth,
+    ModalVariables.$breakpointLargeWidthWithPanel
+  );
+  @include _mediumResponsive;
+}
+
+@mixin _xlargeResponsive {
+  @include ModalVariables.modalResponsiveWidth(
+    ModalVariables.$largeWidth,
+    ModalVariables.$breakpointXlargeWidthWithPanel
+  );
+  @include _largeResponsive;
+}
+
+.ModalWrapper {
+  &.ModalWrapper--sizeXsmall {
+    width: ModalVariables.$xsmallWidth;
+  }
+  &.ModalWrapper--sizeSmall {
+    width: ModalVariables.$smallWidth;
+  }
+  &.ModalWrapper--sizeMedium {
+    width: ModalVariables.$mediumWidth;
+  }
+  &.ModalWrapper--sizeLarge {
+    width: ModalVariables.$largeWidth;
+  }
+  &.ModalWrapper--sizeXlarge {
+    width: ModalVariables.$xlargeWidth;
+  }
+
+  &.ModalWrapper--sizeXsmallResponsive {
+    @include _smallResponsive; 
+  }
+  &.ModalWrapper--sizeSmallResponsive {
+    @include _smallResponsive;
+  }
+  &.ModalWrapper--sizeMediumResponsive {
+    @include _mediumResponsive;
+  }
+  &.ModalWrapper--sizeLargeResponsive {
+    @include _largeResponsive;
+  }
+  &.ModalWrapper--sizeXlargeResponsive {
+    @include _xlargeResponsive;
+  }
+
+  &.ModalWrapper--isFullHeight {
+    flex-grow: 1;
+  }
+}

@@ -1,0 +1,25 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/storytelling/storytelling_color_tokens" as
+  StorytellingColorTokens;
+
+.CompactStorytellingModal-assetContainer {
+  align-items: center;
+  display: flex;
+  height: SizingTokens.$sizing-320;
+  justify-content: center;
+  overflow: hidden;
+  width: SizingTokens.$sizing-480;
+
+  .CompactStorytellingModal--blue & {
+    background-color: StorytellingColorTokens.$storytelling-blue-background;
+  }
+  .CompactStorytellingModal--coral & {
+    background-color: StorytellingColorTokens.$storytelling-coral-background;
+  }
+  .CompactStorytellingModal--green & {
+    background-color: StorytellingColorTokens.$storytelling-green-background;
+  }
+  .CompactStorytellingModal--purple & {
+    background-color: StorytellingColorTokens.$storytelling-purple-background;
+  }
+}

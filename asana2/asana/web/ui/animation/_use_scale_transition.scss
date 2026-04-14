@@ -1,0 +1,56 @@
+@use "asana/web/ui/animation/duration_tokens" as DurationTokens;
+@use "asana/web/ui/animation/easing_functions" as EasingFunctions;
+
+.UseScaleTransition {
+  transition-property: transform;
+}
+
+.UseScaleTransition-direction--enter {
+  transition-duration: DurationTokens.$enterSmall;
+  transition-timing-function: EasingFunctions.$enter;
+}
+
+.UseScaleTransition-direction--exit {
+  transition-duration: DurationTokens.$exitSmall;
+  transition-timing-function: EasingFunctions.$exit;
+}
+
+.UseScaleTransition-scale--scaleNone {
+  transform: scale(0.8);
+}
+
+.UseScaleTransition-scale--scaleHalf {
+  transform: scale(0.8);
+}
+
+.UseScaleTransition-scale--scaleFull {
+  transform: scale(1);
+}
+
+.UseScaleTransition-transformOrigin--topLeft {
+  transform-origin: top left;
+}
+.UseScaleTransition-transformOrigin--topRight {
+  transform-origin: top right;
+}
+.UseScaleTransition-transformOrigin--topCenter {
+  transform-origin: top center;
+}
+.UseScaleTransition-transformOrigin--bottomLeft {
+  transform-origin: bottom left;
+}
+.UseScaleTransition-transformOrigin--bottomRight {
+  transform-origin: bottom right;
+}
+.UseScaleTransition-transformOrigin--bottomCenter {
+  transform-origin: bottom center;
+}
+.UseScaleTransition-transformOrigin--centerLeft {
+  transform-origin: center left;
+}
+.UseScaleTransition-transformOrigin--centerRight {
+  transform-origin: center right;
+}
+.UseScaleTransition-transformOrigin--center {
+  transform-origin: center;
+}

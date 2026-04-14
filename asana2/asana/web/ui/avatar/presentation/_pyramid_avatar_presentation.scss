@@ -1,0 +1,43 @@
+@use "asana/web/ui/avatar/helpers/avatar_color_helpers" as AvatarColorHelpers;
+@use "asana/web/ui/avatar/presentation/circle_avatar_themeable_presentation" as
+  PyramidAvatarThemeablePresentation;
+@use "asana/web/ui/scss/variables" as Variables;
+
+$disabledTheme: (
+  "backgroundOverlayColor": AvatarColorHelpers.$defaultDisabledOverlayColor,
+  "backgroundOverlayOpacity": AvatarColorHelpers.$defaultDisabledOverlayOpacity,
+);
+
+@each $color in AvatarColorHelpers.$customizationColors {
+  $defaultTheme: (
+    "background": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "background-primary"),
+  );
+
+  .PyramidAvatarPresentation.PyramidAvatarPresentation--color#{AvatarColorHelpers.classNameForCustomizationPaletteColorName($color)} {
+    &.PyramidAvatarPresentation--default {
+      @include PyramidAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $defaultTheme,
+          "disabled": $disabledTheme,
+        )
+      );
+    }
+
+    &.PyramidAvatarPresentation--interactive {
+      @include PyramidAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $defaultTheme,
+          "disabled": $disabledTheme,
+          "hover": (
+            "backgroundOverlayColor": Variables.$black,
+            "backgroundOverlayOpacity": 0.1,
+          ),
+          "active": (
+            "backgroundOverlayColor": Variables.$black,
+            "backgroundOverlayOpacity": 0.2,
+          ),
+        )
+      );
+    }
+  }
+}

@@ -1,0 +1,28 @@
+
+@use "asana/web/ui/scss/tokens/spacing_token_helpers" as SpacingTokenHelpers;
+
+$spacingTokens: (
+  default: (
+    spacing-0: 0,
+    spacing-4: 4px,
+    spacing-8: 8px,
+    spacing-12: 12px,
+    spacing-16: 16px,
+    spacing-24: 24px,
+    spacing-32: 32px,
+    spacing-48: 48px,
+    spacing-64: 64px,
+    spacing-80: 80px,
+  ),
+);
+
+$spacing-0: SpacingTokenHelpers.defineSpacingScalar($spacingTokens, spacing-0);
+$spacing-4: SpacingTokenHelpers.defineSpacingScalar($spacingTokens, spacing-4);
+$spacing-8: SpacingTokenHelpers.defineSpacingScalar($spacingTokens, spacing-8);
+$spacing-12: SpacingTokenHelpers.defineSpacingScalar($spacingTokens, spacing-12);
+$spacing-16: SpacingTokenHelpers.defineSpacingScalar($spacingTokens, spacing-16);
+$spacing-24: SpacingTokenHelpers.defineSpacingScalar($spacingTokens, spacing-24);
+$spacing-32: SpacingTokenHelpers.defineSpacingScalar($spacingTokens, spacing-32);
+$spacing-48: SpacingTokenHelpers.defineSpacingScalar($spacingTokens, spacing-48);
+$spacing-64: SpacingTokenHelpers.defineSpacingScalar($spacingTokens, spacing-64);
+$spacing-80: SpacingTokenHelpers.defineSpacingScalar($spacingTokens, spacing-80);

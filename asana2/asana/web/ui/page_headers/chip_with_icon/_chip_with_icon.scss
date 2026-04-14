@@ -1,0 +1,61 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "luna-ui/src/components/hub/tile_structure" as TileStructure;
+@use "asana/web/ui/scss/tokens/color/customization/customization_color_tokens" as
+  CustomizationColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "luna-ui/src/components/hub/row_structure" as RowStructure;
+$chipSize: RowStructure.$chipSize;
+$chipRadius: RowStructure.$chipRadius;
+$defaultColor: CustomizationColorTokens.$customization-background;
+
+@mixin chipColorStyle($colorName) {
+  background-color: Variables.customizationPaletteValue($colorName, "core");
+}
+
+@mixin iconColorStyle($colorName) {
+  fill: Variables.customizationPaletteValue($colorName, "core");
+}
+
+@mixin chipStyle($border-radius: $chipRadius, $height: $chipSize) {
+  @include TileStructure.cardBase($border-radius, $height);
+  @include TileStructure.cardBoxShadow;
+  align-items: center;
+  color-adjust: exact; 
+  display: flex;
+  fill: Variables.$white;
+  flex: 0 0 auto;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@mixin iconFillStyleOverride {
+  background-color: ColorTokens.$background-weak;
+  border: 1px solid ColorTokens.$border;
+  fill: ColorTokens.$icon;
+}
+
+.ChipWithIcon {
+  @include chipStyle;
+  background-color: $defaultColor;
+}
+
+.ChipWithIcon--withChipFill {
+  
+  @each $colorName in Variables.$customizationPaletteOptions {
+    &.ChipWithIcon--color#{Variables.classNameForCustomizationPaletteColorName($colorName)} {
+      @include chipColorStyle($colorName);
+    }
+  }
+}
+
+.ChipWithIcon--withIconFill {
+  
+  @include iconFillStyleOverride;
+
+  
+  @each $colorName in Variables.$customizationPaletteOptions {
+    &.ChipWithIcon--color#{Variables.classNameForCustomizationPaletteColorName($colorName)} {
+      @include iconColorStyle($colorName);
+    }
+  }
+}

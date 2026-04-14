@@ -1,0 +1,42 @@
+@use "asana/web/ui/buttons/presentation/themeable_button" as ThemeableButton;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/tokens/color/deprecated/deprecated_color_tokens" as DeprecatedColorTokens;
+@use "asana/web/ui/scss/tokens/color/inverse/inverse_color_tokens" as InverseColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "sass:color";
+
+$disabledBorderColor: rgba(Variables.$white, 0.16);
+$disabledBackgroundColor: rgba(Variables.$white, 0.12);
+
+$defaultTheme: (
+  background: Variables.$white,
+  color: Variables.$black,
+  fill: DeprecatedColorTokens.$deprecated-darkGray1,
+);
+
+$themes: (
+  default: $defaultTheme,
+  hover: (
+    background: color.mix(Variables.$black, Variables.$white, 12%),
+    color: Variables.$black,
+    fill: DeprecatedColorTokens.$deprecated-darkGray1,
+  ),
+  active: (
+    background: color.mix(Variables.$black, Variables.$white, 16%),
+    color: Variables.$black,
+    fill: DeprecatedColorTokens.$deprecated-darkGray1,
+  ),
+  focus: (
+    innerOutline: InverseColorTokens.$inverse-background-weak,
+    outline: A11yColorTokens.$a11y-selected-border-active-inverse,
+  ),
+  disabled: (
+    background: $disabledBackgroundColor,
+    borderColor: $disabledBorderColor,
+    color: rgba(Variables.$white, 0.24),
+  ),
+);
+
+.InversePrimaryButton {
+  @include ThemeableButton.applyThemes($themes);
+}

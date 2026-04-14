@@ -1,0 +1,299 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    upsell-text: (
+      light: #9f6b20,
+      dark: #ecbd85,
+      deuteranopia: #ada654,
+      darkDeuteranopia: #a29b4e,
+    ),
+    upsell-text-hover: (
+      light: #865a1c,
+      dark: #f8d1a2,
+      deuteranopia: #ada654,
+      darkDeuteranopia: #a29b4e,
+    ),
+    upsell-text-strong: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    upsell-icon: (
+      light: #ecbd85,
+      dark: #ecbd85,
+      deuteranopia: #ada654,
+      darkDeuteranopia: #a29b4e,
+    ),
+    upsell-icon-hover: (
+      light: #bf8942,
+      dark: #f8d1a2,
+      deuteranopia: #ada654,
+      darkDeuteranopia: #a29b4e,
+    ),
+    upsell-icon-strong: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    upsell-background: (
+      light: #fef6ee,
+      dark: #372918,
+    ),
+    upsell-background-hover: (
+      light: #feedd9,
+      dark: #443015,
+    ),
+    upsell-background-active: (
+      light: #f6d7b2,
+      dark: #563d1c,
+    ),
+    upsell-background-weak-hover: (
+      light: #fef6ee,
+      dark: #372918,
+    ),
+    upsell-background-weak-active: (
+      light: #feedd9,
+      dark: #443015,
+    ),
+    upsell-background-strong: (
+      light: #ecbd85,
+      dark: #ecbd85,
+    ),
+    upsell-background-strong-hover: (
+      light: #e0aa68,
+      dark: #e0aa68,
+    ),
+    upsell-background-strong-active: (
+      light: #d79c52,
+      dark: #d79c52,
+    ),
+    upsell-border: (
+      light: #ecbd85,
+      dark: #6b4a1d,
+    ),
+  ),
+  blueUpsells: (
+    upsell-text: (
+      light: #335fb5,
+      dark: #789fe8,
+    ),
+    upsell-text-hover: (
+      light: #294e96,
+      dark: #5987dd,
+    ),
+    upsell-text-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    upsell-icon: (
+      light: #335fb5,
+      dark: #4273d1,
+    ),
+    upsell-icon-hover: (
+      light: #335fb5,
+      dark: #4273d1,
+    ),
+    upsell-icon-strong: (
+      light: #fff,
+      dark: #fff,
+    ),
+    upsell-background: (
+      light: #e9f1fe,
+      dark: #131f33,
+    ),
+    upsell-background-hover: (
+      light: #e1ebfc,
+      dark: #1b263c,
+    ),
+    upsell-background-active: (
+      light: #d3e2fc,
+      dark: #1c325c,
+    ),
+    upsell-background-weak-hover: (
+      light: #e1ebfc,
+      dark: #1b263c,
+    ),
+    upsell-background-weak-active: (
+      light: #d3e2fc,
+      dark: #1c325c,
+    ),
+    upsell-background-strong: (
+      light: #4273d1,
+      dark: #4273d1,
+    ),
+    upsell-background-strong-hover: (
+      light: #335fb5,
+      dark: #335fb5,
+    ),
+    upsell-background-strong-active: (
+      light: #335fb5,
+      dark: #335fb5,
+    ),
+    upsell-border: (
+      light: #335fb5,
+      dark: #4273d1,
+    ),
+  ),
+  coralUpsells: (
+    upsell-text: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+    upsell-text-hover: (
+      light: #a9abad,
+      dark: #f2f3f4,
+    ),
+    upsell-text-strong: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+    upsell-icon: (
+      light: #ff584a,
+      dark: #ff584a,
+    ),
+    upsell-icon-hover: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+    upsell-icon-strong: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    upsell-background: (
+      light: #f2f3f4,
+      dark: #404244,
+    ),
+    upsell-background-hover: (
+      light: rgba(55, 23, 23, 0.03),
+      dark: #2c2c2e,
+    ),
+    upsell-background-active: (
+      light: #e8e9ea,
+      dark: #373839,
+    ),
+    upsell-background-weak-hover: (
+      light: #f2f3f4,
+      dark: #1d1f21,
+    ),
+    upsell-background-weak-active: (
+      light: rgba(55, 23, 23, 0.03),
+      dark: #2c2c2e,
+    ),
+    upsell-background-strong: (
+      light: #ff584a,
+      dark: #ff584a,
+    ),
+    upsell-background-strong-hover: (
+      light: #e64c40,
+      dark: #e64c40,
+    ),
+    upsell-background-strong-active: (
+      light: #e3372a,
+      dark: #e3372a,
+    ),
+    upsell-border: (
+      light: #ff584a,
+      dark: #ff584a,
+    ),
+  ),
+  purpleUpsells: (
+    upsell-text: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+    upsell-text-hover: (
+      light: #a9abad,
+      dark: #f2f3f4,
+    ),
+    upsell-text-strong: (
+      light: #fff,
+      dark: #f2f3f4,
+    ),
+    upsell-icon: (
+      light: #6a0085,
+      dark: #6a0085,
+    ),
+    upsell-icon-hover: (
+      light: #570c6a,
+      dark: #570c6a,
+    ),
+    upsell-icon-strong: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    upsell-background: (
+      light: #ffeaff,
+      dark: #404244,
+    ),
+    upsell-background-hover: (
+      light: rgba(55, 23, 23, 0.03),
+      dark: #2c2c2e,
+    ),
+    upsell-background-active: (
+      light: #e8e9ea,
+      dark: #373839,
+    ),
+    upsell-background-weak-hover: (
+      light: #f2f3f4,
+      dark: #1d1f21,
+    ),
+    upsell-background-weak-active: (
+      light: rgba(55, 23, 23, 0.03),
+      dark: #2c2c2e,
+    ),
+    upsell-background-strong: (
+      light: #6a0085,
+      dark: #6a0085,
+    ),
+    upsell-background-strong-hover: (
+      light: #570c6a,
+      dark: #570c6a,
+    ),
+    upsell-background-strong-active: (
+      light: #410e4e,
+      dark: #410e4e,
+    ),
+    upsell-border: (
+      light: #6a0085,
+      dark: #6a0085,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$upsell-text: ColorTokenHelpers.defineColorToken($tokens, upsell-text);
+$upsell-text-hover: ColorTokenHelpers.defineColorToken($tokens, upsell-text-hover);
+$upsell-text-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  upsell-text-strong 
+);
+$upsell-icon: ColorTokenHelpers.defineColorToken($tokens, upsell-icon);
+$upsell-icon-hover: ColorTokenHelpers.defineColorToken($tokens, upsell-icon-hover);
+$upsell-icon-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  upsell-icon-strong 
+);
+$upsell-background: ColorTokenHelpers.defineColorToken($tokens, upsell-background);
+$upsell-background-hover: ColorTokenHelpers.defineColorToken($tokens, upsell-background-hover);
+$upsell-background-active: ColorTokenHelpers.defineColorToken($tokens, upsell-background-active);
+$upsell-background-weak-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  upsell-background-weak-hover
+);
+$upsell-background-weak-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  upsell-background-weak-active
+);
+$upsell-background-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  upsell-background-strong 
+);
+$upsell-background-strong-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  upsell-background-strong-hover 
+);
+$upsell-background-strong-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  upsell-background-strong-active 
+);
+$upsell-border: ColorTokenHelpers.defineColorToken($tokens, upsell-border);
+

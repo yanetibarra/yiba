@@ -1,0 +1,23 @@
+@use "asana/web/ui/forms/text_input/sized_text_input" as SizedTextInput;
+@use "luna-ui/src/components/placeholders/placeholder_variables" as PlaceholderVariables;
+@use "asana/web/ui/buttons/presentation/button_constants" as ButtonConstants;
+@use "asana/web/ui/forms/text_input/text_input" as TextInput;
+
+$borderRadius: ButtonConstants.$borderRadius;
+
+.LoadingPlaceholderTextInput {
+  @include PlaceholderVariables.PlaceholderShimmering;
+  border-radius: $borderRadius;
+  box-sizing: border-box;
+  user-select: none;
+
+  &.LoadingPlaceholderTextInput--small {
+    height: SizedTextInput.$smallHeight;
+    padding: 0 TextInput.$smallHPadding;
+  }
+
+  &.LoadingPlaceholderTextInput--medium {
+    height: SizedTextInput.$mediumHeight;
+    padding: 0 TextInput.$mediumHPadding;
+  }
+}

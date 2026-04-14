@@ -1,0 +1,18 @@
+@use "asana/web/ui/buttons/presentation/button_themeable_presentation" as
+  ButtonThemeablePresentation;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/buttons/presentation/subtle_button_themes" as SubtleButtonThemes;
+
+$themes: SubtleButtonThemes.$themes;
+
+$fontWeight: Variables.$fontWeight-medium;
+
+.SubtleButton {
+  &.SubtleButton--isCompact {
+    @include ButtonThemeablePresentation.smallHPadding(SpacingTokens.$spacing-4);
+    @include ButtonThemeablePresentation.mediumHPadding(SpacingTokens.$spacing-4);
+    @include ButtonThemeablePresentation.largeHPadding(SpacingTokens.$spacing-4);
+    @include ButtonThemeablePresentation.xlargeHPadding(SpacingTokens.$spacing-4);
+  }
+}

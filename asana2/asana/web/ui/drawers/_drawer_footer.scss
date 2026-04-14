@@ -1,0 +1,31 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/drawers/constants/drawer_constants" as DrawerConstants;
+
+$boxStyles: ".DrawerFooter-boxStyles";
+#{$boxStyles} {
+  box-sizing: border-box;
+  height: SizingTokens.$sizing-56;
+  padding: 0 DrawerConstants.$horizontalPadding;
+}
+
+$smallBoxStyles: ".DrawerFooter-boxStyles--spacingSmall";
+#{$smallBoxStyles} {
+  height: SizingTokens.$sizing-48;
+  padding: 0 (DrawerConstants.$horizontalPadding * 0.5);
+}
+$largeBoxStyles: ".DrawerFooter-boxStyles--spacingLarge";
+#{$largeBoxStyles} {
+  height: SizingTokens.$sizing-64;
+  padding: 0 (DrawerConstants.$horizontalPadding * 2);
+}
+
+.DrawerFooter {
+  @extend #{$boxStyles};
+  
+  &.DrawerFooter--spacingSmall {
+    @extend #{$smallBoxStyles};
+  }
+  &.DrawerFooter--spacingLarge {
+    @extend #{$largeBoxStyles};
+  }
+}

@@ -1,0 +1,168 @@
+@use "asana/web/ui/scss/tokens/color/upsell/upsell_color_tokens" as UpsellColorTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "sass:map";
+
+$theme: (
+  "default": (
+    background: ColorTokens.$background-medium,
+    border: ColorTokens.$border,
+    text: ColorTokens.$text-weak,
+    icon: ColorTokens.$icon,
+    background-hover: ColorTokens.$background-hover,
+    border-hover: ColorTokens.$border-hover,
+    text-hover: ColorTokens.$text-weak-hover,
+    icon-hover: ColorTokens.$icon-hover,
+    background-active: ColorTokens.$background-active,
+    border-active: ColorTokens.$border-active,
+  ),
+  "success": (
+    background: ColorTokens.$success-background,
+    border: ColorTokens.$success-border,
+    text: ColorTokens.$success-text,
+    icon: ColorTokens.$success-icon,
+    background-hover: ColorTokens.$success-background-hover,
+    border-hover: ColorTokens.$success-border-hover,
+    text-hover: ColorTokens.$success-text-hover,
+    icon-hover: ColorTokens.$success-icon-hover,
+    background-active: ColorTokens.$success-background-active,
+    border-active: ColorTokens.$success-border-active,
+  ),
+  "warning": (
+    background: ColorTokens.$warning-background,
+    border: ColorTokens.$warning-border,
+    text: ColorTokens.$warning-text,
+    icon: ColorTokens.$warning-icon,
+    background-hover: ColorTokens.$warning-background-hover,
+    border-hover: ColorTokens.$warning-border-hover,
+    text-hover: ColorTokens.$warning-text-hover,
+    icon-hover: ColorTokens.$warning-icon-hover,
+    background-active: ColorTokens.$warning-background-active,
+  ),
+  "upsell": (
+    background: UpsellColorTokens.$upsell-background,
+    border: UpsellColorTokens.$upsell-border,
+    text: UpsellColorTokens.$upsell-text,
+    icon: UpsellColorTokens.$upsell-icon,
+    background-hover: UpsellColorTokens.$upsell-background-hover,
+    text-hover: UpsellColorTokens.$upsell-text-hover,
+    icon-hover: UpsellColorTokens.$upsell-icon-hover,
+    background-active: UpsellColorTokens.$upsell-background-active,
+  ),
+  "danger": (
+    background: ColorTokens.$danger-background,
+    border: ColorTokens.$danger-border,
+    text: ColorTokens.$danger-text,
+    icon: ColorTokens.$danger-icon,
+    background-hover: ColorTokens.$danger-background-hover,
+    border-hover: ColorTokens.$danger-border-hover,
+    text-hover: ColorTokens.$danger-text-hover,
+    icon-hover: ColorTokens.$danger-icon-hover,
+    background-active: ColorTokens.$danger-background-active,
+    border-active: ColorTokens.$danger-border-active,
+  ),
+  "beta": (
+    background: ColorTokens.$beta-background,
+    border: ColorTokens.$beta-border,
+    text: ColorTokens.$beta-text,
+    icon: ColorTokens.$beta-icon,
+    background-hover: ColorTokens.$beta-background-hover,
+    border-hover: ColorTokens.$beta-border-hover,
+    text-hover: ColorTokens.$beta-text-hover,
+    icon-hover: ColorTokens.$beta-icon-hover,
+    background-active: ColorTokens.$beta-background-active,
+    border-active: ColorTokens.$beta-border-active,
+  ),
+  "selected": (
+    background: ColorTokens.$selected-background,
+    border: ColorTokens.$selected-border,
+    text: ColorTokens.$selected-text,
+    icon: ColorTokens.$selected-icon,
+    background-hover: ColorTokens.$selected-background-hover,
+    border-hover: ColorTokens.$selected-border-hover,
+    text-hover: ColorTokens.$selected-text-hover,
+    
+    icon-hover: ColorTokens.$selected-icon,
+    background-active: ColorTokens.$selected-background-active,
+    border-active: ColorTokens.$selected-border-active,
+  ),
+  "success-strong": (
+    background: ColorTokens.$success-background-strong,
+    text: ColorTokens.$success-text-strong,
+    icon: ColorTokens.$success-icon-strong,
+    background-hover: ColorTokens.$success-background-strong-hover,
+    text-hover: ColorTokens.$success-text-strong,
+    icon-hover: ColorTokens.$success-icon-strong,
+    background-active: ColorTokens.$success-background-strong-active,
+  ),
+  "warning-strong": (
+    background: ColorTokens.$warning-background-strong,
+    text: ColorTokens.$warning-text-strong,
+    icon: ColorTokens.$warning-icon-strong,
+    background-hover: ColorTokens.$warning-background-strong-hover,
+    text-hover: ColorTokens.$warning-text-strong,
+    icon-hover: ColorTokens.$warning-icon-strong,
+    background-active: ColorTokens.$warning-background-strong-active,
+  ),
+  "upsell-strong": (
+    background: UpsellColorTokens.$upsell-background-strong,
+    text: UpsellColorTokens.$upsell-text-strong,
+    icon: UpsellColorTokens.$upsell-icon-strong,
+    background-hover: UpsellColorTokens.$upsell-background-strong-hover,
+    text-hover: UpsellColorTokens.$upsell-text-strong,
+    icon-hover: UpsellColorTokens.$upsell-icon-strong,
+    background-active: UpsellColorTokens.$upsell-background-strong-active,
+  ),
+  "danger-strong": (
+    background: ColorTokens.$danger-background-strong,
+    text: ColorTokens.$danger-text-strong,
+    icon: ColorTokens.$danger-icon-strong,
+    background-hover: ColorTokens.$danger-background-strong-hover,
+    text-hover: ColorTokens.$danger-text-strong,
+    icon-hover: ColorTokens.$danger-icon-strong,
+    background-active: ColorTokens.$danger-background-strong-active,
+  ),
+  "beta-strong": (
+    background: ColorTokens.$beta-background-strong,
+    text: ColorTokens.$beta-text-strong,
+    icon: ColorTokens.$beta-icon-strong,
+    background-hover: ColorTokens.$beta-background-strong-hover,
+    text-hover: ColorTokens.$beta-text-strong,
+    icon-hover: ColorTokens.$beta-icon-strong,
+    background-active: ColorTokens.$beta-background-strong-active,
+  ),
+  "selected-strong": (
+    background: ColorTokens.$selected-background-strong,
+    text: ColorTokens.$selected-text-strong,
+    icon: ColorTokens.$selected-icon-strong,
+    background-hover: ColorTokens.$selected-background-strong-hover,
+    text-hover: ColorTokens.$selected-text-strong,
+    icon-hover: ColorTokens.$selected-icon-strong,
+    background-active: ColorTokens.$selected-background-strong-active,
+  ),
+);
+
+$sentiments: map.keys($theme);
+
+@function classNameForSentiment($sentiment) {
+  $sentimentToClassName: (
+    "default": "Default",
+    "success": "Success",
+    "warning": "Warning",
+    "upsell": "Upsell",
+    "danger": "Danger",
+    "beta": "Beta",
+    "selected": "Selected",
+    "success-strong": "SuccessStrong",
+    "warning-strong": "WarningStrong",
+    "upsell-strong": "UpsellStrong",
+    "danger-strong": "DangerStrong",
+    "beta-strong": "BetaStrong",
+    "selected-strong": "SelectedStrong",
+  );
+
+  @return map.get($sentimentToClassName, $sentiment);
+}
+
+@function sentimentValue($sentiment, $usage) {
+  @return map.get(map.get($theme, $sentiment), $usage);
+}

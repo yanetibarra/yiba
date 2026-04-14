@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const ChevronDoubleUpIcon: IconType = defineIcon("ChevronDoubleUpIcon", "M27.69 25.351a1.5 1.5 0 0 1-1.929 2.298l-9.76-8.191-9.762 8.191a1.499 1.499 0 1 1-1.928-2.298l10.726-9a1.5 1.5 0 0 1 1.93 0l10.725 9h-.003Zm-10.727-21a1.5 1.5 0 0 0-1.929 0l-10.725 9a1.5 1.5 0 0 0 1.928 2.298l9.761-8.191 9.761 8.191a1.495 1.495 0 0 0 2.113-.185 1.499 1.499 0 0 0-.185-2.113l-10.726-9h.002Z");

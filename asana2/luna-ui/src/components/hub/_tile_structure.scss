@@ -1,0 +1,150 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/scss/text" as Text;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "sass:map";
+@use "asana/web/ui/scss/variables" as Variables;
+$childSize: SizingTokens.$sizing-120;
+$childSizeSmall: 100px;
+$childMargin: SpacingTokens.$spacing-16;
+
+$nameLineHeight: map.get(Text.$small, "line-height");
+$nameMaxHeight: ($nameLineHeight * 2) + SpacingTokens.$spacing-16;
+$subTitleLineHeight: map.get(Text.$small, "line-height");
+$subTitleMaxHeight: $subTitleLineHeight + SpacingTokens.$spacing-4;
+
+@function calculateTileStructureHeight($childSize) {
+  @return $childSize + $nameMaxHeight + $subTitleMaxHeight + ($childMargin * 2);
+}
+
+@function calculateTileStructureWidth($childSize) {
+  @return $childSize + $childMargin * 2;
+}
+
+$borderRadius: 30px;
+
+$height: calculateTileStructureHeight($childSize);
+$heightSmall: calculateTileStructureHeight($childSizeSmall);
+$width: calculateTileStructureWidth($childSize);
+$widthSmall: calculateTileStructureWidth($childSizeSmall);
+
+$dropZoneColor: ColorTokens.$background-hover;
+
+$hoverAnimationTime: 0.4s;
+$cardRadius: 20px;
+
+@mixin base($height: $height) {
+  border-radius: $borderRadius;
+  box-sizing: border-box;
+  height: $height;
+  min-width: $width;
+  padding: $childMargin 0;
+  width: $width;
+}
+
+@mixin small {
+  height: $heightSmall;
+  min-width: $widthSmall;
+  width: $widthSmall;
+}
+
+@mixin cardBase($border-radius: $cardRadius, $height: $childSize) {
+  border-radius: $border-radius;
+  height: $height;
+  width: $height;
+}
+
+@mixin cardBoxShadow {
+  box-shadow: inset 0 -2px rgba(Variables.$black, 0.05);
+}
+
+@mixin nameBase {
+  box-sizing: border-box;
+  margin-top: SpacingTokens.$spacing-8;
+  padding: 0 SpacingTokens.$spacing-8;
+}
+
+@mixin subTitleBase {
+  box-sizing: border-box;
+  margin-top: SpacingTokens.$spacing-4;
+  padding: 0 SpacingTokens.$spacing-8;
+}
+
+@mixin hovered {
+  background: ColorTokens.$background-hover;
+  transform: translate3d(0, -(SpacingTokens.$spacing-4), 0);
+}
+
+.TileStructure {
+  @include base;
+  align-items: center;
+  display: flex;
+  flex-flow: column;
+  position: relative;
+  transition-duration: $hoverAnimationTime;
+
+  &:hover {
+    @include hovered;
+  }
+
+  
+  .is-dragging & {
+    background: $dropZoneColor;
+    & > * {
+      
+      visibility: hidden;
+    }
+  }
+
+  &:focus-visible {
+    outline: FocusStyle.A11y-focusOutline(A11yColorTokens.$a11y-selected-border-active);
+  }
+}
+
+.TileStructure--sizeSmall {
+  @include small;
+}
+
+.TileStructure-children {
+  height: $childSize;
+  width: $childSize;
+
+  .TileStructure--sizeSmall & {
+    height: $childSizeSmall;
+    width: $childSizeSmall;
+  }
+}
+
+.TileStructure-name {
+  @include nameBase;
+  
+  -webkit-box-orient: vertical;
+  color: ColorTokens.$text;
+  display: -webkit-box;
+  font-size: Variables.$fontSize-base;
+  font-weight: Variables.$fontWeight-medium;
+  
+  
+  -webkit-line-clamp: 2;
+  line-height: $nameLineHeight;
+  max-height: $nameLineHeight * 2;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.TileStructure-subTitle {
+  @include subTitleBase;
+  @include Text.deprecatedApplyStyles(Text.$small);
+
+  color: ColorTokens.$text-weak;
+  fill: ColorTokens.$icon;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+}

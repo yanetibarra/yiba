@@ -1,0 +1,56 @@
+@use "asana/web/ui/colors/sentiment_helpers" as SentimentHelpers;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/pills/presentation/pill_themeable_presentation" as PillThemeablePresentation;
+@use "sass:map";
+
+@mixin colorStyle($sentiment) {
+  $themes: (
+    default: (
+      background: SentimentHelpers.sentimentValue($sentiment, "background"),
+      color: SentimentHelpers.sentimentValue($sentiment, "text"),
+      fill: SentimentHelpers.sentimentValue($sentiment, "icon"),
+    ),
+    hover: (
+      background: SentimentHelpers.sentimentValue($sentiment, "background-hover"),
+      color: SentimentHelpers.sentimentValue($sentiment, "text-hover"),
+      fill: SentimentHelpers.sentimentValue($sentiment, "icon-hover"),
+    ),
+  );
+
+  &.StatusChipPresentation--color#{SentimentHelpers.classNameForSentiment($sentiment)} {
+    @include PillThemeablePresentation.applyThemes(
+      (
+        default: map.get($themes, "default"),
+      )
+    );
+
+    &.StatusChipPresentation--interactive {
+      @include PillThemeablePresentation.applyThemes($themes);
+    }
+  }
+}
+
+@mixin disabledStyle {
+  &.StatusChipPresentation--colorDisabled {
+    @include PillThemeablePresentation.applyThemes(
+      (
+        default: (
+          background: ColorTokens.$background-medium,
+          color: ColorTokens.$text-disabled,
+          fill: ColorTokens.$icon-disabled,
+        ),
+      )
+    );
+  }
+}
+
+.StatusChipPresentation {
+  @each $sentiment in SentimentHelpers.$sentiments {
+    @include colorStyle($sentiment);
+  }
+  @include disabledStyle;
+
+  &.StatusChipPresentation--interactive {
+    cursor: pointer;
+  }
+}

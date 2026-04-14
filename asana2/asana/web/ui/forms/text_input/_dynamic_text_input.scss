@@ -1,0 +1,57 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/forms/text_input/text_input_base" as TextInputBase;
+@use "asana/web/ui/forms/text_input/text_input" as TextInput;
+
+@mixin focusBoxShadow($boxShadow) {
+  &.DynamicTextInput {
+    &:focus-visible {
+      box-shadow: $boxShadow;
+    }
+  }
+}
+
+.DynamicTextInput--small {
+  @include TextInput.small;
+}
+
+.DynamicTextInput--medium {
+  @include TextInput.medium;
+}
+
+.DynamicTextInput {
+  @include TextInputBase.borderColor(transparent);
+
+  background-color: inherit;
+
+  &:hover {
+    @include TextInputBase.borderColor(ColorTokens.$border-hover);
+  }
+
+  &:focus {
+    @include TextInputBase.borderColor(TextInput.$focusedBorderColor);
+    @include TextInputBase.outlineNone;
+    &:focus-visible {
+      box-shadow: FocusStyle.A11y-focusBoxShadow();
+    }
+  }
+
+  &[disabled] {
+    @include TextInputBase.borderColor(ColorTokens.$border);
+    @include TextInputBase.color(ColorTokens.$text-disabled);
+  }
+
+  &.DynamicTextInput--invalid {
+    @include TextInput.invalid;
+
+    &:focus-visible {
+      box-shadow: FocusStyle.A11y-focusBoxShadow(
+        (
+          color: A11yColorTokens.$a11y-selected-border-active,
+          innerColor: ColorTokens.$background-weak,
+        )
+      );
+    }
+  }
+}

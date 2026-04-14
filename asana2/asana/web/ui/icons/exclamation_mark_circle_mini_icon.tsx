@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const ExclamationMarkCircleMiniIcon: MiniIconType = defineMiniIcon("ExclamationMarkCircleMiniIcon", "M11.998 0c-6.617 0-12 5.383-12 12s5.383 12 12 12 12-5.383 12-12-5.383-12-12-12Zm0 22c-5.514 0-10-4.486-10-10s4.486-10 10-10 10 4.486 10 10-4.486 10-10 10Zm1.5-15a.57.57 0 0 1-.004.083l-.5 6a.999.999 0 0 1-1.992 0l-.5-6c-.004-.924.655-1.583 1.496-1.583s1.5.659 1.5 1.5Zm0 10a1.5 1.5 0 1 1-3-.001 1.5 1.5 0 0 1 3 .001Z");

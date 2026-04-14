@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const DownloadIcon: IconType = defineIcon("DownloadIcon", "M16.998 3v17.586l6.293-6.293a.999.999 0 1 1 1.414 1.414l-8 8a.997.997 0 0 1-1.414 0l-8-8a.999.999 0 1 1 1.414-1.414l6.293 6.293V3a1 1 0 1 1 2 0Zm13 18a1 1 0 1 0-2 0v5c0 1.103-.897 2-2 2h-20c-1.103 0-2-.897-2-2v-5a1 1 0 1 0-2 0v5c0 2.206 1.794 4 4 4h20c2.206 0 4-1.794 4-4v-5Z");

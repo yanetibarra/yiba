@@ -1,0 +1,57 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    storytelling-illustration-stroke: (
+      light: #690031,
+      dark: #690031,
+    ),
+    storytelling-illustration-stroke-accent: (
+      light: #690031,
+      dark: #ffeaec,
+    ),
+    storytelling-illustration-fill: (
+      light: #ffeaec,
+      dark: #ffeaec,
+    ),
+    storytelling-illustration-fill-weak: (
+      light: #fff,
+      dark: #fff,
+    ),
+    storytelling-illustration-fill-primary: (
+      light: #ff584a,
+      dark: #ff584a,
+    ),
+    storytelling-illustration-empty-fill: (
+      light: none,
+      dark: none,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$storytelling-illustration-stroke: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  storytelling-illustration-stroke
+);
+$storytelling-illustration-stroke-accent: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  storytelling-illustration-stroke-accent
+);
+$storytelling-illustration-fill: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  storytelling-illustration-fill
+);
+$storytelling-illustration-fill-weak: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  storytelling-illustration-fill-weak
+);
+$storytelling-illustration-fill-primary: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  storytelling-illustration-fill-primary
+);
+$storytelling-illustration-empty-fill: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  storytelling-illustration-empty-fill
+);
+

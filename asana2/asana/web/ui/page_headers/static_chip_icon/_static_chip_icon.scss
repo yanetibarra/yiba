@@ -1,0 +1,50 @@
+@use "asana/web/ui/page_headers/chip_with_icon/chip_with_icon" as ChipWithIcon;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$borderRadius: 6px;
+$_size20: SizingTokens.$sizing-20;
+$_size28: SizingTokens.$sizing-28;
+$_size36: SizingTokens.$sizing-36;
+
+.StaticChipIcon {
+  position: relative;
+
+  &.StaticChipIcon--none .StaticChipIcon-chip {
+    fill: ColorTokens.$icon;
+  }
+
+  @each $colorName in Variables.$customizationPaletteOptions {
+    &.StaticChipIcon--#{$colorName} .StaticChipIcon-chip {
+      fill: Variables.customizationPaletteValue($colorName, "text");
+    }
+  }
+}
+
+.StaticChipIcon--size20 {
+  height: $_size20;
+  width: $_size20;
+
+  .StaticChipIcon-chip {
+    @include ChipWithIcon.chipStyle($borderRadius, $_size20);
+  }
+}
+
+.StaticChipIcon--size28 {
+  height: $_size28;
+  width: $_size28;
+
+  .StaticChipIcon-chip {
+    @include ChipWithIcon.chipStyle($borderRadius, $_size28);
+  }
+}
+
+.StaticChipIcon--size36 {
+  height: $_size36;
+  width: $_size36;
+
+  .StaticChipIcon-chip {
+    @include ChipWithIcon.chipStyle($borderRadius, $_size36);
+  }
+}

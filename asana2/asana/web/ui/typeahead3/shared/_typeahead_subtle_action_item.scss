@@ -1,0 +1,8 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+
+.TypeaheadSubtleActionItem-typeaheadItemStructure {
+  border-top-style: none;
+  font-size: Variables.$fontSize-small;
+  height: SizingTokens.$sizing-32;
+}

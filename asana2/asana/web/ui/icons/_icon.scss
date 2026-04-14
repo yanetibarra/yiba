@@ -1,0 +1,57 @@
+
+$xs: 12px; 
+$s: 14px;
+$m: 16px; 
+$l: 20px;
+$xl: 24px; 
+$xxl: 32px;
+
+.Icon {
+  
+  
+  
+  flex: 0 0 auto;
+  height: $m;
+  width: $m;
+
+  &.Icon--small {
+    height: $m;
+    width: $m;
+  }
+
+  &.Icon--large {
+    height: $xxl;
+    width: $xxl;
+  }
+}
+
+@mixin customSizeDeprecated($size) {
+  .Icon {
+    height: $size;
+    width: $size;
+  }
+}
+
+@mixin verticalAlign($alignment) {
+  .Icon {
+    vertical-align: $alignment;
+  }
+}
+
+@mixin marginRight($margin) {
+  .Icon {
+    margin-right: $margin;
+  }
+}
+
+@mixin marginLeft($margin) {
+  .Icon {
+    margin-left: $margin;
+  }
+}
+
+@mixin fill($fill) {
+  .Icon {
+    fill: $fill;
+  }
+}

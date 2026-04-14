@@ -1,0 +1,1148 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    navigation-search-background: (
+      light: #404244,
+      dark: #404244,
+    ),
+    navigation-search-background-strong: (
+      light: #4f5052,
+      dark: #4f5052,
+    ),
+    navigation-topbar-background: (
+      light: #2a2c2e,
+      dark: #2a2c2e,
+    ),
+    navigation-desktop-tabs-background: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    navigation-sidebar-icon-background: (
+      light: #404244,
+      dark: #404244,
+    ),
+    navigation-sidebar-chevron-background: (
+      light: #4f5052,
+      dark: #4f5052,
+    ),
+    navigation-success-text: (
+      light: #6dad8f,
+      dark: #6dad8f,
+    ),
+    navigation-upsell-background-extra: (
+      light: #756bc4,
+      dark: #756bc4,
+    ),
+    navigation-upsell-background-hover-extra: (
+      light: #a5a0ed,
+      dark: #a5a0ed,
+    ),
+    navigation-upsell-background-active-extra: (
+      light: #a5a0ed,
+      dark: #a5a0ed,
+    ),
+    navigation-upsell-text-extra: (
+      light: #f2f3f4,
+      dark: #f2f3f4,
+    ),
+    navigation-warning-text: (
+      light: #ecbd85,
+      dark: #ecbd85,
+    ),
+    navigation-danger-text: (
+      light: #ef7c8b,
+      dark: #ef7c8b,
+    ),
+    navigation-text: (
+      light: #f2f3f4,
+      dark: #f2f3f4,
+    ),
+    navigation-text-weak: (
+      light: #9ea0a2,
+      dark: #9ea0a2,
+    ),
+    navigation-text-weak-hover: (
+      light: #f2f3f4,
+      dark: #f2f3f4,
+    ),
+    navigation-icon: (
+      light: #9ea0a2,
+      dark: #9ea0a2,
+    ),
+    navigation-icon-hover: (
+      light: #f2f3f4,
+      dark: #f2f3f4,
+    ),
+    navigation-border: (
+      light: #404244,
+      dark: #404244,
+    ),
+    navigation-border-hover: (
+      light: #626364,
+      dark: #626364,
+    ),
+    navigation-border-active: (
+      light: #9ea0a2,
+      dark: #9ea0a2,
+    ),
+    navigation-border-focused: (
+      light: #fff,
+      dark: #fff,
+    ),
+    navigation-border-strong: (
+      light: #626364,
+      dark: #626364,
+    ),
+    navigation-background-hover: (
+      light: rgba(255, 255, 255, 0.06),
+      dark: rgba(255, 255, 255, 0.06),
+    ),
+    navigation-background-active: (
+      light: rgba(255, 255, 255, 0.11),
+      dark: rgba(255, 255, 255, 0.11),
+    ),
+    navigation-background-active-rgb: (
+      static: #fff,
+      light: (
+        255,
+        255,
+        255,
+      ),
+      dark: (
+        255,
+        255,
+        255,
+      ),
+    ),
+    navigation-background-weak: (
+      light: #2a2c2e,
+      dark: #2a2c2e,
+    ),
+    navigation-background-medium: (
+      light: #2a2c2e,
+      dark: #2a2c2e,
+    ),
+    navigation-background-strong: (
+      light: #404244,
+      dark: #404244,
+    ),
+    navigation-body-background: (
+      light: #f2f3f4,
+      dark: #1d1f21,
+    ),
+    navigation-body-background-rgb: (
+      static: #f2f3f4,
+      light: (
+        242,
+        243,
+        244,
+      ),
+      dark: (
+        29,
+        31,
+        33,
+      ),
+    ),
+    navigation-body-background-strong: (
+      light: #e8e9ea,
+      dark: #252728,
+    ),
+    navigation-body-background-strong-rgb: (
+      static: #e8e9ea,
+      light: (
+        232,
+        233,
+        234,
+      ),
+      dark: (
+        37,
+        39,
+        40,
+      ),
+    ),
+    navigation-omnibutton-background: (
+      light: #404244,
+      dark: #404244,
+    ),
+    navigation-omnibutton-background-hover: (
+      light: #611827,
+      dark: #611827,
+    ),
+    navigation-omnibutton-background-active: (
+      light: #7d1d32,
+      dark: #7d1d32,
+    ),
+    navigation-workflow-builder-background-dots: (
+      light: #c4c6c8,
+      dark: #4f5052,
+    ),
+    navigation-portfolio-icon-overlay: (
+      light: rgba(255, 255, 255, 0.4),
+      dark: rgba(30, 31, 33, 0.4),
+    ),
+    navigation-filters-task-icon: (
+      light: #5da182,
+      dark: #5da182,
+      deuteranopia: #62d26f,
+      darkDeuteranopia: #50ab5b,
+    ),
+    navigation-filters-project-icon: (
+      light: #335fb5,
+      dark: #4273d1,
+    ),
+    navigation-filters-contacts-icon: (
+      light: #857bdd,
+      dark: #a5a0ed,
+    ),
+    navigation-filters-contacts-icon-rgb: (
+      static: #857bdd,
+      light: (
+        133,
+        123,
+        221,
+      ),
+      dark: (
+        165,
+        160,
+        237,
+      ),
+    ),
+    navigation-filters-extras-icon: (
+      light: #ff584a,
+      dark: #ff584a,
+    ),
+    navigation-invite-button-background: (
+      light: #252728,
+      dark: #252728,
+    ),
+    navigation-invite-button-background-hover: (
+      light: rgba(255, 255, 255, 0.06),
+      dark: rgba(255, 255, 255, 0.06),
+    ),
+    navigation-invite-button-background-active: (
+      light: rgba(255, 255, 255, 0.11),
+      dark: rgba(255, 255, 255, 0.11),
+    ),
+    navigation-invite-button-border: (
+      light: #4f5052,
+      dark: #4f5052,
+    ),
+    navigation-invite-button-border-hover: (
+      light: #626364,
+      dark: #626364,
+    ),
+    navigation-invite-button-border-active: (
+      light: #9ea0a2,
+      dark: #9ea0a2,
+    ),
+    navigation-help-button-background: (
+      light: transparent,
+      dark: transparent,
+    ),
+    navigation-help-button-background-hover: (
+      light: rgba(255, 255, 255, 0.06),
+      dark: rgba(255, 255, 255, 0.06),
+    ),
+    navigation-help-button-background-active: (
+      light: rgba(255, 255, 255, 0.11),
+      dark: rgba(255, 255, 255, 0.11),
+    ),
+  ),
+  grayNav: (
+    navigation-search-background: (
+      light: #fff,
+      dark: #404244,
+    ),
+    navigation-search-background-strong: (
+      light: #fff,
+      dark: #4f5052,
+    ),
+    navigation-topbar-background: (
+      light: #f2f3f4,
+      dark: #2a2c2e,
+    ),
+    navigation-desktop-tabs-background: (
+      light: #e0e1e3,
+      dark: #1d1f21,
+    ),
+    navigation-sidebar-icon-background: (
+      light: #e8e9ea,
+      dark: #404244,
+    ),
+    navigation-sidebar-chevron-background: (
+      light: #c4c6c8,
+      dark: #4f5052,
+    ),
+    navigation-success-text: (
+      light: #14865e,
+      dark: #6dad8f,
+    ),
+    navigation-upsell-background-extra: (
+      light: #756bc4,
+      dark: #756bc4,
+    ),
+    navigation-upsell-background-hover-extra: (
+      light: #4e4886,
+      dark: #a5a0ed,
+    ),
+    navigation-upsell-background-active-extra: (
+      light: #4e4886,
+      dark: #a5a0ed,
+    ),
+    navigation-upsell-text-extra: (
+      light: #fff,
+      dark: #f2f3f4,
+    ),
+    navigation-warning-text: (
+      light: #865a1c,
+      dark: #ecbd85,
+    ),
+    navigation-danger-text: (
+      light: #b4304c,
+      dark: #ef7c8b,
+    ),
+    navigation-text: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+    navigation-text-weak: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    navigation-text-weak-hover: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+    navigation-icon: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    navigation-icon-hover: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+    navigation-border: (
+      light: #e0e1e3,
+      dark: #404244,
+    ),
+    navigation-border-hover: (
+      light: #a9abad,
+      dark: #626364,
+    ),
+    navigation-border-active: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    navigation-border-focused: (
+      light: #4273d1,
+      dark: #fff,
+    ),
+    navigation-border-strong: (
+      light: #c4c6c8,
+      dark: #626364,
+    ),
+    navigation-background-hover: (
+      light: rgba(37, 39, 40, 0.06),
+      dark: rgba(255, 255, 255, 0.06),
+    ),
+    navigation-background-active: (
+      light: rgba(37, 39, 40, 0.08),
+      dark: rgba(255, 255, 255, 0.11),
+    ),
+    navigation-background-active-rgb: (
+      static: #252728,
+      light: (
+        37,
+        39,
+        40,
+      ),
+      dark: (
+        255,
+        255,
+        255,
+      ),
+    ),
+    navigation-background-weak: (
+      light: #f2f3f4,
+      dark: #2a2c2e,
+    ),
+    navigation-background-medium: (
+      light: #f2f3f4,
+      dark: #2a2c2e,
+    ),
+    navigation-background-strong: (
+      light: #e8e9ea,
+      dark: #404244,
+    ),
+    navigation-body-background: (
+      light: #fff,
+      dark: #1d1f21,
+    ),
+    navigation-body-background-rgb: (
+      static: #fff,
+      light: (
+        255,
+        255,
+        255,
+      ),
+      dark: (
+        29,
+        31,
+        33,
+      ),
+    ),
+    navigation-body-background-strong: (
+      light: #f2f3f4,
+      dark: #252728,
+    ),
+    navigation-body-background-strong-rgb: (
+      static: #f2f3f4,
+      light: (
+        242,
+        243,
+        244,
+      ),
+      dark: (
+        37,
+        39,
+        40,
+      ),
+    ),
+    navigation-omnibutton-background: (
+      light: #fff,
+      dark: #404244,
+    ),
+    navigation-omnibutton-background-hover: (
+      light: #ffe4e6,
+      dark: #611827,
+    ),
+    navigation-omnibutton-background-active: (
+      light: #fac7cb,
+      dark: #7d1d32,
+    ),
+    navigation-workflow-builder-background-dots: (
+      light: #e0e1e3,
+      dark: #4f5052,
+    ),
+
+    navigation-invite-button-background: (
+      light: #fff,
+      dark: #252728,
+    ),
+    navigation-invite-button-background-hover: (
+      light: #f2f3f4,
+      dark: rgba(255, 255, 255, 0.06),
+    ),
+    navigation-invite-button-background-active: (
+      light: #e8e9ea,
+      dark: rgba(255, 255, 255, 0.11),
+    ),
+    navigation-invite-button-border: (
+      light: #c4c6c8,
+      dark: #4f5052,
+    ),
+    navigation-invite-button-border-hover: (
+      light: #a9abad,
+      dark: #626364,
+    ),
+    navigation-invite-button-border-active: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    navigation-help-button-background: (
+      light: transparent,
+      dark: transparent,
+    ),
+    navigation-help-button-background-hover: (
+      light: rgba(55, 23, 23, 0.03),
+      dark: rgba(55, 23, 23, 0.06),
+    ),
+    navigation-help-button-background-active: (
+      light: rgba(55, 23, 23, 0.05),
+      dark: rgba(255, 255, 255, 0.11),
+    ),
+  ),
+  maroon: (
+    navigation-search-background: (
+      light: #fff,
+      dark: #3d2e35,
+    ),
+    navigation-search-background-strong: (
+      light: #fff,
+      dark: #5d4952,
+    ),
+    navigation-topbar-background: (
+      light: #fbf5f7,
+      dark: #33272d,
+    ),
+    navigation-desktop-tabs-background: (
+      light: #ede1e6,
+      dark: #271b21,
+    ),
+    navigation-sidebar-icon-background: (
+      light: #ede1e6,
+      dark: #3d2e35,
+    ),
+    navigation-sidebar-chevron-background: (
+      light: #c8b9bf,
+      dark: #5d4952,
+    ),
+
+    navigation-text: (
+      light: #271b21,
+      dark: #fbf5f7,
+    ),
+    navigation-text-weak: (
+      light: #86707a,
+      dark: #b29fa7,
+    ),
+    navigation-text-weak-hover: (
+      light: #271b21,
+      dark: #fbf5f7,
+    ),
+    navigation-icon: (
+      light: #86707a,
+      dark: #b29fa7,
+    ),
+    navigation-icon-hover: (
+      light: #271b21,
+      dark: #fbf5f7,
+    ),
+    navigation-border: (
+      light: #ede1e6,
+      dark: #3d2e35,
+    ),
+    navigation-border-hover: (
+      light: #b29fa7,
+      dark: #715c66,
+    ),
+    navigation-border-active: (
+      light: #86707a,
+      dark: #b29fa7,
+    ),
+    navigation-border-focused: (
+      light: #4273d1,
+      dark: #fff,
+    ),
+    navigation-border-strong: (
+      light: #c8b9bf,
+      dark: #715c66,
+    ),
+    navigation-background-hover: (
+      light: #f6edf1,
+      dark: #3d2e35,
+    ),
+    navigation-background-active: (
+      light: #ede1e6,
+      dark: #5d4952,
+    ),
+    navigation-background-active-rgb: (
+      static: #ede1e6,
+      light: (
+        237,
+        225,
+        230,
+      ),
+      dark: (
+        93,
+        73,
+        82,
+      ),
+    ),
+    navigation-background-weak: (
+      light: #fbf5f7,
+      dark: #33272d,
+    ),
+    navigation-background-medium: (
+      light: #fbf5f7,
+      dark: #33272d,
+    ),
+    navigation-background-strong: (
+      light: #f6edf1,
+      dark: #3d2e35,
+    ),
+    navigation-body-background: (
+      light: #fbf5f7,
+      dark: #2e2328,
+    ),
+    navigation-body-background-rgb: (
+      static: #fbf5f7,
+      light: (
+        251,
+        245,
+        247,
+      ),
+      dark: (
+        46,
+        35,
+        40,
+      ),
+    ),
+    navigation-body-background-strong: (
+      light: #fbf5f7,
+      dark: #33272d,
+    ),
+    navigation-body-background-strong-rgb: (
+      static: #fbf5f7,
+      light: (
+        251,
+        245,
+        247,
+      ),
+      dark: (
+        51,
+        39,
+        45,
+      ),
+    ),
+    navigation-omnibutton-background: (
+      light: #fff,
+      dark: #271b21,
+    ),
+
+    navigation-workflow-builder-background-dots: (
+      light: #ede1e6,
+      dark: #5d4952,
+    ),
+
+    navigation-invite-button-background: (
+      light: #fff,
+      dark: #271b21,
+    ),
+
+    navigation-invite-button-background-active: (
+      light: #f6edf1,
+      dark: #271b21,
+    ),
+    navigation-invite-button-border: (
+      light: #c8b9bf,
+      dark: #5d4952,
+    ),
+    navigation-invite-button-border-hover: (
+      light: #b29fa7,
+      dark: #715c66,
+    ),
+    navigation-invite-button-border-active: (
+      light: #86707a,
+      dark: #b29fa7,
+    ),
+  ),
+  forest: (
+    navigation-search-background: (
+      light: #fff,
+      dark: #253732,
+    ),
+    navigation-search-background-strong: (
+      light: #fff,
+      dark: #3f554f,
+    ),
+    navigation-topbar-background: (
+      light: #f2f8f6,
+      dark: #212f2b,
+    ),
+    navigation-desktop-tabs-background: (
+      light: #dbe8e4,
+      dark: #15221f,
+    ),
+    navigation-sidebar-icon-background: (
+      light: #dbe8e4,
+      dark: #253732,
+    ),
+    navigation-sidebar-chevron-background: (
+      light: #b1c2bd,
+      dark: #3f554f,
+    ),
+
+    navigation-text: (
+      light: #15221f,
+      dark: #f2f8f6,
+    ),
+    navigation-text-weak: (
+      light: #657d76,
+      dark: #95aaa4,
+    ),
+    navigation-text-weak-hover: (
+      light: #15221f,
+      dark: #f2f8f6,
+    ),
+    navigation-icon: (
+      light: #657d76,
+      dark: #95aaa4,
+    ),
+    navigation-icon-hover: (
+      light: #15221f,
+      dark: #f2f8f6,
+    ),
+    navigation-border: (
+      light: #dbe8e4,
+      dark: #253732,
+    ),
+    navigation-border-hover: (
+      light: #95aaa4,
+      dark: #526962,
+    ),
+    navigation-border-active: (
+      light: #657d76,
+      dark: #95aaa4,
+    ),
+    navigation-border-focused: (
+      light: #4273d1,
+      dark: #fff,
+    ),
+    navigation-border-strong: (
+      light: #b1c2bd,
+      dark: #526962,
+    ),
+    navigation-background-hover: (
+      light: #eaf2f0,
+      dark: #253732,
+    ),
+    navigation-background-active: (
+      light: #dbe8e4,
+      dark: #3f554f,
+    ),
+    navigation-background-active-rgb: (
+      static: #dbe8e4,
+      light: (
+        219,
+        232,
+        228,
+      ),
+      dark: (
+        63,
+        85,
+        79,
+      ),
+    ),
+    navigation-background-weak: (
+      light: #f2f8f6,
+      dark: #212f2b,
+    ),
+    navigation-background-medium: (
+      light: #f2f8f6,
+      dark: #212f2b,
+    ),
+    navigation-background-strong: (
+      light: #eaf2f0,
+      dark: #253732,
+    ),
+    navigation-body-background: (
+      light: #f2f8f6,
+      dark: #1c2a26,
+    ),
+    navigation-body-background-rgb: (
+      static: #f2f8f6,
+      light: (
+        242,
+        248,
+        246,
+      ),
+      dark: (
+        28,
+        42,
+        38,
+      ),
+    ),
+    navigation-body-background-strong: (
+      light: #f2f8f6,
+      dark: #212f2b,
+    ),
+    navigation-body-background-strong-rgb: (
+      static: #f2f8f6,
+      light: (
+        242,
+        248,
+        246,
+      ),
+      dark: (
+        33,
+        47,
+        43,
+      ),
+    ),
+    navigation-omnibutton-background: (
+      light: #fff,
+      dark: #15221f,
+    ),
+
+    navigation-workflow-builder-background-dots: (
+      light: #dbe8e4,
+      dark: #3f554f,
+    ),
+
+    navigation-invite-button-background: (
+      light: #fff,
+      dark: #15221f,
+    ),
+
+    navigation-invite-button-background-active: (
+      light: #eaf2f0,
+      dark: #15221f,
+    ),
+    navigation-invite-button-border: (
+      light: #b1c2bd,
+      dark: #3f554f,
+    ),
+    navigation-invite-button-border-hover: (
+      light: #95aaa4,
+      dark: #526962,
+    ),
+    navigation-invite-button-border-active: (
+      light: #657d76,
+      dark: #95aaa4,
+    ),
+  ),
+  midnight: (
+    navigation-search-background: (
+      light: #fff,
+      dark: #2d3340,
+    ),
+    navigation-search-background-strong: (
+      light: #fff,
+      dark: #485061,
+    ),
+    navigation-topbar-background: (
+      light: #f5f7fc,
+      dark: #272b36,
+    ),
+    navigation-desktop-tabs-background: (
+      light: #e0e5ef,
+      dark: #1b1f29,
+    ),
+    navigation-sidebar-icon-background: (
+      light: #e0e5ef,
+      dark: #2d3340,
+    ),
+    navigation-sidebar-chevron-background: (
+      light: #b8becb,
+      dark: #485061,
+    ),
+
+    navigation-text: (
+      light: #1b1f29,
+      dark: #f5f7fc,
+    ),
+    navigation-text-weak: (
+      light: #6f778a,
+      dark: #9da5b5,
+    ),
+    navigation-text-weak-hover: (
+      light: #1b1f29,
+      dark: #f5f7fc,
+    ),
+    navigation-icon: (
+      light: #6f778a,
+      dark: #9da5b5,
+    ),
+    navigation-icon-hover: (
+      light: #1b1f29,
+      dark: #f5f7fc,
+    ),
+    navigation-border: (
+      light: #e0e5ef,
+      dark: #2d3340,
+    ),
+    navigation-border-hover: (
+      light: #9da5b5,
+      dark: #5b6375,
+    ),
+    navigation-border-active: (
+      light: #6f778a,
+      dark: #9da5b5,
+    ),
+    navigation-border-focused: (
+      light: #4273d1,
+      dark: #fff,
+    ),
+    navigation-border-strong: (
+      light: #b8becb,
+      dark: #5b6375,
+    ),
+    navigation-background-hover: (
+      light: #edf0f7,
+      dark: #2d3340,
+    ),
+    navigation-background-active: (
+      light: #e0e5ef,
+      dark: #485061,
+    ),
+    navigation-background-active-rgb: (
+      static: #e0e5ef,
+      light: (
+        224,
+        229,
+        239,
+      ),
+      dark: (
+        72,
+        80,
+        97,
+      ),
+    ),
+    navigation-background-weak: (
+      light: #f5f7fc,
+      dark: #272b36,
+    ),
+    navigation-background-medium: (
+      light: #f5f7fc,
+      dark: #272b36,
+    ),
+    navigation-background-strong: (
+      light: #edf0f7,
+      dark: #2d3340,
+    ),
+    navigation-body-background: (
+      light: #f5f7fc,
+      dark: #222630,
+    ),
+    navigation-body-background-rgb: (
+      static: #f5f7fc,
+      light: (
+        245,
+        247,
+        252,
+      ),
+      dark: (
+        34,
+        38,
+        48,
+      ),
+    ),
+    navigation-body-background-strong: (
+      light: #f5f7fc,
+      dark: #272b36,
+    ),
+    navigation-body-background-strong-rgb: (
+      static: #f5f7fc,
+      light: (
+        245,
+        247,
+        252,
+      ),
+      dark: (
+        39,
+        43,
+        54,
+      ),
+    ),
+    navigation-omnibutton-background: (
+      light: #fff,
+      dark: #1b1f29,
+    ),
+
+    navigation-workflow-builder-background-dots: (
+      light: #e0e5ef,
+      dark: #485061,
+    ),
+
+    navigation-invite-button-background: (
+      light: #fff,
+      dark: #1b1f29,
+    ),
+
+    navigation-invite-button-background-active: (
+      light: #edf0f7,
+      dark: #1b1f29,
+    ),
+    navigation-invite-button-border: (
+      light: #b8becb,
+      dark: #485061,
+    ),
+    navigation-invite-button-border-hover: (
+      light: #9da5b5,
+      dark: #5b6375,
+    ),
+    navigation-invite-button-border-active: (
+      light: #6f778a,
+      dark: #9da5b5,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$navigation-search-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-search-background 
+);
+$navigation-search-background-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-search-background-strong 
+);
+$navigation-topbar-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-topbar-background
+);
+$navigation-desktop-tabs-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-desktop-tabs-background
+);
+$navigation-sidebar-icon-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-sidebar-icon-background 
+);
+$navigation-sidebar-chevron-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-sidebar-chevron-background 
+);
+$navigation-success-text: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-success-text 
+);
+$navigation-upsell-background-extra: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-upsell-background-extra 
+);
+$navigation-upsell-background-hover-extra: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-upsell-background-hover-extra
+    
+);
+$navigation-upsell-background-active-extra: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-upsell-background-active-extra
+    
+);
+$navigation-upsell-text-extra: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-upsell-text-extra 
+);
+$navigation-warning-text: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-warning-text 
+);
+$navigation-danger-text: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-danger-text 
+);
+$navigation-text: ColorTokenHelpers.defineColorToken($tokens, navigation-text);
+$navigation-text-weak: ColorTokenHelpers.defineColorToken($tokens, navigation-text-weak);
+$navigation-text-weak-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-text-weak-hover
+);
+$navigation-icon: ColorTokenHelpers.defineColorToken($tokens, navigation-icon);
+$navigation-icon-hover: ColorTokenHelpers.defineColorToken($tokens, navigation-icon-hover);
+$navigation-border: ColorTokenHelpers.defineColorToken($tokens, navigation-border);
+$navigation-border-hover: ColorTokenHelpers.defineColorToken($tokens, navigation-border-hover);
+$navigation-border-active: ColorTokenHelpers.defineColorToken($tokens, navigation-border-active);
+$navigation-border-focused: ColorTokenHelpers.defineColorToken($tokens, navigation-border-focused);
+$navigation-border-strong: ColorTokenHelpers.defineColorToken($tokens, navigation-border-strong);
+$navigation-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-background-hover
+);
+$navigation-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-background-active
+);
+$navigation-background-active-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-background-active-rgb
+);
+$navigation-background-weak: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-background-weak
+);
+$navigation-background-medium: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-background-medium
+);
+$navigation-background-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-background-strong
+);
+$navigation-body-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-body-background
+);
+$navigation-body-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-body-background-rgb
+);
+$navigation-body-background-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-body-background-strong
+);
+$navigation-body-background-strong-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-body-background-strong-rgb
+);
+$navigation-omnibutton-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-omnibutton-background
+);
+$navigation-omnibutton-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-omnibutton-background-hover
+);
+$navigation-omnibutton-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-omnibutton-background-active
+);
+$navigation-workflow-builder-background-dots: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-workflow-builder-background-dots
+);
+$navigation-portfolio-icon-overlay: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-portfolio-icon-overlay
+    
+);
+$navigation-filters-task-icon: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-filters-task-icon
+);
+$navigation-filters-project-icon: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-filters-project-icon
+);
+$navigation-filters-contacts-icon: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-filters-contacts-icon
+);
+$navigation-filters-contacts-icon-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-filters-contacts-icon-rgb
+);
+$navigation-filters-extras-icon: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-filters-extras-icon
+);
+$navigation-invite-button-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-invite-button-background
+);
+$navigation-invite-button-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-invite-button-background-hover
+);
+$navigation-invite-button-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-invite-button-background-active
+);
+$navigation-invite-button-border: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-invite-button-border
+);
+$navigation-invite-button-border-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-invite-button-border-hover
+);
+$navigation-invite-button-border-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-invite-button-border-active
+);
+$navigation-help-button-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-help-button-background
+);
+$navigation-help-button-background-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-help-button-background-hover
+);
+$navigation-help-button-background-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  navigation-help-button-background-active
+);
+

@@ -1,0 +1,222 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    custom-task-type-gray-icon: (
+      light: #757677,
+      dark: #9ea0a2,
+    ),
+    custom-task-type-gray-icon-hover: (
+      light: #1d1f21,
+      dark: #f2f3f4,
+    ),
+    custom-task-type-gray-icon-foreground: (
+      light: #fff,
+      dark: #1d1f21,
+    ),
+    custom-task-type-green-icon: (
+      light: #5da182,
+      dark: #5da182,
+    ),
+    custom-task-type-green-icon-hover: (
+      light: #439773,
+      dark: #8bc3a7,
+    ),
+    custom-task-type-green-icon-foreground: (
+      light: #fff,
+      dark: #fff,
+    ),
+    custom-task-type-blue-icon: (
+      light: #58d,
+      dark: #58d,
+    ),
+    custom-task-type-blue-icon-hover: (
+      light: #4876c3,
+      dark: #4876c3,
+    ),
+    custom-task-type-blue-icon-foreground: (
+      light: #fff,
+      dark: #fff,
+    ),
+    custom-task-type-purple-icon: (
+      light: #bb68ce,
+      dark: #bb68ce,
+    ),
+    custom-task-type-purple-icon-hover: (
+      light: #a555b7,
+      dark: #a555b7,
+    ),
+    custom-task-type-purple-icon-foreground: (
+      light: #fff,
+      dark: #fff,
+    ),
+    custom-task-type-red-icon: (
+      light: #e35a71,
+      dark: #d43d5d,
+    ),
+    custom-task-type-red-icon-hover: (
+      light: #d43d5d,
+      dark: #ef7c8b,
+    ),
+    custom-task-type-red-icon-foreground: (
+      light: #fff,
+      dark: #fff,
+    ),
+    custom-task-type-yellow-icon-fill: (
+      light: #b37d35,
+      dark: #ecbd85,
+    ),
+    custom-task-type-yellow-icon-fill-hover: (
+      light: #9f6b20,
+      dark: #f8d1a2,
+    ),
+    custom-task-type-yellow-icon-fill-foreground: (
+      light: #1d1f21,
+      dark: #1d1f21,
+    ),
+    custom-task-type-yellow-icon-outline: (
+      light: #bf8942,
+      dark: #ecbd85,
+    ),
+    custom-task-type-yellow-icon-outline-hover: (
+      light: #b37d35,
+      dark: #f8d1a2,
+    ),
+    custom-task-type-yellow-icon-outline-foreground: (
+      light: #bf8942,
+      dark: #ecbd85,
+    ),
+    custom-task-type-orange-icon: (
+      light: #dc6700,
+      dark: #dc6700,
+    ),
+    custom-task-type-orange-icon-hover: (
+      light: #bf5900,
+      dark: #bf5900,
+    ),
+    custom-task-type-orange-icon-foreground: (
+      light: #fff,
+      dark: #fff,
+    ),
+    custom-task-type-pink-icon: (
+      light: #e85080,
+      dark: #e85080,
+    ),
+    custom-task-type-pink-icon-hover: (
+      light: #d33b6e,
+      dark: #d33b6e,
+    ),
+    custom-task-type-pink-icon-foreground: (
+      light: #fff,
+      dark: #fff,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$custom-task-type-gray-icon: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-gray-icon
+);
+$custom-task-type-gray-icon-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-gray-icon-hover
+);
+$custom-task-type-gray-icon-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-gray-icon-foreground
+);
+$custom-task-type-green-icon: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-green-icon
+);
+$custom-task-type-green-icon-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-green-icon-hover
+);
+$custom-task-type-green-icon-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-green-icon-foreground
+);
+$custom-task-type-blue-icon: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-blue-icon
+);
+$custom-task-type-blue-icon-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-blue-icon-hover
+);
+$custom-task-type-blue-icon-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-blue-icon-foreground
+);
+$custom-task-type-purple-icon: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-purple-icon
+);
+$custom-task-type-purple-icon-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-purple-icon-hover
+);
+$custom-task-type-purple-icon-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-purple-icon-foreground
+);
+$custom-task-type-red-icon: ColorTokenHelpers.defineColorToken($tokens, custom-task-type-red-icon);
+$custom-task-type-red-icon-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-red-icon-hover
+);
+$custom-task-type-red-icon-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-red-icon-foreground
+);
+$custom-task-type-yellow-icon-fill: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-yellow-icon-fill
+);
+$custom-task-type-yellow-icon-fill-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-yellow-icon-fill-hover
+);
+$custom-task-type-yellow-icon-fill-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-yellow-icon-fill-foreground
+);
+$custom-task-type-yellow-icon-outline: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-yellow-icon-outline
+);
+$custom-task-type-yellow-icon-outline-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-yellow-icon-outline-hover
+);
+$custom-task-type-yellow-icon-outline-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-yellow-icon-outline-foreground
+);
+$custom-task-type-orange-icon: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-orange-icon
+);
+$custom-task-type-orange-icon-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-orange-icon-hover
+);
+$custom-task-type-orange-icon-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-orange-icon-foreground
+);
+$custom-task-type-pink-icon: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-pink-icon
+);
+$custom-task-type-pink-icon-hover: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-pink-icon-hover
+);
+$custom-task-type-pink-icon-foreground: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-task-type-pink-icon-foreground
+);
+

@@ -1,0 +1,195 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/text" as Text;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "sass:map";
+@use "asana/web/ui/buttons/presentation/button_constants" as ButtonConstants;
+@use "asana/web/ui/buttons/presentation/button_themeable_presentation" as
+  ButtonThemeablePresentation;
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/forms/text_input/text_input_base" as TextInputBase;
+@use "asana/web/ui/forms/text_input/sized_text_input" as SizedTextInput;
+@use "sass:math";
+
+$borderWidth: SizedTextInput.$borderWidth;
+$borderRadius: ButtonConstants.$borderRadius;
+$focusedBorderColor: ColorTokens.$border-active;
+
+$smallHPadding: ButtonThemeablePresentation.$mediumHPadding;
+$smallHeight: SizedTextInput.$smallHeight;
+$smallVPadding: SizedTextInput.$smallVPadding;
+
+$mediumHPadding: ButtonThemeablePresentation.$largeHPadding;
+$mediumHeight: SizedTextInput.$mediumHeight;
+$mediumVPadding: SizedTextInput.$mediumVPadding;
+
+$expandPadding: SpacingTokens.$spacing-4;
+
+$disabledBackgroundColor: ColorTokens.$background-weak;
+
+@mixin small {
+  @include Text.deprecatedApplyStyles(Text.$small);
+  @include TextInputBase.backgroundColor(ColorTokens.$background-weak);
+  @include TextInputBase.borderWidth($borderWidth);
+  @include TextInputBase.borderStyle(solid);
+  @include TextInputBase.borderColor(ColorTokens.$border-strong);
+  @include TextInputBase.borderRadius($borderRadius);
+  @include TextInputBase.padding(0 $smallHPadding);
+  @include TextInputBase.placeholderColor(ColorTokens.$text-weak);
+  box-sizing: border-box;
+}
+
+@mixin medium {
+  @include Text.deprecatedApplyStyles(Text.$body);
+  @include TextInputBase.backgroundColor(ColorTokens.$background-weak);
+  @include TextInputBase.borderWidth($borderWidth);
+  @include TextInputBase.borderStyle(solid);
+  @include TextInputBase.borderColor(ColorTokens.$border-strong);
+  @include TextInputBase.borderRadius($borderRadius);
+  @include TextInputBase.padding(0 $mediumHPadding);
+  @include TextInputBase.placeholderColor(ColorTokens.$text-weak);
+  box-sizing: border-box;
+}
+
+@mixin contentLeftAlign($leftMargin) {
+  @include TextInputBase.width(calc(100% + #{$leftMargin}));
+  margin-left: calc(-1 * $leftMargin);
+}
+
+@mixin hovered {
+  @include TextInputBase.borderColor(ColorTokens.$border-hover);
+}
+
+@mixin focused {
+  @include TextInputBase.borderColor($focusedBorderColor);
+  @include TextInputBase.outlineNone;
+}
+
+@mixin disabled {
+  @include TextInputBase.backgroundColor($disabledBackgroundColor);
+  @include TextInputBase.borderColor(ColorTokens.$border);
+  @include TextInputBase.color(ColorTokens.$text-disabled);
+}
+
+@mixin invalid {
+  @include TextInputBase.borderColor(ColorTokens.$danger-border);
+
+  &:hover {
+    @include TextInputBase.borderColor(ColorTokens.$danger-border-hover);
+  }
+
+  &:focus {
+    @include TextInputBase.borderColor(ColorTokens.$danger-border-active);
+  }
+}
+
+@mixin dynamic {
+  @include TextInputBase.borderColor(transparent);
+  &:hover {
+    @include TextInputBase.borderColor(ColorTokens.$border-hover);
+  }
+  &:focus {
+    @include TextInputBase.borderColor($focusedBorderColor);
+  }
+  &.TextInput--invalid {
+    @include invalid;
+  }
+}
+
+@mixin expandTextArea {
+  @include TextInputBase.padding($expandPadding);
+  margin: (-$expandPadding);
+}
+
+@mixin insetLeft($left) {
+  &.TextInput--small {
+    @include TextInputBase.paddingLeft(calc(#{$smallHPadding} + #{$left}));
+  }
+
+  &.TextInput--medium {
+    @include TextInputBase.paddingLeft(calc(#{$mediumHPadding} + #{$left}));
+  }
+}
+
+@mixin insetRight($right) {
+  &.TextInput--small {
+    @include TextInputBase.paddingRight(calc(#{$smallHPadding} + #{$right}));
+  }
+
+  &.TextInput--medium {
+    @include TextInputBase.paddingRight(calc(#{$mediumHPadding} + #{$right}));
+  }
+}
+
+@mixin width($width) {
+  @include TextInputBase.width($width);
+}
+
+@mixin onColor($palette) {
+  @include TextInputBase.backgroundColor(transparent);
+  @include TextInputBase.color(map.get($palette, "light"));
+  @include TextInputBase.placeholderColor(map.get($palette, "core"));
+  @include TextInputBase.disabledColor(map.get($palette, "core"));
+}
+
+@mixin focusBoxShadow($boxShadow) {
+  &.TextInput {
+    &:focus-visible {
+      box-shadow: $boxShadow;
+    }
+  }
+}
+
+.TextInput--small {
+  @include small;
+
+  &.TextInput--playgroundBorderRadiusSoft {
+    border-radius: math.div($smallHeight, 2);
+  }
+
+  &.TextInput--playgroundBorderRadiusSharp {
+    border-radius: 2px;
+  }
+}
+
+.TextInput--medium {
+  @include medium;
+
+  &.TextInput--playgroundBorderRadiusSoft {
+    border-radius: math.div($mediumHeight, 2);
+  }
+
+  &.TextInput--playgroundBorderRadiusSharp {
+    border-radius: 2px;
+  }
+}
+
+.TextInput {
+  &:hover {
+    @include hovered;
+  }
+
+  &:focus {
+    @include focused;
+    &:focus-visible {
+      box-shadow: FocusStyle.A11y-focusBoxShadow();
+    }
+  }
+
+  &[disabled] {
+    @include disabled;
+  }
+
+  &.TextInput--invalid {
+    @include invalid;
+
+    &:focus-visible {
+      box-shadow: FocusStyle.A11y-focusBoxShadow(
+        (
+          color: A11yColorTokens.$a11y-selected-border-active,
+          innerColor: ColorTokens.$background-weak,
+        )
+      );
+    }
+  }
+}

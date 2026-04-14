@@ -1,0 +1,35 @@
+@use "sass:map";
+@use "asana/web/ui/scss/tokens/design_token_theme_selectors" as DesignTokenThemeSelectors;
+@use "asana/web/ui/scss/experiments/experiments" as Experiments;
+
+@mixin zIndexTokenVariables($tokens) {
+  @if not map.has-key($tokens, default) {
+    @error "No default tokens defined";
+  } @else {
+    @each $themeName, $themeDefinitions in $tokens {
+      @if $themeName == "default" {
+        :root {
+          @each $name, $value in $themeDefinitions {
+            --#{$name}: #{$value};
+          }
+        }
+      } @else {
+        :root {
+          @include DesignTokenThemeSelectors.whenTheme("" + $themeName) {
+            @each $name, $value in $themeDefinitions {
+              --#{$name}: #{$value};
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@function defineZIndexToken($tokens, $name) {
+  @if (Experiments.$solCssVariableTokens) {
+    @return var(--#{$name});
+  } @else {
+    @return map.get(map.get($tokens, default), $name);
+  }
+}

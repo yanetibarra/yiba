@@ -1,0 +1,84 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/dropdown/deprecated/menu/items/deprecated_static_menu_item" as
+  DeprecatedStaticMenuItem;
+
+$selectStylePadding: DeprecatedStaticMenuItem.$selectedIconSize + SpacingTokens.$spacing-24;
+
+@mixin button {
+  align-items: center;
+  color: ColorTokens.$text;
+  display: flex;
+  height: DeprecatedStaticMenuItem.$mediumHeight;
+  padding: 0 DeprecatedStaticMenuItem.$horizontalPadding;
+  position: relative;
+
+  &:hover {
+    
+    color: ColorTokens.$text;
+    text-decoration: none;
+  }
+
+  
+  &.is-highlighted {
+    background-color: ColorTokens.$background-hover;
+  }
+}
+
+@mixin buttonAlignBaseline {
+  &.DeprecatedStaticMenuItemBase-button {
+    align-items: baseline;
+  }
+}
+
+.DeprecatedStaticMenuItemBase-button {
+  @include button;
+
+  fill: ColorTokens.$icon;
+
+  
+  &.DeprecatedStaticMenuItemBase--medium {
+    height: DeprecatedStaticMenuItem.$mediumHeight;
+  }
+
+  &.DeprecatedStaticMenuItemBase--large {
+    height: DeprecatedStaticMenuItem.$largeHeight;
+  }
+
+  &.DeprecatedStaticMenuItemBase--flexible {
+    height: DeprecatedStaticMenuItem.$flexibleHeight;
+  }
+  
+  .Menu--select & {
+    padding-left: $selectStylePadding;
+  }
+
+  &.DeprecatedStaticMenuItemBase--dangerous {
+    color: ColorTokens.$danger-text;
+    fill: ColorTokens.$danger-icon;
+
+    &:hover {
+      color: ColorTokens.$danger-text-hover;
+      fill: ColorTokens.$danger-icon-hover;
+    }
+  }
+}
+
+.DeprecatedStaticMenuItemBase--select {
+  padding-left: $selectStylePadding;
+}
+
+.DeprecatedStaticMenuItemBase--disabled {
+  color: ColorTokens.$text-disabled;
+  fill: ColorTokens.$icon-disabled;
+
+  
+  &.is-highlighted,
+  &:hover {
+    background: ColorTokens.$background-weak;
+    color: ColorTokens.$text-disabled;
+    cursor: default;
+    fill: ColorTokens.$icon-disabled;
+  }
+  
+}

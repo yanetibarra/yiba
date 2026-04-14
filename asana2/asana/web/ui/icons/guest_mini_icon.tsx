@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const GuestMiniIcon: MiniIconType = defineMiniIcon("GuestMiniIcon", "M22,20.6V14c0-1.1-0.9-2-2-2h-6V4c0-1.1-0.9-2-2-2L3.4,2L1.7,0.3L0.3,1.7l22,22l1.4-1.4L22,20.6z M9.4,7.9 L7.4,6H9c0.6,0,1,0.4,1,1C10,7.4,9.7,7.8,9.4,7.9z M16,20l2,2H1c-0.6,0-1-0.4-1-1s0.4-1,1-1h1V6l2,2v12h8v-4l2,2v2H16z M6,11 c0-0.3,0.1-0.5,0.3-0.7L8,12H7C6.4,12,6,11.6,6,11z M6,15c0-0.6,0.4-1,1-1h2c0.6,0,1,0.4,1,1s-0.4,1-1,1H7C6.4,16,6,15.6,6,15z");

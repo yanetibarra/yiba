@@ -1,0 +1,43 @@
+@mixin dragCursor {
+  
+  
+  cursor: move;
+  cursor: grab;
+  
+}
+
+@mixin whenCanDrag {
+  .DragScrollListener--canDrag & {
+    @content;
+  }
+}
+
+.DragScrollListener {
+  &--canDrag {
+    @include dragCursor;
+  }
+
+  &--dragging {
+    
+    
+    &,
+    & * {
+      
+      
+      cursor: move;
+      cursor: grabbing;
+      
+    }
+  }
+
+  
+  
+  textarea,
+  select,
+  input,
+  [contenteditable],
+  .LayerPositioner {
+    cursor: auto;
+  }
+}
+

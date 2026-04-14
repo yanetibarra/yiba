@@ -1,0 +1,47 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+
+$cellsPerRow: 8;
+$cellSize: 20px;
+$cellSize--large: 44px;
+
+$cellSpacing: 4px;
+
+$ColorPickerCell-borderRadius--large: 10px;
+$ColorPickerCellsContainer-width--large: SizingTokens.$sizing-400;
+
+.DeprecatedColorPicker {
+  display: flex;
+  flex-direction: column;
+  padding: SpacingTokens.$spacing-24;
+  width: $cellSize * $cellsPerRow + $cellSpacing * ($cellsPerRow - 1);
+
+  &.DeprecatedColorPicker--large {
+    width: $cellSize--large * $cellsPerRow + $cellSpacing * ($cellsPerRow - 1);
+  }
+}
+
+.DeprecatedColorPicker-cellsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -($cellSpacing * 0.5);
+  &.DeprecatedColorPicker-cellsContainer--large {
+    width: $ColorPickerCellsContainer-width--large;
+  }
+}
+
+.DeprecatedColorPicker-cell {
+  height: $cellSize;
+  margin: $cellSpacing * 0.5; 
+  width: $cellSize;
+
+  &.DeprecatedColorPicker-cell--large {
+    border-radius: $ColorPickerCell-borderRadius--large;
+    height: $cellSize--large;
+    width: $cellSize--large;
+  }
+}
+
+.DeprecatedColorPicker-button {
+  margin-top: $cellSpacing;
+}

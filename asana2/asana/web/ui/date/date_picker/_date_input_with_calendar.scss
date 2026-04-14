@@ -1,0 +1,4 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+.DateInputWithCalendar-dropdown {
+  padding: SpacingTokens.$spacing-8;
+}

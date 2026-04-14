@@ -1,0 +1,11 @@
+@use "asana/web/ui/modal/modal_scaffold/modal_variables" as ModalVariables;
+@use "asana/web/ui/modal/modal_with_stepper/modal_stepper" as ModalStepper;
+@use "asana/web/ui/modal/modal_with_stepper/modal_with_stepper" as ModalWithStepper;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+.ModalWithStepperContent {
+  @include ModalWithStepper.transitionContent;
+
+  background-color: ColorTokens.$background-weak;
+  padding: ModalStepper.$padding ModalVariables.$smallHorizontalPadding;
+}

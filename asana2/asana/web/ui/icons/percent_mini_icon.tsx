@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const PercentMiniIcon: MiniIconType = defineMiniIcon("PercentMiniIcon", "m23.706 1.707-22 22a.997.997 0 0 1-1.414 0 .999.999 0 0 1 0-1.414l22-22a.999.999 0 1 1 1.414 1.414ZM0 5c0-2.757 2.243-5 5-5s5 2.243 5 5-2.243 5-5 5-5-2.243-5-5Zm2 0c0 1.654 1.346 3 3 3s3-1.346 3-3-1.346-3-3-3-3 1.346-3 3Zm22 14c0 2.757-2.243 5-5 5s-5-2.243-5-5 2.243-5 5-5 5 2.243 5 5Zm-2 0c0-1.654-1.346-3-3-3s-3 1.346-3 3 1.346 3 3 3 3-1.346 3-3Z");

@@ -1,0 +1,83 @@
+@use "asana/web/ui/forms/text_input/text_input" as TextInput;
+@use "asana/web/ui/forms/text_input/sized_text_input" as SizedTextInput;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/forms/text_input/text_input_base" as TextInputBase;
+
+$minHeight: 70px;
+$lineHeight: SizedTextInput.$mediumLineHeight;
+$verticalPadding: SizedTextInput.$mediumVPadding;
+
+@mixin backgroundColor($backgroundColor) {
+  &.SimpleTextarea {
+    @include TextInputBase.backgroundColor($backgroundColor);
+  }
+}
+
+@mixin base {
+  @include TextInput.medium;
+  line-height: $lineHeight;
+
+  min-height: $minHeight;
+  overflow-wrap: break-word;
+  padding-bottom: $verticalPadding;
+  padding-top: $verticalPadding;
+  resize: none;
+  white-space: pre-wrap;
+}
+
+@mixin disabledColor($color) {
+  .SimpleTextarea:disabled {
+    color: $color;
+    -webkit-text-fill-color: $color;
+  }
+}
+
+@mixin disableFocusStatesA11y {
+  &.SimpleTextarea {
+    &:focus-visible {
+      box-shadow: none;
+    }
+  }
+}
+
+@mixin disableFocusStateBoxShadow {
+  &.SimpleTextarea {
+    &:focus-visible {
+      box-shadow: none;
+    }
+  }
+}
+
+.SimpleTextarea {
+  @include base;
+
+  &:hover {
+    @include TextInput.hovered;
+  }
+  &.SimpleTextarea--dynamic {
+    @include TextInput.dynamic;
+  }
+  &.SimpleTextarea--invalid {
+    @include TextInput.invalid;
+
+    &:focus-visible {
+      box-shadow: FocusStyle.A11y-focusBoxShadow(
+        (
+          color: A11yColorTokens.$a11y-selected-border-active,
+          innerColor: ColorTokens.$background-weak,
+        )
+      );
+    }
+  }
+  &:focus {
+    @include TextInput.focused;
+    &:focus-visible {
+      box-shadow: FocusStyle.A11y-focusBoxShadow();
+    }
+  }
+  &:disabled {
+    @include TextInput.disabled;
+  }
+}

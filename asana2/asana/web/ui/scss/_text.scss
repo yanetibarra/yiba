@@ -1,0 +1,109 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "sass:map";
+
+$h1: (
+  color: ColorTokens.$text,
+  font-family: Variables.$fontFamily-base,
+  font-size: Variables.$fontSize-huge,
+  font-weight: Variables.$fontWeight-light,
+  line-height: 56px,
+);
+
+$h2: (
+  color: ColorTokens.$text,
+  font-family: Variables.$fontFamily-base,
+  font-size: Variables.$fontSize-jumbo,
+  font-weight: Variables.$fontWeight-normal,
+  line-height: 40px,
+);
+
+$h3: (
+  font-family: Variables.$fontFamily-base,
+  font-size: Variables.$fontSize-larger,
+  font-weight: Variables.$fontWeight-title,
+  
+  line-height: 32px,
+);
+
+$h4: (
+  font-family: Variables.$fontFamily-base,
+  font-size: Variables.$fontSize-xlarge,
+  font-weight: Variables.$fontWeight-title,
+  line-height: 28px,
+);
+
+$h5: (
+  font-family: Variables.$fontFamily-base,
+  font-size: Variables.$fontSize-large,
+  font-weight: Variables.$fontWeight-medium,
+  line-height: 20px,
+);
+
+$h6: (
+  color: ColorTokens.$text-weak,
+  font-family: Variables.$fontFamily-base,
+  font-size: Variables.$fontSize-base,
+  font-weight: Variables.$fontWeight-medium,
+  line-height: 20px,
+);
+
+$small: (
+  font-family: Variables.$fontFamily-base,
+  font-size: Variables.$fontSize-small,
+  line-height: 18px,
+);
+
+$body: (
+  font-family: Variables.$fontFamily-base,
+  font-size: Variables.$fontSize-base,
+  font-weight: Variables.$fontWeight-base,
+  line-height: 22px,
+);
+
+$large: (
+  font-family: Variables.$fontFamily-base,
+  font-size: Variables.$fontSize-large,
+  line-height: 24px,
+  color: ColorTokens.$text-weak,
+);
+
+$xlarge: (
+  font-family: Variables.$fontFamily-base,
+  font-size: Variables.$fontSize-xlarge,
+  line-height: 28px,
+);
+
+$validationErrorMessage: (
+  color: ColorTokens.$danger-text,
+  font-size: map.get($small, "font-size"),
+  line-height: map.get($small, "line-height"),
+);
+
+@mixin deprecatedApplyStyles($style) {
+  color: map.get($style, "color");
+  font-family: map.get($style, "font-family");
+  font-size: map.get($style, "font-size");
+  font-weight: map.get($style, "font-weight");
+  line-height: map.get($style, "line-height");
+  text-transform: map.get($style, "text-transform");
+
+  
+  
+  
+  
+  
+}
+
+$styles: (
+  "h1": $h1,
+  "h2": $h2,
+  "h3": $h3,
+  "h4": $h4,
+  "h5": $h5,
+  "h6": $h6,
+  "small": $small,
+  "medium": $body,
+  "large": $large,
+  "xlarge": $xlarge,
+);

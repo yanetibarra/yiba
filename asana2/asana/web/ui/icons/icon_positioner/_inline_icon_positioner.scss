@@ -1,0 +1,12 @@
+@use "asana/web/ui/scss/text" as Text;
+@use "sass:map";
+
+.InlineIconPositioner {
+  vertical-align: top;
+
+  @each $size, $textStyle in Text.$styles {
+    &.InlineIconPositioner--#{$size} {
+      height: map.get($textStyle, "line-height");
+    }
+  }
+}

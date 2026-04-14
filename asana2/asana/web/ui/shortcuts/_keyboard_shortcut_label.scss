@@ -1,0 +1,63 @@
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/inverse/inverse_color_tokens" as InverseColorTokens;
+
+$smallKeyHeight: SizingTokens.$sizing-16;
+$keyHeight: SizingTokens.$sizing-20;
+$largeKeyHeight: SizingTokens.$sizing-36;
+$borderRadius: BorderRadiusTokens.$small;
+$borderWidth: 1px;
+
+.KeyboardShortcutLabel {
+  display: inline-flex;
+}
+
+.KeyboardShortcutLabel-key {
+  background-color: ColorTokens.$background-medium;
+  border: $borderWidth solid ColorTokens.$border;
+  border-radius: $borderRadius;
+  box-sizing: border-box;
+  color: ColorTokens.$text-weak;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-family: Variables.$fontFamily-monospace;
+  font-size: Variables.$fontSize-base;
+  height: $keyHeight;
+  justify-content: center;
+  line-height: $keyHeight - 2px;
+  min-width: $keyHeight;
+  padding: 0 SpacingTokens.$spacing-4;
+
+  &:not(:first-child) {
+    margin-left: SpacingTokens.$spacing-4;
+  }
+
+  .KeyboardShortcutLabel--dark & {
+    background-color: InverseColorTokens.$inverse-background-medium;
+    border-color: InverseColorTokens.$inverse-border-active;
+    color: InverseColorTokens.$inverse-text;
+  }
+
+  .KeyboardShortcutLabel--small & {
+    font-size: Variables.$fontSize-small;
+    font-weight: Variables.$fontWeight-title;
+    height: $smallKeyHeight;
+    line-height: $smallKeyHeight - 2px;
+    min-width: $smallKeyHeight;
+  }
+
+  .KeyboardShortcutLabel--large & {
+    font-size: Variables.$fontSize-larger;
+    font-weight: Variables.$fontWeight-title;
+    height: $largeKeyHeight;
+    line-height: $largeKeyHeight - 2px;
+    min-width: $largeKeyHeight;
+  }
+
+  &.KeyboardShortcutLabel-key--isMacSymbol {
+    font-family: Variables.$fontFamily-base;
+  }
+}

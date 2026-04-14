@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const ExclamationMarkCircleIcon: IconType = defineIcon("ExclamationMarkCircleIcon", "M15.998 0c-8.822 0-16 7.178-16 16s7.178 16 16 16 16-7.178 16-16-7.178-16-16-16Zm0 30c-7.72 0-14-6.28-14-14s6.28-14 14-14 14 6.28 14 14-6.28 14-14 14Zm2-20a.917.917 0 0 1-.007.117l-1 8.5a1 1 0 0 1-1.986 0l-1-8.5a.917.917 0 0 1-.007-.117c0-1.14.86-2 2-2 1.141 0 2 .86 2 2Zm-.5 13a1.5 1.5 0 1 1-3-.001 1.5 1.5 0 0 1 3 .001Z");

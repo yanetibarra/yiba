@@ -1,0 +1,32 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    custom-field-nudge-background: (
+      light: #fff3f2,
+      dark: #440120,
+    ),
+    custom-field-nudge-border: (
+      light: #ffe3e0,
+      dark: #690031,
+    ),
+    custom-field-nudge-text: (
+      light: #690031,
+      dark: #fff5f6,
+    ),
+    custom-field-nudge-icon: (
+      light: #690031,
+      dark: #fff5f6,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$custom-field-nudge-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  custom-field-nudge-background
+);
+$custom-field-nudge-border: ColorTokenHelpers.defineColorToken($tokens, custom-field-nudge-border);
+$custom-field-nudge-text: ColorTokenHelpers.defineColorToken($tokens, custom-field-nudge-text);
+$custom-field-nudge-icon: ColorTokenHelpers.defineColorToken($tokens, custom-field-nudge-icon);
+

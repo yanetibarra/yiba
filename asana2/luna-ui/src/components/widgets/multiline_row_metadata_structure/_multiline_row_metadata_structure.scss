@@ -1,0 +1,55 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/text" as Text;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "sass:map";
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/color/deprecated/deprecated_color_tokens" as DeprecatedColorTokens;
+
+$metadataText: Text.$small;
+$metadataTextLineHeight: map.get($metadataText, "font-size") * 1.2;
+$rightChildrenHMargin: SpacingTokens.$spacing-16;
+
+.MultilineRowMetadataStructure {
+  align-items: center;
+  display: flex;
+  min-width: 1px;
+}
+
+.MultilineRowMetadataStructure-rightChildren {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  margin-left: $rightChildrenHMargin;
+  min-width: 1px;
+}
+
+.MultilineRowMetadataStructure-title {
+  align-items: center;
+  color: ColorTokens.$text;
+  display: flex;
+  flex-direction: row;
+  font-weight: Variables.$fontWeight-medium;
+  overflow: visible;
+}
+
+.MultilineRowMetadataStructure-metadata {
+  @include Text.deprecatedApplyStyles($metadataText);
+
+  color: ColorTokens.$text-weak;
+  display: flex;
+  fill: DeprecatedColorTokens.$deprecated-mediumGray;
+  line-height: $metadataTextLineHeight;
+  margin-top: SpacingTokens.$spacing-4;
+  overflow: hidden;
+}
+
+.MultilineRowMetadataStructure-metadataItem {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  &:not(:last-child)::after {
+    
+    content: "\00B7";
+    padding: 0 SpacingTokens.$spacing-4;
+  }
+}

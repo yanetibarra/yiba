@@ -1,0 +1,144 @@
+@use "asana/web/ui/avatar/presentation/squircle_avatar_themeable_presentation" as
+  SquircleAvatarThemeablePresentation;
+@use "asana/web/ui/scss/tokens/color/avatar/avatar_color_tokens" as AvatarColorTokens;
+@use "sass:map";
+
+@mixin _applyDefaultTheme() {
+  $default: (
+    "background": AvatarColorTokens.$avatar-tertiary-background,
+    "icon": AvatarColorTokens.$avatar-tertiary-icon,
+    "border": AvatarColorTokens.$avatar-tertiary-border,
+  );
+  $hover: (
+    "background": AvatarColorTokens.$avatar-tertiary-background-hover,
+    "icon": AvatarColorTokens.$avatar-tertiary-icon-hover,
+    "border": AvatarColorTokens.$avatar-tertiary-border-hover,
+  );
+  $active: (
+    "background": AvatarColorTokens.$avatar-tertiary-background-active,
+    "icon": AvatarColorTokens.$avatar-tertiary-icon-active,
+    "border": AvatarColorTokens.$avatar-tertiary-border-active,
+  );
+
+  &.SquircleIconAvatarTertiaryPresentation--withBorder {
+    @include SquircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $default,
+      )
+    );
+
+    &.SquircleIconAvatarTertiaryPresentation--interactive {
+      @include SquircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $default,
+          "hover": $hover,
+          "active": $active,
+        )
+      );
+    }
+  }
+
+  &.SquircleIconAvatarTertiaryPresentation--iconOnly {
+    $iconOnlyDefault: (
+      "background": transparent,
+      "icon": map.get($default, "icon"),
+    );
+    $iconOnlyHover: (
+      "icon": map.get($hover, "icon"),
+    );
+    $iconOnlyActive: (
+      "icon": map.get($active, "icon"),
+    );
+
+    @include SquircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $iconOnlyDefault,
+      )
+    );
+
+    &.SquircleIconAvatarTertiaryPresentation--interactive {
+      @include SquircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $iconOnlyDefault,
+          "hover": $iconOnlyHover,
+          "active": $iconOnlyActive,
+        )
+      );
+    }
+  }
+}
+
+@mixin _applyNavigationTheme() {
+  $default: (
+    "background": AvatarColorTokens.$avatar-tertiary-background-navigation,
+    "icon": AvatarColorTokens.$avatar-tertiary-icon-navigation,
+    "border": AvatarColorTokens.$avatar-tertiary-border-navigation,
+  );
+  $hover: (
+    "background": AvatarColorTokens.$avatar-tertiary-background-navigation-hover,
+    "icon": AvatarColorTokens.$avatar-tertiary-icon-navigation-hover,
+    "border": AvatarColorTokens.$avatar-tertiary-border-navigation-hover,
+  );
+  $active: (
+    "background": AvatarColorTokens.$avatar-tertiary-background-navigation-active,
+    "icon": AvatarColorTokens.$avatar-tertiary-icon-navigation-active,
+    "border": AvatarColorTokens.$avatar-tertiary-border-navigation-active,
+  );
+
+  &.SquircleIconAvatarTertiaryPresentation--withBorder {
+    @include SquircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $default,
+      )
+    );
+
+    &.SquircleIconAvatarTertiaryPresentation--interactive {
+      @include SquircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $default,
+          "hover": $hover,
+          "active": $active,
+        )
+      );
+    }
+  }
+
+  &.SquircleIconAvatarTertiaryPresentation--iconOnly {
+    $iconOnlyDefault: (
+      "background": transparent,
+      "icon": map.get($default, "icon"),
+    );
+    $iconOnlyHover: (
+      "icon": map.get($hover, "icon"),
+    );
+    $iconOnlyActive: (
+      "icon": map.get($active, "icon"),
+    );
+
+    @include SquircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $iconOnlyDefault,
+      )
+    );
+
+    &.SquircleIconAvatarTertiaryPresentation--interactive {
+      @include SquircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $iconOnlyDefault,
+          "hover": $iconOnlyHover,
+          "active": $iconOnlyActive,
+        )
+      );
+    }
+  }
+}
+
+.SquircleIconAvatarTertiaryPresentation {
+  &.SquircleIconAvatarTertiaryPresentation--default {
+    @include _applyDefaultTheme;
+  }
+
+  &.SquircleIconAvatarTertiaryPresentation--navigation {
+    @include _applyNavigationTheme;
+  }
+}

@@ -1,0 +1,27 @@
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/buttons/button_group/button_group" as ButtonGroup;
+@use "asana/web/ui/buttons/presentation/button_themeable_presentation" as
+  ButtonThemeablePresentation;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/buttons/presentation/inverse_subtle_button_themes" as InverseSubtleButtonThemes;
+
+$themes: InverseSubtleButtonThemes.$themes;
+
+$fontWeight: Variables.$fontWeight-medium;
+
+.InverseSubtleButton {
+  @include ButtonGroup.whenNotFirstChildSpacingLeft(1px);
+
+  @include ButtonThemeablePresentation.applyThemes($themes);
+  @include ButtonThemeablePresentation.smallFontWeight($fontWeight);
+  @include ButtonThemeablePresentation.mediumFontWeight($fontWeight);
+  @include ButtonThemeablePresentation.largeFontWeight($fontWeight);
+  @include ButtonThemeablePresentation.xlargeFontWeight($fontWeight);
+
+  &.InverseSubtleButton--isCompact {
+    @include ButtonThemeablePresentation.smallHPadding(SpacingTokens.$spacing-4);
+    @include ButtonThemeablePresentation.mediumHPadding(SpacingTokens.$spacing-4);
+    @include ButtonThemeablePresentation.largeHPadding(SpacingTokens.$spacing-4);
+    @include ButtonThemeablePresentation.xlargeHPadding(SpacingTokens.$spacing-4);
+  }
+}

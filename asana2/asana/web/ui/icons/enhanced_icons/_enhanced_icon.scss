@@ -1,0 +1,86 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/enhanced_icon/enhanced_icon_color_tokens" as
+  EnhancedIconColorTokens;
+@use "asana/web/ui/scss/tokens/color/ai/ai_color_tokens" as AiColorTokens;
+
+@mixin _color($strongColor, $weakColor) {
+  .EnhancedIcon-strongPath {
+    fill: $strongColor;
+  }
+
+  .EnhancedIcon-weakPath {
+    fill: $weakColor;
+  }
+}
+
+.EnhancedIcon {
+  flex: 0 0 auto;
+}
+
+$sizeSmallWidth: SizingTokens.$sizing-32;
+
+.EnhancedIcon--sizeSmall {
+  height: SizingTokens.$sizing-32;
+  width: $sizeSmallWidth;
+}
+
+.EnhancedIcon--sizeMedium {
+  height: SizingTokens.$sizing-48;
+  width: SizingTokens.$sizing-48;
+}
+
+.EnhancedIcon--sizeLarge {
+  height: SizingTokens.$sizing-64;
+  width: SizingTokens.$sizing-64;
+}
+
+.EnhancedIcon--colorDefault {
+  @include _color(
+    EnhancedIconColorTokens.$enhanced-icon-strong,
+    EnhancedIconColorTokens.$enhanced-icon-weak
+  );
+}
+
+.EnhancedIcon--colorPurple {
+  @include _color(
+    EnhancedIconColorTokens.$enhanced-icon-purple-strong,
+    EnhancedIconColorTokens.$enhanced-icon-purple-weak
+  );
+}
+
+.EnhancedIcon--colorBlue {
+  @include _color(
+    EnhancedIconColorTokens.$enhanced-icon-blue-strong,
+    EnhancedIconColorTokens.$enhanced-icon-blue-weak
+  );
+}
+
+.EnhancedIcon--colorGreen {
+  @include _color(
+    EnhancedIconColorTokens.$enhanced-icon-green-strong,
+    EnhancedIconColorTokens.$enhanced-icon-green-weak
+  );
+}
+
+.EnhancedIcon--colorYellow {
+  @include _color(
+    EnhancedIconColorTokens.$enhanced-icon-yellow-strong,
+    EnhancedIconColorTokens.$enhanced-icon-yellow-weak
+  );
+}
+
+.EnhancedIcon--colorOrange {
+  @include _color(
+    EnhancedIconColorTokens.$enhanced-icon-orange-strong,
+    EnhancedIconColorTokens.$enhanced-icon-orange-weak
+  );
+}
+
+.EnhancedIcon--colorDisabled {
+  @include _color(ColorTokens.$icon-disabled, ColorTokens.$icon-disabled);
+}
+
+.EnhancedIcon--colorAiRebrand {
+  @include _color(AiColorTokens.$ai-icon, AiColorTokens.$ai-icon);
+}

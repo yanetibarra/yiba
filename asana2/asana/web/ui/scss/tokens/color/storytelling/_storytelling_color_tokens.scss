@@ -1,0 +1,159 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    storytelling-blue-background: (
+      light: #cbefff,
+      dark: #222875,
+    ),
+    storytelling-blue-background-weak: (
+      light: #edfaff,
+      dark: #222875,
+    ),
+    storytelling-blue-text: (
+      light: #222875,
+      dark: #cbefff,
+    ),
+    storytelling-blue-icon: (
+      light: #222875,
+      dark: #cbefff,
+    ),
+    storytelling-blue-border: (
+      light: #222875,
+      dark: #cbefff,
+    ),
+    storytelling-blue-accent: (
+      light: #4786ff,
+      dark: #4786ff,
+    ),
+    storytelling-coral-background: (
+      light: #ffeaec,
+      dark: #690031,
+    ),
+    storytelling-coral-background-weak: (
+      light: #fff3f2,
+      dark: #690031,
+    ),
+    storytelling-coral-text: (
+      light: #690031,
+      dark: #ffeaec,
+    ),
+    storytelling-coral-icon: (
+      light: #690031,
+      dark: #ffeaec,
+    ),
+    storytelling-coral-border: (
+      light: #690031,
+      dark: #ffeaec,
+    ),
+    storytelling-coral-accent: (
+      light: #ff584a,
+      dark: #ff584a,
+    ),
+    storytelling-green-background: (
+      light: #c9fcdb,
+      dark: #004232,
+    ),
+    storytelling-green-background-weak: (
+      light: #e7fef0,
+      dark: #004232,
+    ),
+    storytelling-green-text: (
+      light: #004232,
+      dark: #c9fcdb,
+    ),
+    storytelling-green-icon: (
+      light: #004232,
+      dark: #c9fcdb,
+    ),
+    storytelling-green-border: (
+      light: #004232,
+      dark: #c9fcdb,
+    ),
+    storytelling-green-accent: (
+      light: #22b455,
+      dark: #22b455,
+    ),
+    storytelling-purple-background: (
+      light: #ffdcff,
+      dark: #6a0085,
+    ),
+    storytelling-purple-background-weak: (
+      light: #fff0ff,
+      dark: #6a0085,
+    ),
+    storytelling-purple-text: (
+      light: #6a0085,
+      dark: #ffdcff,
+    ),
+    storytelling-purple-icon: (
+      light: #6a0085,
+      dark: #ffdcff,
+    ),
+    storytelling-purple-border: (
+      light: #6a0085,
+      dark: #ffdcff,
+    ),
+    storytelling-purple-accent: (
+      light: #df5dff,
+      dark: #df5dff,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$storytelling-blue-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  storytelling-blue-background
+);
+$storytelling-blue-background-weak: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  storytelling-blue-background-weak
+);
+$storytelling-blue-text: ColorTokenHelpers.defineColorToken($tokens, storytelling-blue-text);
+$storytelling-blue-icon: ColorTokenHelpers.defineColorToken($tokens, storytelling-blue-icon);
+$storytelling-blue-border: ColorTokenHelpers.defineColorToken($tokens, storytelling-blue-border);
+$storytelling-blue-accent: ColorTokenHelpers.defineColorToken($tokens, storytelling-blue-accent);
+$storytelling-coral-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  storytelling-coral-background
+);
+$storytelling-coral-background-weak: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  storytelling-coral-background-weak
+);
+$storytelling-coral-text: ColorTokenHelpers.defineColorToken($tokens, storytelling-coral-text);
+$storytelling-coral-icon: ColorTokenHelpers.defineColorToken($tokens, storytelling-coral-icon);
+$storytelling-coral-border: ColorTokenHelpers.defineColorToken($tokens, storytelling-coral-border);
+$storytelling-coral-accent: ColorTokenHelpers.defineColorToken($tokens, storytelling-coral-accent);
+$storytelling-green-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  storytelling-green-background
+);
+$storytelling-green-background-weak: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  storytelling-green-background-weak
+);
+$storytelling-green-text: ColorTokenHelpers.defineColorToken($tokens, storytelling-green-text);
+$storytelling-green-icon: ColorTokenHelpers.defineColorToken($tokens, storytelling-green-icon);
+$storytelling-green-border: ColorTokenHelpers.defineColorToken($tokens, storytelling-green-border);
+$storytelling-green-accent: ColorTokenHelpers.defineColorToken($tokens, storytelling-green-accent);
+$storytelling-purple-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  storytelling-purple-background
+);
+$storytelling-purple-background-weak: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  storytelling-purple-background-weak
+);
+$storytelling-purple-text: ColorTokenHelpers.defineColorToken($tokens, storytelling-purple-text);
+$storytelling-purple-icon: ColorTokenHelpers.defineColorToken($tokens, storytelling-purple-icon);
+$storytelling-purple-border: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  storytelling-purple-border
+);
+$storytelling-purple-accent: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  storytelling-purple-accent
+);
+

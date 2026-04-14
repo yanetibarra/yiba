@@ -1,0 +1,121 @@
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/avatar/constants/avatar_constants" as AvatarConstants;
+@use "asana/web/ui/scss/tokens/color/customization/customization_color_tokens" as
+  CustomizationColorTokens;
+
+$fontSizeSmall: AvatarConstants.$fontSizeSmall;
+$fontSizeMedium: AvatarConstants.$fontSizeSmall;
+$fontSizeLarge: AvatarConstants.$fontSizeMedium;
+
+$diameterSmall: AvatarConstants.$diameterXSmall;
+$diameterMedium: AvatarConstants.$diameterSmall;
+$diameterLarge: AvatarConstants.$diameterMedium;
+
+$boxShadow: inset 0 0 0 1px rgba(Variables.$black, 0.07);
+
+$borderRadius: BorderRadiusTokens.$small 0 0 BorderRadiusTokens.$small;
+
+@mixin size($fontSize, $diameter) {
+  font-size: $fontSize;
+  height: $diameter;
+  line-height: $diameter;
+  min-width: $diameter;
+  width: $diameter;
+}
+
+@mixin color($color) {
+  &.PillAvatarPhoto {
+    background-color: Variables.customizationPaletteValue($color, "core");
+    color: Variables.customizationPaletteValue($color, "text");
+  }
+}
+
+.PillAvatarPhoto {
+  align-items: center;
+  border-radius: $borderRadius;
+  box-sizing: border-box;
+  color: CustomizationColorTokens.$customization-foreground;
+  display: inline-flex;
+  justify-content: center;
+  overflow: hidden;
+  
+  position: relative;
+  vertical-align: top;
+  white-space: nowrap;
+
+  &.PillAvatarPhoto--default {
+    background: center / cover CustomizationColorTokens.$customization-background;
+  }
+}
+
+.PillAvatarPhoto-image {
+  background-position: center;
+  background-size: cover;
+  border-radius: $borderRadius;
+  box-shadow: $boxShadow;
+  box-sizing: border-box;
+  height: inherit;
+  min-height: inherit;
+  min-width: inherit;
+  position: absolute;
+  width: inherit;
+
+  .PillAvatarPhoto--ai & {
+    box-shadow: inset 0 0 0 2px ColorTokens.$background-weak;
+  }
+}
+
+.PillAvatarPhoto-initials {
+  &::after {
+    content: attr(aria-label);
+  }
+
+  .PillAvatarPhoto--ai & {
+    color: ColorTokens.$text;
+  }
+}
+
+.PillAvatarPhoto--small {
+  @include size($fontSizeSmall, $diameterSmall);
+}
+
+.PillAvatarPhoto--medium {
+  @include size($fontSizeMedium, $diameterMedium);
+}
+
+.PillAvatarPhoto--large {
+  @include size($fontSizeLarge, $diameterLarge);
+}
+
+.PillAvatarPhoto--color0 {
+  @include color("purple");
+}
+.PillAvatarPhoto--color1 {
+  @include color("blue-green");
+}
+.PillAvatarPhoto--color2 {
+  @include color("magenta");
+}
+.PillAvatarPhoto--color3 {
+  @include color("pink");
+}
+.PillAvatarPhoto--color4 {
+  @include color("blue");
+}
+.PillAvatarPhoto--color5 {
+  @include color("yellow");
+}
+.PillAvatarPhoto--color6 {
+  @include color("yellow-orange");
+}
+.PillAvatarPhoto--color7 {
+  @include color("indigo");
+}
+
+@each $colorName in Variables.$customizationPaletteOptions {
+  .PillAvatarPhoto--color#{Variables.classNameForCustomizationPaletteColorName($colorName)} {
+    @include color($colorName);
+  }
+}

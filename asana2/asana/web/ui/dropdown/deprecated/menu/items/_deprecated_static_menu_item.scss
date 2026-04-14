@@ -1,0 +1,60 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/icons/icon" as Icon;
+$mediumHeight: SizingTokens.$sizing-36;
+$largeHeight: SizingTokens.$sizing-48;
+$flexibleHeight: auto;
+$selectedIconSize: 12px;
+$horizontalPadding: SpacingTokens.$spacing-12;
+
+@mixin label {
+  > .DeprecatedStaticMenuItem-label {
+    @content;
+  }
+}
+
+@mixin extraRightPadding($amount) {
+  padding-right: $amount + $horizontalPadding;
+}
+
+@mixin whenHighlighted {
+  
+  .StaticMenuItemBase-button.is-highlighted & {
+    @content;
+  }
+}
+
+@mixin shortcutLabel {
+  color: ColorTokens.$text-weak;
+}
+
+@mixin positionInitial {
+  position: initial;
+}
+
+.DeprecatedStaticMenuItem-selectedIcon {
+  flex-shrink: 0;
+  height: $selectedIconSize;
+  margin-left: -($selectedIconSize + SpacingTokens.$spacing-4);
+  margin-right: SpacingTokens.$spacing-4;
+  width: $selectedIconSize;
+}
+
+.DeprecatedStaticMenuItem-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.DeprecatedStaticMenuItem-itemIcon {
+  fill: ColorTokens.$icon;
+  height: Icon.$m;
+  margin-right: SpacingTokens.$spacing-8;
+  width: Icon.$m;
+
+  
+  &.is-disabled {
+    fill: inherit;
+  }
+}

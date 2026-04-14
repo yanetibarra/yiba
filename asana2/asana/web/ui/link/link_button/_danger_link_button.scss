@@ -1,0 +1,10 @@
+@use "asana/web/ui/link/danger_link" as DangerLink;
+@use "asana/web/ui/link/link_base" as LinkBase;
+
+.DangerLinkButton {
+  @include LinkBase.primaryLinkStructure(DangerLink.$theme);
+}
+
+.DangerLinkButton-alwaysUnderline {
+  @include LinkBase.underlineStyle($isUnderlined: true, $underlineStyle: "solid");
+}

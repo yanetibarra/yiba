@@ -1,0 +1,13 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$border: 1px solid ColorTokens.$border;
+
+.DrawerContentBorder {
+  &.DrawerContentBorder--top {
+    border-top: $border;
+  }
+
+  &.DrawerContentBorder--bottom {
+    border-bottom: $border;
+  }
+}

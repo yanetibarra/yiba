@@ -1,0 +1,30 @@
+@use "sass:map";
+@use "asana/web/ui/scss/tokens/design_token_theme_selectors" as DesignTokenThemeSelectors;
+
+@mixin animationDurationTokenVariables($tokens) {
+  @if not map.has-key($tokens, default) {
+    @error "No default tokens defined";
+  } @else {
+    @each $themeName, $themeDefinitions in $tokens {
+      @if $themeName == "default" {
+        :root {
+          @each $name, $value in $themeDefinitions {
+            --animation-#{$name}: #{$value};
+          }
+        }
+      } @else if $themeName == "fast" {
+        :root {
+          @include DesignTokenThemeSelectors.whenTheme(animationDurationFast) {
+            @each $name, $value in $themeDefinitions {
+              --animation-#{$name}: #{$value};
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@function defineAnimationDurationToken($tokens, $name) {
+  @return var(--animation-#{$name});
+}

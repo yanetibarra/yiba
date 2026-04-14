@@ -1,0 +1,396 @@
+@use "asana/web/ui/buttons/button_group/button_group" as ButtonGroup;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/spacing/button_spacing_tokens" as ButtonSpacingTokens;
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "asana/web/ui/buttons/presentation/button_constants" as ButtonConstants;
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/scss/variables" as Variables;
+
+$smallHPadding: ButtonSpacingTokens.$button-padding-small;
+$mediumHPadding: ButtonSpacingTokens.$button-padding-medium;
+$largeHPadding: ButtonSpacingTokens.$button-padding-large;
+$xlargeHPadding: ButtonSpacingTokens.$button-padding-xlarge;
+
+@mixin _applyTheme($theme) {
+  $expectedThemeKeys: ("background", "borderColor", "color", "fill", "rightIconFill", "fontWeight");
+  @each $key, $value in $theme {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @if (map.has-key($theme, "background")) {
+    background: map.get($theme, "background");
+  } @else {
+    @error "Theme must include a background";
+  }
+
+  
+  @if (map.has-key($theme, "borderColor")) {
+    border-color: map.get($theme, "borderColor");
+  } @else {
+    border-color: map.get($theme, "background");
+  }
+
+  @if (map.has-key($theme, "color")) {
+    color: map.get($theme, "color");
+  } @else {
+    @error "Theme must include a color";
+  }
+
+  
+  @if (map.has-key($theme, "fill")) {
+    fill: map.get($theme, "fill");
+  } @else {
+    fill: map.get($theme, "color");
+  }
+
+  @if (map.has-key($theme, "rightIconFill")) {
+    .ButtonThemeablePresentation-rightIcon {
+      fill: map.get($theme, "rightIconFill");
+    }
+  }
+
+  @if (map.has-key($theme, "fontWeight")) {
+    font-weight: map.get($theme, "fontWeight");
+  }
+}
+
+@mixin _defaultTheme($theme) {
+  &.ButtonThemeablePresentation {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin _hoverTheme($theme) {
+  &.ButtonThemeablePresentation--isEnabled:hover {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin _activeTheme($theme) {
+  &.ButtonThemeablePresentation--isEnabled.ButtonThemeablePresentation--isActive,
+  &.ButtonThemeablePresentation--isEnabled:active {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin _focusTheme($theme) {
+  @if (map.has-key($theme, "outline")) {
+    &.ButtonThemeablePresentation:focus {
+      &:not(:focus-visible) {
+        box-shadow: none;
+      }
+      outline: none;
+    }
+  } @else {
+    @error "Focus theme must include an outline";
+  }
+  &.ButtonThemeablePresentation:focus {
+    &:focus-visible {
+      @if (map.has-key($theme, "outline")) {
+        @if (map.has-key($theme, "innerOutline")) {
+          box-shadow: FocusStyle.A11y-focusBoxShadow(
+            (
+              color: map.get($theme, "outline"),
+              innerColor: map.get($theme, "innerOutline"),
+            )
+          );
+        } @else {
+          box-shadow: FocusStyle.A11y-focusBoxShadow(
+            (
+              color: map.get($theme, "outline"),
+            )
+          );
+        }
+      }
+      @if (map.has-key($theme, "background") and map.has-key($theme, "color")) {
+        &:not(:hover) {
+          @include _applyTheme(map.remove($theme, "outline"));
+        }
+      }
+    }
+  }
+}
+
+@mixin _disabledTheme($theme) {
+  &.ButtonThemeablePresentation.ButtonThemeablePresentation--isDisabled {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin applyThemes($themes) {
+  $expectedThemeKeys: ("default", "hover", "active", "focus", "disabled");
+
+  @each $key, $value in $themes {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @if (map.has-key($themes, "default")) {
+    @include _defaultTheme(map.get($themes, "default"));
+  } @else {
+    @error "Must include a default theme";
+  }
+
+  @if (map.has-key($themes, "hover")) {
+    @include _hoverTheme(map.get($themes, "hover"));
+  }
+
+  @if (map.has-key($themes, "active")) {
+    @include _activeTheme(map.get($themes, "active"));
+  }
+
+  @if (map.has-key($themes, "focus")) {
+    @include _focusTheme(map.get($themes, "focus"));
+  } @else {
+    @error "Must include a focus theme";
+  }
+
+  @if (map.has-key($themes, "disabled")) {
+    @include _disabledTheme(map.get($themes, "disabled"));
+  }
+}
+
+@mixin borderless {
+  &.ButtonThemeablePresentation {
+    border-style: none;
+  }
+}
+
+@mixin borderRadius($borderRadius) {
+  &.ButtonThemeablePresentation {
+    border-radius: $borderRadius;
+  }
+}
+
+@mixin zIndex($zIndex) {
+  &.ButtonThemeablePresentation {
+    z-index: $zIndex;
+  }
+}
+
+@mixin onVisibleFocus {
+  &.ButtonThemeablePresentation--isEnabled:focus {
+    @content;
+  }
+}
+
+@mixin onHover {
+  &.ButtonThemeablePresentation--isEnabled:hover {
+    @content;
+  }
+}
+
+@mixin smallFontSize($fontSize) {
+  &.ButtonThemeablePresentation--small {
+    font-size: $fontSize;
+  }
+}
+
+@mixin mediumFontSize($fontSize) {
+  &.ButtonThemeablePresentation--medium {
+    font-size: $fontSize;
+  }
+}
+
+@mixin largeFontSize($fontSize) {
+  &.ButtonThemeablePresentation--large {
+    font-size: $fontSize;
+  }
+}
+
+@mixin xlargeFontSize($fontSize) {
+  &.ButtonThemeablePresentation--xlarge {
+    font-size: $fontSize;
+  }
+}
+
+@mixin smallHPadding($hPadding) {
+  &.ButtonThemeablePresentation--small {
+    padding: 0 $hPadding;
+  }
+}
+
+@mixin mediumHPadding($hPadding) {
+  &.ButtonThemeablePresentation--medium {
+    padding: 0 $hPadding;
+  }
+}
+
+@mixin largeHPadding($hPadding) {
+  &.ButtonThemeablePresentation--large {
+    padding: 0 $hPadding;
+  }
+}
+
+@mixin xlargeHPadding($hPadding) {
+  &.ButtonThemeablePresentation--xlarge {
+    padding: 0 $hPadding;
+  }
+}
+
+@mixin smallPadding($padding) {
+  &.ButtonThemeablePresentation--small {
+    padding: $padding;
+  }
+}
+
+@mixin mediumPadding($padding) {
+  &.ButtonThemeablePresentation--medium {
+    padding: $padding;
+  }
+}
+
+@mixin largePadding($padding) {
+  &.ButtonThemeablePresentation--large {
+    padding: $padding;
+  }
+}
+
+@mixin xlargePadding($padding) {
+  &.ButtonThemeablePresentation--xlarge {
+    padding: $padding;
+  }
+}
+
+@mixin fontFamily($fontFamily) {
+  &.ButtonThemeablePresentation {
+    font-family: $fontFamily;
+  }
+}
+
+@mixin smallFontWeight($fontWeight) {
+  &.ButtonThemeablePresentation--small {
+    font-weight: $fontWeight;
+  }
+}
+
+@mixin mediumFontWeight($fontWeight) {
+  &.ButtonThemeablePresentation--medium {
+    font-weight: $fontWeight;
+  }
+}
+
+@mixin largeFontWeight($fontWeight) {
+  &.ButtonThemeablePresentation--large {
+    font-weight: $fontWeight;
+  }
+}
+
+@mixin xlargeFontWeight($fontWeight) {
+  &.ButtonThemeablePresentation--xlarge {
+    font-weight: $fontWeight;
+  }
+}
+
+.ButtonThemeablePresentation {
+  @include ButtonGroup.whenNotFirstChildSquareLeft;
+  @include ButtonGroup.whenNotLastChildSquareRight;
+  @include ButtonGroup.whenNotFirstChildSpacingLeft(-1px);
+  @include ButtonGroup.whenActiveChildElevate;
+
+  border: 1px solid;
+  border-radius: ButtonConstants.$borderRadius;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition-duration: 0.2s;
+  transition-property: background, border, color, fill;
+  user-select: none;
+
+  &.ButtonThemeablePresentation--playgroundMoreAnimation {
+    transition-property: background, border, color, fill, transform;
+    &.ButtonThemeablePresentation--isEnabled:active {
+      transform: scale(0.96);
+    }
+  }
+
+  &.ButtonThemeablePresentation--playgroundBorderRadiusSharp {
+    border-radius: 2px;
+  }
+
+  &.ButtonThemeablePresentation--playgroundBorderRadiusSoft {
+    @include ButtonGroup.whenNotFirstChildSquareLeft;
+    @include ButtonGroup.whenNotLastChildSquareRight;
+  }
+
+  &.ButtonThemeablePresentation--isEnabled {
+    cursor: pointer;
+  }
+
+  &.ButtonThemeablePresentation--small {
+    font-size: Variables.$fontSize-small;
+    height: ButtonConstants.$heightSmall;
+    line-height: ButtonConstants.$heightSmall;
+    padding: 0 $smallHPadding;
+
+    &.ButtonThemeablePresentation--playgroundBorderRadiusSoft {
+      border-radius: math.div(ButtonConstants.$heightSmall, 2);
+    }
+
+    &.ButtonThemeablePresentation--playgroundTextBigger {
+      font-size: 14px;
+    }
+  }
+
+  &.ButtonThemeablePresentation--medium {
+    font-size: Variables.$fontSize-small;
+    height: ButtonConstants.$heightMedium;
+    line-height: ButtonConstants.$heightMedium;
+    padding: 0 $mediumHPadding;
+
+    &.ButtonThemeablePresentation--playgroundBorderRadiusSoft {
+      border-radius: math.div(ButtonConstants.$heightMedium, 2);
+    }
+
+    &.ButtonThemeablePresentation--playgroundTextBigger {
+      font-size: 14px;
+    }
+  }
+  &.ButtonThemeablePresentation--large {
+    font-size: Variables.$fontSize-base;
+    height: ButtonConstants.$heightLarge;
+    line-height: ButtonConstants.$heightLarge;
+    padding: 0 $largeHPadding;
+
+    &.ButtonThemeablePresentation--playgroundBorderRadiusSoft {
+      border-radius: math.div(ButtonConstants.$heightLarge, 2);
+    }
+
+    &.ButtonThemeablePresentation--playgroundTextBigger {
+      font-size: 16px;
+    }
+  }
+  &.ButtonThemeablePresentation--xlarge {
+    font-size: Variables.$fontSize-large;
+    height: ButtonConstants.$heightXLarge;
+    line-height: ButtonConstants.$heightXLarge;
+    padding: 0 $xlargeHPadding;
+
+    &.ButtonThemeablePresentation--playgroundBorderRadiusSoft {
+      border-radius: math.div(ButtonConstants.$heightXLarge, 2);
+    }
+
+    &.ButtonThemeablePresentation--playgroundTextBigger {
+      font-size: 20px;
+    }
+  }
+}
+
+.ButtonThemeablePresentation-leftIcon {
+  margin-right: SpacingTokens.$spacing-4;
+  .ButtonThemeablePresentation--withNoLabel & {
+    margin-right: 0;
+  }
+}
+
+.ButtonThemeablePresentation-rightIcon {
+  margin-left: SpacingTokens.$spacing-4;
+  .ButtonThemeablePresentation--withNoLabel & {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,54 @@
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/drag_drop/resize_slider/resize_slider" as ResizeSlider;
+@use "sass:math";
+
+$borderInnerMargin: SpacingTokens.$spacing-8;
+$borderHandleBarSize: 60%;
+$topPosition: math.div((100% - $borderHandleBarSize), 2);
+
+.ResizeBorder {
+  display: flex;
+  position: relative;
+}
+
+.ResizeBorder-sliderWrapper {
+  display: flex;
+  height: $borderHandleBarSize;
+  position: absolute;
+  top: $topPosition;
+
+  &.ResizeBorder-sliderWrapper--left {
+    left: -$borderInnerMargin;
+  }
+
+  &.ResizeBorder-sliderWrapper--right {
+    right: -$borderInnerMargin;
+  }
+}
+
+.ResizeBorder-visibleLine {
+  border-radius: BorderRadiusTokens.$medium;
+
+  
+  &--weak.ResizeBorder-visibleLine--weak {
+    
+    background-color: ColorTokens.$border-strong; 
+  }
+}
+
+.ResizeBorder-invisibleDragHandle {
+  &--left {
+    margin-right: -(ResizeSlider.$dragHandleOffset);
+    padding-right: ResizeSlider.$dragHandleOffset;
+  }
+  &--right {
+    margin-left: -(ResizeSlider.$dragHandleOffset);
+    padding-left: ResizeSlider.$dragHandleOffset;
+  }
+}
+
+.ResizeBorder-contentWrapper--isDragging {
+  cursor: col-resize;
+}

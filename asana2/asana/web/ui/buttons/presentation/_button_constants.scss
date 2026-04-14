@@ -1,0 +1,18 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+$heightSmall: SizingTokens.$sizing-20;
+$heightMedium: SizingTokens.$sizing-28;
+$heightLarge: SizingTokens.$sizing-36;
+$heightXLarge: SizingTokens.$sizing-48;
+
+$borderWidth: 1px;
+$borderRadius: 6px;
+
+$transparentTextColor: rgba(Variables.$white, 0.36);
+$transparentPseudoBackgroundColor: rgba(Variables.$white, 0.93);
+$transparentPseudoTextColor: rgba(Variables.$black, 0.93);
+
+$tokenSpacing: SpacingTokens.$spacing-8;
+$tokenAvatarRadius: SizingTokens.$sizing-28;
+$spacingCompact: SpacingTokens.$spacing-4;

@@ -1,0 +1,17 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/modal/modal_scaffold/modal_variables" as ModalVariables;
+
+.ModalPanel {
+  box-sizing: border-box;
+  overflow: hidden;
+  width: ModalVariables.$panelWidth;
+
+  
+  &:where(.ModalPanel--width360) {
+    width: SizingTokens.$sizing-360;
+  }
+
+  &.ModalPanel--responsive {
+    @include ModalVariables.modalResponsiveWidth(0, ModalVariables.$breakpointLargeWidthWithPanel);
+  }
+}

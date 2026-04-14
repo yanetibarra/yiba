@@ -1,0 +1,98 @@
+@use "asana/web/ui/scss/tokens/design_token_theme_selectors" as DesignTokenThemeSelectors;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+
+.DueDate {
+  font-size: Variables.$fontSize-small;
+}
+
+.DueDate--past {
+  @include DesignTokenThemeSelectors.whenDeuteranopiaMode {
+    font-weight: bold;
+  }
+  color: ColorTokens.$danger-text;
+}
+
+.DueDate--soon {
+  color: ColorTokens.$success-text;
+}
+
+.DueDate--future {
+  color: ColorTokens.$text-weak;
+}
+
+.DueDate--complete {
+  color: ColorTokens.$text-disabled;
+  font-weight: Variables.$fontWeight-normal;
+}
+
+.DueDate--oneLineWithOverflowEllipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin futureColorOverride($color: Variables.$black) {
+  .DueDate--future {
+    color: $color;
+  }
+}
+
+@mixin completeColorOverride($color: Variables.$black) {
+  .DueDate--complete {
+    color: $color;
+  }
+}
+
+@mixin colorOverride($color: Variables.$black) {
+  .DueDate,
+  .DueDate--past,
+  .DueDate--soon,
+  .DueDate--future,
+  .DueDate--complete {
+    color: $color;
+  }
+}
+
+@mixin fontWeightOverride($fontWeight: normal) {
+  .DueDate,
+  .DueDate--past,
+  .DueDate--soon,
+  .DueDate--future,
+  .DueDate--complete {
+    font-weight: $fontWeight;
+  }
+}
+
+@mixin baseFontSize {
+  font-size: Variables.$fontSize-base;
+  & .DueDate {
+    font-size: Variables.$fontSize-base;
+  }
+}
+
+@mixin longDateWrap {
+  .DueDate--boardRevampSubtasksDuedate {
+    &.DueDate--longDate {
+      width: min-content;
+      .DueDate-noWrapSegment {
+        white-space: pre;
+      }
+    }
+  }
+}
+
+.DueDate--canWrap {
+  display: flex;
+  flex-flow: row wrap;
+  white-space: pre-wrap;
+  &.DueDate--rightAligned {
+    justify-content: flex-end;
+  }
+  &.DueDate--leftAligned {
+    justify-content: flex-start;
+  }
+  .DueDate-noWrapSegment {
+    white-space: pre;
+  }
+}

@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const ChevronDoubleUpMiniIcon: MiniIconType = defineMiniIcon("ChevronDoubleUpMiniIcon", "M12,3.5c0.3,0,0.5,0.1,0.7,0.3l8,8c0.4,0.4,0.4,1,0,1.4s-1,0.4-1.4,0L12,5.9l-7.3,7.3c-0.4,0.4-1,0.4-1.4,0s-0.4-1,0-1.4l8-8C11.5,3.6,11.7,3.5,12,3.5z M11.3,10.8l-8,8c-0.4,0.4-0.4,1,0,1.4s1,0.4,1.4,0l7.3-7.3l7.3,7.3c0.4,0.4,1,0.4,1.4,0s0.4-1,0-1.4l-8-8c-0.2-0.2-0.5-0.3-0.7-0.3S11.5,10.6,11.3,10.8z");

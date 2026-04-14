@@ -1,0 +1,9 @@
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/light_asset/light_asset_color_tokens" as LightAssetColorTokens;
+
+.LightAssetFrame {
+  background: LightAssetColorTokens.$light-asset-background;
+  border-radius: BorderRadiusTokens.$large;
+  padding: SpacingTokens.$spacing-12;
+}

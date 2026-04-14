@@ -1,0 +1,45 @@
+@use "sass:map";
+@use "asana/web/ui/scss/tokens/color/deprecated/deprecated_color_tokens" as DeprecatedColorTokens;
+
+$mRadius: 20px;
+$sRadius: 12px;
+
+@mixin AsanaLogo(
+  $radius,
+  $backgrounds: (
+    top: DeprecatedColorTokens.$deprecated-lightGray2,
+    left: DeprecatedColorTokens.$deprecated-lightGray2,
+    right: DeprecatedColorTokens.$deprecated-lightGray2
+  )
+) {
+  $yOffset: 0.15 * $radius;
+  $xOffset: (0.3 * $radius + $radius) * 0.5;
+
+  background: map.get($backgrounds, "top");
+  border-radius: 50%;
+  height: $radius;
+  position: relative;
+  width: $radius;
+
+  &::before {
+    background: map.get($backgrounds, "left");
+    border-radius: 50%;
+    bottom: 0 - $radius - $yOffset;
+    content: "";
+    left: 0 - $xOffset;
+    position: absolute;
+    right: 0 + $xOffset;
+    top: 0 + $radius + $yOffset;
+  }
+
+  &::after {
+    background: map.get($backgrounds, "right");
+    border-radius: 50%;
+    bottom: 0 - $radius - $yOffset;
+    content: "";
+    left: 0 + $xOffset;
+    position: absolute;
+    right: 0 - $xOffset;
+    top: 0 + $radius + $yOffset;
+  }
+}

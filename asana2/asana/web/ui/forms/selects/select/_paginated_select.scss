@@ -1,0 +1,14 @@
+@use "asana/web/ui/forms/selects/presentation/paginated_select_presentation" as
+  PaginatedSelectPresentation;
+
+@mixin maxHeight($maxHeight) {
+  &.PaginatedSelect {
+    @include PaginatedSelectPresentation.maxHeight($maxHeight);
+  }
+}
+
+@mixin maxWidth($maxWidth) {
+  &.PaginatedSelect {
+    @include PaginatedSelectPresentation.maxWidth($maxWidth);
+  }
+}

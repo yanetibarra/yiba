@@ -1,0 +1,62 @@
+@use "asana/web/ui/avatar/helpers/avatar_color_helpers" as AvatarColorHelpers;
+@use "asana/web/ui/avatar/presentation/circle_avatar_themeable_presentation" as
+  CircleAvatarThemeablePresentation;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/colors/sentiment_helpers" as SentimentHelpers;
+
+$disabledTheme: (
+  "backgroundOverlayColor": AvatarColorHelpers.$defaultDisabledOverlayColor,
+  "backgroundOverlayOpacity": AvatarColorHelpers.$defaultDisabledOverlayOpacity,
+);
+
+@function defaultTheme($color) {
+  @return (
+    "background": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "background-primary"),
+    "border": rgba(0, 0, 0, 0.04)
+  );
+}
+
+$hoverTheme: (
+  "backgroundOverlayColor": Variables.$black,
+  "backgroundOverlayOpacity": 0.1,
+);
+
+$activeTheme: (
+  "backgroundOverlayColor": Variables.$black,
+  "backgroundOverlayOpacity": 0.2,
+);
+
+@each $color in AvatarColorHelpers.$customizationColors {
+  .CircleImageAvatarPresentation--color#{AvatarColorHelpers.classNameForCustomizationPaletteColorName($color)} {
+    $defaultTheme: defaultTheme($color);
+
+    &.CircleImageAvatarPresentation--default {
+      @include CircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $defaultTheme,
+          "disabled": $disabledTheme,
+        )
+      );
+    }
+
+    &.CircleImageAvatarPresentation--interactive {
+      @include CircleAvatarThemeablePresentation.applyThemes(
+        (
+          "default": $defaultTheme,
+          "disabled": $disabledTheme,
+          "hover": $hoverTheme,
+          "active": $activeTheme,
+        )
+      );
+    }
+  }
+}
+
+@each $sentiment in AvatarColorHelpers.$borderSentiments {
+  .CircleImageAvatarPresentation--default.CircleImageAvatarPresentation--border#{SentimentHelpers.classNameForSentiment($sentiment)},
+  .CircleImageAvatarPresentation--interactive.CircleImageAvatarPresentation--border#{SentimentHelpers.classNameForSentiment($sentiment)} {
+    @include CircleAvatarThemeablePresentation.applyGapSeparatedBorder(
+      SentimentHelpers.sentimentValue($sentiment, "border")
+    );
+  }
+}

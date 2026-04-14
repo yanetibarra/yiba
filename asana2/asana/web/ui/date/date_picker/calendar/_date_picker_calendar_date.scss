@@ -1,0 +1,379 @@
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/date/date_picker/calendar/date_picker_calendar_weeks" as DatePickerCalendarWeeks;
+
+$dayWidth: SizingTokens.$sizing-28;
+$daySpacing: 6px;
+$daySpacingV2: SpacingTokens.$spacing-8;
+$highlightWidth: $dayWidth - 4px;
+$borderRadius: $dayWidth * 0.5;
+$currentDayFontWeight: Variables.$fontWeight-bold;
+
+@mixin backgroundPipeShape {
+  border-radius: 0;
+  left: (-($daySpacingV2));
+  right: (-($daySpacingV2));
+}
+@mixin backgroundLeftSquareEndShape {
+  border-radius: BorderRadiusTokens.$small 0 0 BorderRadiusTokens.$small;
+  left: 0;
+  right: 0;
+}
+@mixin backgroundRightSquareEndShape {
+  border-radius: 0 BorderRadiusTokens.$small BorderRadiusTokens.$small 0;
+  left: 0;
+  right: 0;
+}
+@mixin backgroundLeftRoundEndShape {
+  
+  border: Variables.$spacing-bufferDeprecated solid ColorTokens.$background-weak;
+  border-radius: $borderRadius 0 0 $borderRadius;
+  border-right-width: 0;
+  bottom: 0;
+  left: 0;
+  right: (-($daySpacingV2));
+  top: 0;
+}
+@mixin backgroundRightRoundEndShape {
+  
+  border: Variables.$spacing-bufferDeprecated solid ColorTokens.$background-weak;
+  border-left-width: 0;
+  border-radius: 0 $borderRadius $borderRadius 0;
+  bottom: 0;
+  left: (-($daySpacingV2));
+  right: 0;
+  top: 0;
+}
+@mixin backgroundCircleShape {
+  
+  border: Variables.$spacing-bufferDeprecated solid ColorTokens.$background-weak;
+  border-radius: 50%;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+}
+@mixin circleOutline {
+  
+  border: Variables.$spacing-bufferDeprecated solid ColorTokens.$background-weak;
+  border-radius: 50%;
+  bottom: 0;
+  box-shadow: inset 0 0 0 1px ColorTokens.$selected-border;
+  left: 0;
+  right: 0;
+  top: 0;
+}
+@mixin backgroundLeftArrow {
+  &::before,
+  &::after {
+    border-style: solid;
+    content: "";
+    left: 0;
+    position: absolute;
+  }
+  &::before {
+    
+    
+    border-color: ColorTokens.$background-weak transparent transparent;
+    border-width: ($highlightWidth * 0.5) ($highlightWidth * 0.25) 0 0;
+    top: 0;
+  }
+  &::after {
+    
+    
+    border-color: transparent transparent transparent ColorTokens.$background-weak;
+    border-width: ($highlightWidth * 0.5) 0 0 ($highlightWidth * 0.25);
+    bottom: 0;
+  }
+}
+@mixin backgroundRightArrow {
+  &::before,
+  &::after {
+    border-style: solid;
+    content: "";
+    position: absolute;
+    right: 0;
+  }
+  &::before {
+    
+    
+    border-color: transparent ColorTokens.$background-weak transparent transparent;
+    border-width: 0 ($highlightWidth * 0.25) ($highlightWidth * 0.5) 0;
+    top: 0;
+  }
+  &::after {
+    
+    
+    border-color: transparent transparent ColorTokens.$background-weak;
+    border-width: 0 0 ($highlightWidth * 0.5) ($highlightWidth * 0.25);
+    bottom: 0;
+  }
+}
+
+@mixin onWeekend {
+  color: ColorTokens.$text-weak;
+}
+@mixin inSelection {
+  .DatePickerCalendarDate-selectionGrayBackground {
+    background: ColorTokens.$background-strong;
+  }
+
+  &.DatePickerCalendarDate--showSelectionBackground {
+    color: ColorTokens.$text-foreground;
+    font-weight: Variables.$fontWeight-medium;
+    &.DatePickerCalendarDate--today {
+      font-weight: $currentDayFontWeight;
+    }
+    .DatePickerCalendarDate-selectionBackground {
+      background: ColorTokens.$selected-background-strong;
+    }
+  }
+}
+@mixin inSelectionOnWeekend {
+  .DatePickerCalendarDate-selectionGrayBackground {
+    background: ColorTokens.$background-strong;
+  }
+
+  &.DatePickerCalendarDate--showSelectionBackground {
+    color: ColorTokens.$text-foreground;
+    .DatePickerCalendarDate-selectionBackground {
+      background: ColorTokens.$selected-background-active;
+    }
+  }
+}
+@mixin inHover {
+  color: ColorTokens.$text-foreground;
+  .DatePickerCalendarDate-hoverBackground {
+    background: ColorTokens.$selected-background-strong-hover;
+  }
+}
+@mixin recurrence {
+  .DatePickerCalendarDate-selectionGrayBackground {
+    background: ColorTokens.$selected-background-active;
+  }
+}
+
+@mixin todayNoUnderlineOverride {
+  .DatePickerCalendarDate-button::after {
+    display: none;
+  }
+}
+
+.DatePickerCalendarDate {
+  box-sizing: border-box;
+  display: inline-block;
+  position: relative;
+  vertical-align: top;
+
+  &:not(:first-child) {
+    margin-left: $daySpacingV2;
+  }
+}
+
+.DatePickerCalendarDate-selectionGrayBackground,
+.DatePickerCalendarDate-selectionBackground,
+.DatePickerCalendarDate-hoverBackground {
+  bottom: Variables.$spacing-bufferDeprecated;
+  pointer-events: none;
+  position: absolute;
+  top: Variables.$spacing-bufferDeprecated;
+}
+
+.DatePickerCalendarDate-button {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  height: $dayWidth;
+  justify-content: center;
+  padding-top: 1px; 
+  position: relative;
+  width: $dayWidth;
+}
+
+.DatePickerCalendarDate {
+  &:not(.DatePickerCalendarDate--disabled) {
+    cursor: pointer;
+  }
+
+  &.DatePickerCalendarDate--disabled {
+    color: ColorTokens.$text-disabled;
+  }
+}
+
+.DatePickerCalendarDate--weekend,
+.DatePickerCalendarDate--adjacentMonth {
+  @include onWeekend;
+}
+
+.DatePickerCalendarDate--today {
+  @include todayNoUnderlineOverride;
+  color: ColorTokens.$text;
+  font-weight: $currentDayFontWeight;
+}
+
+.DatePickerCalendarDate--default {
+  
+  &.DatePickerCalendarDate--weekend,
+  &.DatePickerCalendarDate--adjacentMonth {
+    @include onWeekend;
+  }
+
+  
+  &.DatePickerCalendarDate--today {
+    .DatePickerCalendarDate-selectionBackground {
+      @include circleOutline;
+    }
+  }
+
+  
+  &.DatePickerCalendarDate--recurrenceHover {
+    @include recurrence;
+    .DatePickerCalendarDate-selectionGrayBackground,
+    .DatePickerCalendarDate-selectionBackground {
+      @include backgroundCircleShape;
+    }
+  }
+}
+
+.DatePickerCalendarDate--startDate {
+  .DatePickerCalendarDate-selectionGrayBackground,
+  .DatePickerCalendarDate-selectionBackground {
+    @include backgroundLeftRoundEndShape;
+  }
+
+  &:not(.DatePickerCalendarDate--weekend) {
+    @include inSelection;
+  }
+  &.DatePickerCalendarDate--weekend {
+    @include inSelectionOnWeekend;
+  }
+}
+
+.DatePickerCalendarDate--betweenStartAndDue {
+  .DatePickerCalendarDate-selectionGrayBackground,
+  .DatePickerCalendarDate-selectionBackground {
+    @include backgroundPipeShape;
+  }
+
+  &:not(.DatePickerCalendarDate--weekend) {
+    @include inSelection;
+  }
+  &.DatePickerCalendarDate--weekend {
+    @include inSelectionOnWeekend;
+  }
+
+  
+  &:first-child {
+    .DatePickerCalendarDate-selectionGrayBackground,
+    .DatePickerCalendarDate-selectionBackground {
+      @include backgroundLeftSquareEndShape;
+    }
+    @include DatePickerCalendarWeeks.inFirstWeek {
+      .DatePickerCalendarDate-selectionGrayBackground,
+      .DatePickerCalendarDate-selectionBackground {
+        @include backgroundLeftArrow;
+      }
+    }
+  }
+
+  
+  &:last-child {
+    .DatePickerCalendarDate-selectionGrayBackground,
+    .DatePickerCalendarDate-selectionBackground {
+      @include backgroundRightSquareEndShape;
+    }
+    @include DatePickerCalendarWeeks.inLastWeek {
+      .DatePickerCalendarDate-selectionGrayBackground,
+      .DatePickerCalendarDate-selectionBackground {
+        @include backgroundRightArrow;
+      }
+    }
+  }
+}
+
+.DatePickerCalendarDate--dueDate {
+  &:not(.DatePickerCalendarDate--weekend) {
+    @include inSelection;
+  }
+  &.DatePickerCalendarDate--weekend {
+    @include inSelectionOnWeekend;
+  }
+
+  .DatePickerCalendarDate-selectionGrayBackground,
+  .DatePickerCalendarDate-selectionBackground {
+    @include backgroundRightRoundEndShape;
+  }
+}
+
+.DatePickerCalendarDate--oneDaySelection {
+  @include inSelection;
+  .DatePickerCalendarDate-selectionGrayBackground,
+  .DatePickerCalendarDate-selectionBackground {
+    @include backgroundCircleShape;
+  }
+}
+
+.DatePickerCalendarDate--startOfHover {
+  @include inHover;
+  .DatePickerCalendarDate-hoverBackground {
+    @include backgroundLeftRoundEndShape;
+  }
+}
+
+.DatePickerCalendarDate--betweenStartAndEndOfHover {
+  @include inHover;
+  .DatePickerCalendarDate-hoverBackground {
+    @include backgroundPipeShape;
+  }
+
+  
+  &:first-child {
+    .DatePickerCalendarDate-hoverBackground {
+      @include backgroundLeftSquareEndShape;
+    }
+    @include DatePickerCalendarWeeks.inFirstWeek {
+      .DatePickerCalendarDate-hoverBackground {
+        @include backgroundLeftArrow;
+      }
+    }
+  }
+
+  
+  &:last-child {
+    .DatePickerCalendarDate-hoverBackground {
+      @include backgroundRightSquareEndShape;
+    }
+    @include DatePickerCalendarWeeks.inLastWeek {
+      .DatePickerCalendarDate-hoverBackground {
+        @include backgroundRightArrow;
+      }
+    }
+  }
+}
+
+.DatePickerCalendarDate--endOfHover {
+  @include inHover;
+  .DatePickerCalendarDate-hoverBackground {
+    @include backgroundRightRoundEndShape;
+  }
+}
+
+.DatePickerCalendarDate--oneDayHover {
+  @include inHover;
+  .DatePickerCalendarDate-hoverBackground {
+    @include backgroundCircleShape;
+  }
+}
+
+.DatePickerCalendarDate:first-child,
+.DatePickerCalendarDate:last-child {
+  .DatePickerCalendarDate-selectionGrayBackground,
+  .DatePickerCalendarDate-selectionBackground,
+  .DatePickerCalendarDate-hoverBackground {
+    left: 0;
+    right: 0;
+  }
+}

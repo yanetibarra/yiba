@@ -1,0 +1,74 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/tabs/deprecated/tab_theme_helper" as TabThemeHelper;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+
+@mixin tabListHPadding($padding) {
+  .TabListWithPanel-tabList {
+    padding-left: $padding;
+    padding-right: $padding;
+  }
+}
+
+.TabListWithPanel {
+  display: flex;
+  flex-direction: column;
+}
+
+.TabListWithPanel-tabList {
+  border-bottom: 1px solid ColorTokens.$border;
+  display: flex;
+  flex-direction: row;
+}
+
+.TabListWithPanel-panel {
+  &:focus-visible {
+    outline: FocusStyle.A11y-focusOutline(A11yColorTokens.$a11y-selected-border-active);
+  }
+
+  display: flex;
+  flex-direction: column;
+  
+  min-height: 1px;
+}
+
+.TabListWithPanel-tab {
+  $bottomShadowWidth: 2px;
+  $paddingBottom: SpacingTokens.$spacing-8 + $bottomShadowWidth;
+
+  $defaultTheme: (
+    color: ColorTokens.$text-weak,
+  );
+  $hoverTheme: (
+    boxShadow: ColorTokens.$border-active inset 0
+      (
+        -$bottomShadowWidth,
+      ),
+    color: ColorTokens.$text-weak-hover,
+  );
+  $selectedTheme: (
+    boxShadow: ColorTokens.$border-active inset 0
+      (
+        -$bottomShadowWidth,
+      ),
+    color: ColorTokens.$text-weak-hover,
+  );
+
+  @include TabThemeHelper.defaultTheme($defaultTheme);
+  @include TabThemeHelper.hoverTheme($hoverTheme);
+  @include TabThemeHelper.selectedTheme($selectedTheme);
+  @include TabThemeHelper.paddingBottom($paddingBottom);
+  @include TabThemeHelper.transition(0.2s);
+
+  &:focus-visible {
+    outline: FocusStyle.A11y-focusOutline(A11yColorTokens.$a11y-selected-border-active);
+  }
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  & + & {
+    margin-left: SpacingTokens.$spacing-24;
+  }
+}

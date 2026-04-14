@@ -1,0 +1,220 @@
+@use "asana/web/ui/scss/text" as Text;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "sass:map";
+@use "asana/web/ui/forms/text_input/text_input" as TextInput;
+@use "asana/web/ui/forms/text_input/simple_textarea" as SimpleTextarea;
+@use "asana/web/ui/forms/text_input/sized_text_input" as SizedTextInput;
+
+$titleStyleTextStyle: Text.$h3;
+$titleStyleLineHeight: map.get($titleStyleTextStyle, "line-height");
+$titleStyleVerticalPadding: SizedTextInput.$mediumVPadding;
+
+@mixin titleStyle {
+  .AutogrowTextarea-input,
+  .AutogrowTextarea-shadow {
+    @include Text.deprecatedApplyStyles($titleStyleTextStyle);
+    min-height: 0;
+    
+    padding-bottom: $titleStyleVerticalPadding;
+    padding-top: $titleStyleVerticalPadding;
+  }
+}
+
+@mixin textStyle($textStyle) {
+  .AutogrowTextarea-input,
+  .AutogrowTextarea-shadow {
+    @include Text.deprecatedApplyStyles($textStyle);
+  }
+}
+
+@mixin noStyle {
+  .AutogrowTextarea-input,
+  .AutogrowTextarea-shadow {
+    background: none;
+    border: 0;
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    min-height: 20px;
+    padding: 0;
+  }
+  .AutogrowTextarea-input:focus {
+    animation: none;
+  }
+  .AutogrowTextarea-input {
+    @include SimpleTextarea.disableFocusStatesA11y;
+  }
+}
+
+@mixin showStyle {
+  .AutogrowTextarea-input,
+  .AutogrowTextarea-shadow {
+    background-color: ColorTokens.$background-weak;
+    border: TextInput.$borderWidth solid ColorTokens.$border-hover;
+  }
+}
+
+@mixin minHeight($minHeight) {
+  .AutogrowTextarea-input,
+  .AutogrowTextarea-shadow {
+    min-height: $minHeight;
+  }
+}
+
+@mixin noMinHeight {
+  .AutogrowTextarea-input,
+  .AutogrowTextarea-shadow {
+    min-height: 0;
+  }
+}
+
+@mixin minWidth($minWidth) {
+  .AutogrowTextarea-input,
+  .AutogrowTextarea-shadow {
+    min-width: $minWidth;
+  }
+}
+
+@mixin maxWidth($maxWidth) {
+  .AutogrowTextarea-input,
+  .AutogrowTextarea-shadow {
+    max-width: $maxWidth;
+  }
+}
+
+@mixin noBorder {
+  .AutogrowTextarea-input {
+    @include SimpleTextarea.disableFocusStatesA11y;
+    border: 0;
+  }
+}
+
+@mixin backgroundColor($color) {
+  .AutogrowTextarea-input {
+    background-color: $color;
+  }
+}
+
+@mixin disabledColor($color: ColorTokens.$text-disabled) {
+  .AutogrowTextarea-input:disabled,
+  .AutogrowTextarea-shadow:disabled {
+    color: $color;
+    -webkit-text-fill-color: $color;
+  }
+}
+
+@mixin padding($padding) {
+  .AutogrowTextarea-input,
+  .AutogrowTextarea-shadow {
+    padding: $padding;
+  }
+}
+
+@mixin insetLeft($left) {
+  .AutogrowTextarea-input,
+  .AutogrowTextarea-shadow {
+    @include TextInput.insetLeft($left);
+  }
+}
+
+@mixin maxHeight($maxHeight) {
+  .AutogrowTextarea-input,
+  .AutogrowTextarea-shadow {
+    max-height: $maxHeight;
+    
+    
+    overflow-y: auto;
+  }
+}
+
+@mixin contentLeftAlign($leftMargin) {
+  .AutogrowTextarea-input,
+  .AutogrowTextarea-shadow {
+    @include TextInput.contentLeftAlign($leftMargin);
+  }
+}
+
+@mixin disabled {
+  .AutogrowTextarea-input {
+    background: TextInput.$disabledBackgroundColor;
+    border-color: ColorTokens.$border;
+    color: ColorTokens.$text-disabled;
+  }
+}
+
+@mixin color($color) {
+  .AutogrowTextarea-input {
+    color: $color;
+  }
+}
+
+@mixin borderRadius($borderRadius) {
+  .AutogrowTextarea-input,
+  .AutogrowTextarea-shadow {
+    border-radius: $borderRadius;
+  }
+}
+
+@mixin borderColor($borderColor) {
+  .AutogrowTextarea-input,
+  .AutogrowTextarea-shadow {
+    border-color: $borderColor;
+  }
+}
+
+.AutogrowTextarea-container {
+  
+  @include disabledColor(ColorTokens.$text-disabled);
+  position: relative;
+}
+
+.AutogrowTextarea-input,
+.AutogrowTextarea-shadow {
+  overflow: hidden;
+  
+  
+  
+  
+  text-rendering: optimizeSpeed;
+  vertical-align: top;
+}
+
+.AutogrowTextarea-input {
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+.AutogrowTextarea-shadow {
+  @include SimpleTextarea.base;
+  height: auto;
+  
+  visibility: hidden;
+}
+
+@mixin indented($indent) {
+  .AutogrowTextarea-input,
+  .AutogrowTextarea-shadow {
+    text-indent: $indent;
+  }
+}
+
+.AutogrowTextarea-container--oneLine {
+  @include noMinHeight;
+
+  > .AutogrowTextarea-shadow {
+    white-space: pre;
+  }
+
+  > .AutogrowTextarea-input {
+    white-space: pre;
+  }
+}

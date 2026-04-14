@@ -1,0 +1,7 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+
+.ToastGroupItem {
+  max-width: SizingTokens.$sizing-240;
+  padding: 0 SpacingTokens.$spacing-16;
+}

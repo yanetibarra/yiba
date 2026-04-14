@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const BoardIcon: IconType = defineIcon("BoardIcon", "M29,4H3C1.3,4,0,5.3,0,7v14c0,1.7,1.3,3,3,3h7v3c0,1.7,1.3,3,3,3h6c1.7,0,3-1.3,3-3v-5h7c1.7,0,3-1.3,3-3V7C32,5.3,30.7,4,29,4z M3,22c-0.6,0-1-0.4-1-1V7c0-0.6,0.4-1,1-1h7v16H3z M20,27c0,0.6-0.4,1-1,1h-6c-0.6,0-1-0.4-1-1v-3V6h8v16V27zM30,19c0,0.6-0.4,1-1,1h-7V6h7c0.6,0,1,0.4,1,1V19z");

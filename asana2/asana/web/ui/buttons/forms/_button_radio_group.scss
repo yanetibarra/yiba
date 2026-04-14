@@ -1,0 +1,10 @@
+.ButtonRadioGroup {
+  display: flex;
+  flex: 1;
+
+  
+  
+  &:focus {
+    outline: none;
+  }
+}

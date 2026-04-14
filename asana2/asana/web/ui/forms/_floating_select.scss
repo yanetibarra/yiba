@@ -1,0 +1,16 @@
+@mixin label {
+  .FloatingSelect-label {
+    @content;
+  }
+}
+
+.FloatingSelect {
+  flex-shrink: 1;
+  min-width: 1px;
+}
+.FloatingSelect-label {
+  min-width: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,84 @@
+@use "asana/web/ui/scss/tokens/color/button/button_color_tokens" as ButtonColorTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "sass:map";
+@use "asana/web/ui/buttons/secondary_button" as SecondaryButton;
+@use "asana/web/ui/buttons/presentation/themeable_button" as ThemeableButton;
+@use "asana/web/ui/buttons/subtle_button" as SubtleButton;
+
+$subtleButtonThemes: SubtleButton.$themes;
+$subtleButtonIsInvalidThemes: (
+  default: (
+    background: ColorTokens.$danger-background,
+    color: ColorTokens.$danger-text,
+  ),
+  hover: (
+    background: ColorTokens.$danger-background-hover,
+    borderColor: transparent,
+    color: ColorTokens.$danger-text,
+  ),
+  active: (
+    background: ColorTokens.$danger-background-active,
+    borderColor: transparent,
+    color: ColorTokens.$danger-text,
+  ),
+  disabled: (
+    background: transparent,
+    color: ColorTokens.$danger-text,
+  ),
+  focus: (
+    innerOutline: ColorTokens.$background-weak,
+    outline: A11yColorTokens.$a11y-selected-border-active,
+  ),
+);
+
+$secondaryButtonThemes: SecondaryButton.$themes;
+$secondaryButtonIsInvalidThemes: (
+  default: (
+    background: ColorTokens.$background-weak,
+    borderColor: ColorTokens.$danger-border,
+    color: ColorTokens.$danger-text,
+  ),
+  hover: (
+    background: ButtonColorTokens.$button-error-background-secondary-hover,
+    borderColor: ColorTokens.$danger-border,
+    color: ColorTokens.$danger-text,
+  ),
+  active: (
+    background: ButtonColorTokens.$button-error-background-secondary-active,
+    borderColor: ColorTokens.$danger-border,
+    color: ColorTokens.$danger-text,
+  ),
+  focus: map.get(SecondaryButton.$themes, "focus"),
+  disabled: map.get(SecondaryButton.$themes, "disabled"),
+);
+
+.FormElementButton-label {
+  align-items: center;
+  display: flex;
+  flex-grow: 1;
+}
+
+.FormElementButton {
+  &.FormElementButton--subtleButton {
+    @include ThemeableButton.smallFontWeight(SubtleButton.$fontWeight);
+    @include ThemeableButton.mediumFontWeight(SubtleButton.$fontWeight);
+    @include ThemeableButton.largeFontWeight(SubtleButton.$fontWeight);
+    @include ThemeableButton.xlargeFontWeight(SubtleButton.$fontWeight);
+    @include ThemeableButton.applyThemes($subtleButtonThemes);
+  }
+  &.FormElementButton--subtleButtonIsInvalid {
+    @include ThemeableButton.smallFontWeight(SubtleButton.$fontWeight);
+    @include ThemeableButton.mediumFontWeight(SubtleButton.$fontWeight);
+    @include ThemeableButton.largeFontWeight(SubtleButton.$fontWeight);
+    @include ThemeableButton.xlargeFontWeight(SubtleButton.$fontWeight);
+    @include ThemeableButton.applyThemes($subtleButtonIsInvalidThemes);
+  }
+
+  &.FormElementButton--secondaryButton {
+    @include ThemeableButton.applyThemes($secondaryButtonThemes);
+  }
+  &.FormElementButton--secondaryButtonIsInvalid {
+    @include ThemeableButton.applyThemes($secondaryButtonIsInvalidThemes);
+  }
+}

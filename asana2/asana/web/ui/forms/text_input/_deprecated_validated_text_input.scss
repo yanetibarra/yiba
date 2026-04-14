@@ -1,0 +1,52 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/forms/text_input/text_input" as TextInput;
+
+$ValidatedTextInput-mediumIconButtonWithMediumIconRightPadding: 3px;
+$ValidatedTextInput-messageMarginTop: SpacingTokens.$spacing-4;
+
+@mixin ValidatedTextInput-noPaddingRightWithIcon {
+  .ValidatedTextInput--hasIcon & {
+    padding-right: 0;
+  }
+}
+
+@mixin ValidatedTextInput-mediumIconButtonWithMediumIconRightPosition {
+  & .ValidatedTextInput-icon {
+    right: $ValidatedTextInput-mediumIconButtonWithMediumIconRightPadding;
+  }
+}
+
+.ValidatedTextInput {
+  flex: 1 1 auto;
+  min-width: 1px;
+  position: relative;
+}
+
+.ValidatedTextInput-input {
+  width: 100%;
+
+  .ValidatedTextInput--invalid & {
+    @include TextInput.invalid;
+  }
+
+  .ValidatedTextInput--hasIcon & {
+    @include TextInput.insetRight(SpacingTokens.$spacing-24);
+  }
+}
+
+.ValidatedTextInput-message {
+  margin-top: $ValidatedTextInput-messageMarginTop;
+  overflow-wrap: break-word;
+}
+
+.ValidatedTextInput-inputContainer {
+  position: relative;
+}
+
+.ValidatedTextInput-icon {
+  position: absolute;
+  right: SpacingTokens.$spacing-8; 
+  top: 50%;
+  transform: translateY(-50%);
+}
+

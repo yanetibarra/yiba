@@ -1,0 +1,74 @@
+@use "sass:map";
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+
+$align: (
+  ("start", "start"),
+  ("center", "center"),
+  ("end", "end"),
+  ("stretch", "stretch"),
+  ("baseline", "baseline")
+);
+$directions: (("row", "row"), ("column", "column"));
+$display: (("block", "flex"), ("inline", "inline-flex"));
+$justify: (
+  ("start", "start"),
+  ("center", "center"),
+  ("end", "end"),
+  ("space-between", "space-between"),
+  ("space-around", "space-around")
+);
+
+.Stack {
+  @each $prop, $value in $align {
+    &--align-#{$prop} {
+      align-items: #{$value};
+    }
+  }
+
+  @each $prop, $value in $directions {
+    &--direction-#{$prop} {
+      flex-direction: #{$value};
+    }
+  }
+
+  @each $prop, $value in $display {
+    &--display-#{$prop} {
+      display: #{$value};
+    }
+  }
+
+  @each $prop, $value in $justify {
+    &--justify-#{$prop} {
+      justify-content: #{$value};
+    }
+  }
+
+  @each $token, $value in map.get(SpacingTokens.$spacingTokens, default) {
+    &--spacing-#{$token} {
+      gap: #{$value};
+    }
+    
+    &--spacing-#{$token}.Stack--spacingSmall {
+      gap: #{$value * 0.5};
+    }
+    &--spacing-#{$token}.Stack--spacingLarge {
+      gap: #{$value * 2};
+    }
+  }
+
+  &.Stack--wrap {
+    flex-wrap: wrap;
+  }
+}
+
+.Stack--spacer {
+  flex: 1;
+
+  
+  min-height: 0;
+  min-width: 0;
+}
+
+.Stack--inflexible {
+  flex: 0 0 auto;
+}

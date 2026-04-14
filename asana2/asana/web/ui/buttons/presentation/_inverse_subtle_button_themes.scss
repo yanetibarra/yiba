@@ -1,0 +1,26 @@
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/tokens/color/inverse/inverse_color_tokens" as InverseColorTokens;
+
+$themes: (
+  default: (
+    background: transparent,
+    color: InverseColorTokens.$inverse-text,
+  ),
+  hover: (
+    background: InverseColorTokens.$inverse-background-hover,
+    borderColor: transparent,
+    color: InverseColorTokens.$inverse-text,
+  ),
+  active: (
+    background: InverseColorTokens.$inverse-background-active,
+    borderColor: transparent,
+    color: InverseColorTokens.$inverse-text,
+  ),
+  disabled: (
+    background: transparent,
+    color: InverseColorTokens.$inverse-text-disabled,
+  ),
+  focus: (
+    outline: A11yColorTokens.$a11y-selected-border-active-inverse,
+  ),
+);

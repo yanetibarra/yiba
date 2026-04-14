@@ -1,0 +1,28 @@
+@use "asana/web/ui/menus/presentation/menu_item_themeable_presentation" as
+  MenuItemThemeablePresentation;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$themes: (
+  default: (
+    background: ColorTokens.$background-weak,
+    color: ColorTokens.$danger-text,
+    descriptionColor: ColorTokens.$text-weak,
+    fill: ColorTokens.$danger-icon,
+  ),
+  highlighted: (
+    background: ColorTokens.$background-active,
+    color: ColorTokens.$danger-text-hover,
+    descriptionColor: ColorTokens.$text-weak,
+    fill: ColorTokens.$danger-icon-hover,
+  ),
+  disabled: (
+    background: ColorTokens.$background-weak,
+    color: ColorTokens.$text-disabled,
+    descriptionColor: ColorTokens.$text-disabled,
+    fill: ColorTokens.$icon-disabled,
+  ),
+);
+
+.MenuItemDangerPresentation {
+  @include MenuItemThemeablePresentation.applyThemes($themes);
+}

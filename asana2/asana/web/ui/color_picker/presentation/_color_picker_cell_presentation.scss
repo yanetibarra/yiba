@@ -1,0 +1,65 @@
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/scss/tokens/color/customization/customization_color_tokens" as
+  CustomizationColorTokens;
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+
+.ColorPickerCellPresentation {
+  border-radius: BorderRadiusTokens.$small;
+  box-sizing: border-box;
+
+  &.ColorPickerCellPresentation--focused {
+    border: FocusStyle.A11y-focusOutline();
+  }
+
+  &.ColorPickerCellPresentation--size16 {
+    height: SizingTokens.$sizing-16;
+    width: SizingTokens.$sizing-16;
+  }
+
+  &.ColorPickerCellPresentation--size20 {
+    height: SizingTokens.$sizing-20;
+    width: SizingTokens.$sizing-20;
+  }
+}
+
+@each $colorName in Variables.$customizationPaletteOptions {
+  .ColorPickerCellPresentation-colorNone {
+    background-color: CustomizationColorTokens.$customization-background;
+    color: CustomizationColorTokens.$customization-foreground;
+    fill: currentColor;
+
+    &.ColorPickerCellPresentation--interactive {
+      cursor: pointer;
+
+      &:hover {
+        background-color: CustomizationColorTokens.$customization-background-hover;
+      }
+    }
+
+    &.ColorPickerCellPresentation--focused {
+      background-color: CustomizationColorTokens.$customization-background-hover;
+    }
+  }
+
+  .ColorPickerCellPresentation-color#{Variables.classNameForCustomizationPaletteColorName($colorName)} {
+    background-color: Variables.customizationPaletteValue($colorName, "core");
+    color: Variables.customizationPaletteValue($colorName, "text");
+    fill: currentColor;
+
+    &.ColorPickerCellPresentation--interactive {
+      cursor: pointer;
+
+      &:hover {
+        background-color: Variables.customizationPaletteValue($colorName, "core-hover");
+        color: Variables.customizationPaletteValue($colorName, "text-hover");
+      }
+    }
+
+    &.ColorPickerCellPresentation--focused {
+      background-color: Variables.customizationPaletteValue($colorName, "core-hover");
+      color: Variables.customizationPaletteValue($colorName, "text-hover");
+    }
+  }
+}

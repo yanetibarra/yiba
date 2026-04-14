@@ -1,0 +1,28 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    search-highlight-background: (
+      light: #feedd9,
+      dark: #443015,
+      deuteranopia: #eeebc2,
+      darkDeuteranopia: #2c2b16,
+    ),
+    search-highlight-background-strong: (
+      light: #feedd9,
+      dark: #feedd9,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$search-highlight-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  search-highlight-background 
+);
+$search-highlight-background-strong: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  search-highlight-background-strong
+    
+);
+

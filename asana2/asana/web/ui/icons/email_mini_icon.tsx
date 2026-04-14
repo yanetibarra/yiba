@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const EmailMiniIcon: MiniIconType = defineMiniIcon("EmailMiniIcon", "M3.998 22h16c2.206 0 4-1.794 4-4V7c0-2.206-1.794-4-4-4h-16c-2.206 0-4 1.794-4 4v11c0 2.206 1.794 4 4 4Zm0-17h16c.178 0 .347.03.511.075l-7.804 7.804a1 1 0 0 1-1.414 0L3.487 5.075c.164-.044.334-.075.511-.075Zm-2 2c0-.178.031-.347.075-.511l7.804 7.805a2.993 2.993 0 0 0 2.121.876 2.99 2.99 0 0 0 2.121-.877l7.804-7.804c.044.164.075.334.075.511v11c0 1.103-.897 2-2 2h-16c-1.103 0-2-.897-2-2V7Z");

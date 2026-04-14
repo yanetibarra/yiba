@@ -1,0 +1,50 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+@mixin noMargin {
+  .TokenizerInput-input {
+    margin: 0;
+  }
+}
+
+.TokenizerInput {
+  display: inline-flex;
+  flex-grow: 1;
+  position: relative;
+}
+
+.TokenizerInput-input,
+.TokenizerInput-shadow {
+  border: 0;
+  box-sizing: border-box;
+  margin: 0 SpacingTokens.$spacing-4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.TokenizerInput-input {
+  background-color: inherit;
+  height: 100%;
+  left: 0;
+  max-height: SpacingTokens.$spacing-24;
+  padding: SpacingTokens.$spacing-4 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+
+  &::placeholder {
+    color: ColorTokens.$text-weak;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.TokenizerInput-shadow {
+  flex-shrink: 1;
+
+  
+  visibility: hidden;
+}

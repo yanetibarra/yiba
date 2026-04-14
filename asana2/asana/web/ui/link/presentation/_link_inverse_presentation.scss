@@ -1,0 +1,36 @@
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/colors/sentiment_helpers" as SentimentHelpers;
+@use "asana/web/ui/link/presentation/link_themeable_presentation" as LinkThemeablePresentation;
+
+$themeColors: (
+  defaultColor: Variables.$white,
+  hoverColor: rgba(Variables.$white, 0.85),
+  activeColor: rgba(Variables.$white, 0.8),
+);
+
+$themes: (
+  default: (
+    color: map-get($themeColors, defaultColor),
+    fill: map-get($themeColors, defaultColor),
+  ),
+  hover: (
+    color: map-get($themeColors, hoverColor),
+    fill: map-get($themeColors, hoverColor),
+  ),
+  active: (
+    color: map-get($themeColors, activeColor),
+    fill: map-get($themeColors, activeColor),
+  ),
+);
+
+@mixin colorStyle($sentiment) {
+  &.LinkInversePresentation--sentiment#{SentimentHelpers.classNameForSentiment($sentiment)} {
+    @include LinkThemeablePresentation.applyThemes($themes);
+  }
+}
+
+.LinkInversePresentation {
+  @each $sentiment in SentimentHelpers.$sentiments {
+    @include colorStyle($sentiment);
+  }
+}

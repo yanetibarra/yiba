@@ -1,0 +1,9 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+
+$height: SizingTokens.$sizing-320;
+$width: SizingTokens.$sizing-480;
+
+.BaseCompactModalImage {
+  height: $height;
+  width: $width;
+}

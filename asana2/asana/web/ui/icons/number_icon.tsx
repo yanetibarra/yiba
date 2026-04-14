@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const NumberIcon: IconType = defineIcon("NumberIcon", "M28.999 11.968a1 1 0 1 0 0-2h-5.065l1.053-6.848a1 1 0 0 0-1.977-.305l-1.1 7.152h-9.977l1.053-6.848a1 1 0 0 0-1.977-.305l-1.1 7.152H2.998a1 1 0 1 0 0 2h6.604l-1.231 8H2.998a1 1 0 1 0 0 2h5.065L7.01 28.814a1 1 0 0 0 1.976.305l1.1-7.152h9.977l-1.053 6.848a1 1 0 0 0 1.976.305l1.1-7.152h6.911a1 1 0 1 0 0-2h-6.604l1.231-8h5.375Zm-8.627 8h-9.977l1.231-8h9.977l-1.23 8Z");

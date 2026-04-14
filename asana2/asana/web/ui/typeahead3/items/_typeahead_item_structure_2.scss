@@ -1,0 +1,152 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/icons/icon" as Icon;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/text" as Text;
+@use "sass:map";
+@use "asana/web/ui/avatar/avatar_photo" as AvatarPhoto;
+@use "asana/web/ui/typeahead3/items/typeahead_item_blue_highlight" as TypeaheadItemBlueHighlight;
+
+$vPadding: SpacingTokens.$spacing-8;
+$hPadding: SpacingTokens.$spacing-16;
+$iconWidth: AvatarPhoto.$diameterSmall;
+$lineHeight: map.get(Text.$body, line-height);
+$dividingSpacing: SpacingTokens.$spacing-8;
+
+@mixin whenHighlighted {
+  .TypeaheadItemStructure2--highlighted & {
+    @content;
+  }
+}
+
+@mixin whenDisabled {
+  .TypeaheadItemStructure2--disabled & {
+    @content;
+  }
+}
+
+@mixin subtitleIcon {
+  height: Icon.$xs;
+  vertical-align: text-bottom;
+  width: Icon.$xs;
+}
+
+@mixin fullSubtitle {
+  & .TypeaheadItemStructure2-subtitle {
+    flex-shrink: 0;
+  }
+}
+
+.TypeaheadItemStructure2 {
+  @include TypeaheadItemBlueHighlight.defaultLeftBorder;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: $vPadding $hPadding $vPadding ($hPadding - TypeaheadItemBlueHighlight.$borderWidth);
+}
+
+.TypeaheadItemStructure2--enabled {
+  background: ColorTokens.$background-weak;
+  cursor: pointer;
+
+  &.TypeaheadItemStructure2--highlighted {
+    @include TypeaheadItemBlueHighlight.hasBlueLeftBorderOnHighlight;
+    background-color: ColorTokens.$background-hover;
+    
+    color: ColorTokens.$text;
+  }
+}
+
+.TypeaheadItemStructure2--disabled {
+  background: ColorTokens.$background-weak;
+  color: ColorTokens.$text-disabled;
+  fill: ColorTokens.$icon-disabled;
+
+  &.TypeaheadItemStructure2--highlighted {
+    @include TypeaheadItemBlueHighlight.hasBlueLeftBorderOnHighlight;
+  }
+}
+
+.TypeaheadItemStructure2-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-width: 0;
+
+  &.TypeaheadItemStructure2-body--subtitleOnRight {
+    flex-direction: row;
+  }
+}
+
+.TypeaheadItemStructure2-iconLeftContainer {
+  align-items: center;
+  display: flex;
+  fill: ColorTokens.$icon;
+  flex-shrink: 0;
+  
+  height: $lineHeight;
+  justify-content: center;
+  margin-right: $dividingSpacing;
+  width: $iconWidth;
+
+  .TypeaheadItemStructure2--disabled & {
+    fill: ColorTokens.$icon-disabled;
+  }
+}
+
+.TypeaheadItemStructure2-iconRightContainer {
+  align-items: center;
+  display: flex;
+  fill: ColorTokens.$icon;
+  flex-shrink: 0;
+  height: $lineHeight;
+  margin-left: $dividingSpacing;
+
+  .TypeaheadItemStructure2--disabled & {
+    fill: ColorTokens.$icon-disabled;
+  }
+}
+
+.TypeaheadItemStructure2-title {
+  line-height: $lineHeight;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.TypeaheadItemStructure2-title--allowMultiline {
+  
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; 
+  max-height: 2 * $lineHeight;
+  white-space: normal;
+}
+
+.TypeaheadItemStructure2-title--noAllowMultiline {
+  white-space: nowrap;
+}
+
+.TypeaheadItemStructure2-subtitle {
+  color: ColorTokens.$text-weak;
+  fill: ColorTokens.$icon;
+  font-size: Variables.$fontSize-small;
+  line-height: $lineHeight;
+  
+  min-width: 50px;
+  white-space: nowrap;
+
+  .TypeaheadItemStructure2--disabled & {
+    color: ColorTokens.$text-disabled;
+    fill: ColorTokens.$icon-disabled;
+  }
+}
+
+.TypeaheadItemStructure2-subtitleOnRight {
+  margin-left: $dividingSpacing;
+}
+
+.TypeaheadItemStructure2-subtitleBelow {
+  display: flex;
+  
+  min-width: 0;
+}

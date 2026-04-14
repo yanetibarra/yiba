@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const TextIcon: IconType = defineIcon("TextIcon", "M4.674 27.907a.68.68 0 0 0 .336.083h1.23a.69.69 0 0 0 .64-.41l2.84-6.18h12.56l2.84 6.18a.688.688 0 0 0 .64.41H27a.69.69 0 0 0 .581-.32.7.7 0 0 0 0-.67L17.171 4.46a.719.719 0 0 0-.64-.41h-1.06a.716.716 0 0 0-.64.41L4.421 27a.7.7 0 0 0 0 .67.69.69 0 0 0 .253.237ZM15.999 7.68 21.22 19H10.78L16 7.68Z");

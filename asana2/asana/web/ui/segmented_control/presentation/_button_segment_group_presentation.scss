@@ -1,0 +1,41 @@
+@use "sass:math";
+@use "asana/web/ui/scss/tokens/z_index/z_index_tokens" as ZIndexTokens;
+@use "asana/web/ui/scss/tokens/color/box_shadow/box_shadow_color_tokens" as BoxShadowColorTokens;
+@use "asana/web/ui/animation/duration_tokens" as DurationTokens;
+@use "asana/web/ui/animation/easing_functions" as EasingFunctions;
+@use "asana/web/ui/buttons/presentation/button_constants" as ButtonConstants;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+.ButtonSegmentGroupPresentation {
+  background: ColorTokens.$background-medium;
+  border-radius: ButtonConstants.$borderRadius;
+  isolation: isolate;
+  position: relative;
+
+  &.ButtonSegmentGroupPresentation--playgroundBorderRadiusSharp {
+    border-radius: 2px;
+  }
+
+  &.ButtonSegmentGroupPresentation--playgroundBorderRadiusSoft {
+    border-radius: math.div(ButtonConstants.$heightMedium, 2);
+  }
+}
+
+.ButtonSegmentGroupPresentation-indicator {
+  box-shadow: BoxShadowColorTokens.$box-shadow-medium;
+  pointer-events: none;
+  position: absolute;
+  transition:
+    left DurationTokens.$enterSmall EasingFunctions.$startAndEndOnScreen,
+    right DurationTokens.$enterSmall EasingFunctions.$startAndEndOnScreen;
+
+  
+  .ButtonSegmentGroupPresentation:has(:focus-visible) & {
+    transition: none;
+  }
+}
+
+.ButtonSegmentGroupPresentation-segment {
+  flex: 1 0 auto;
+  z-index: ZIndexTokens.$level-1;
+}

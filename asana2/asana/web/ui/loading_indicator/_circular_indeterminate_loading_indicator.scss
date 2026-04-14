@@ -1,0 +1,17 @@
+
+.CircularIndeterminateLoadingIndicator-spinner {
+  @keyframes CircularIndeterminateLoadingIndicator-spinnerRotation {
+    0% {
+      transform: rotate(0);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  animation: CircularIndeterminateLoadingIndicator-spinnerRotation 0.67s infinite linear;
+}
+
+.CircularIndeterminateLoadingIndicator-spinnerCircle {
+  stroke-dasharray: 75 25;
+}

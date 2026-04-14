@@ -1,0 +1,70 @@
+@use "asana/web/ui/icons/icon" as Icon;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@mixin color($innerColor, $outerColor, $backgroundColor) {
+  .CompoundIcon-inner {
+    fill: $innerColor;
+    transition: $transition;
+  }
+
+  .CompoundIcon-outer {
+    fill: $backgroundColor;
+    stroke: $outerColor;
+    transition: $transition;
+  }
+}
+
+@mixin size($size) {
+  height: $size;
+  min-height: $size;
+  min-width: $size;
+  width: $size;
+}
+
+@mixin successBadge {
+  @include color(
+    $innerColor: ColorTokens.$success-icon-foreground,
+    $outerColor: ColorTokens.$success-icon,
+    $backgroundColor: ColorTokens.$success-icon
+  );
+  @include size(Icon.$l);
+
+  
+  
+  border: Variables.$spacing-bufferDeprecated solid ColorTokens.$background-weak;
+  border-radius: 50%;
+}
+
+$transition:
+  Variables.$timing-xs fill,
+  Variables.$timing-xs stroke;
+
+$xsmallSize: Icon.$xs;
+$smallSize: Icon.$m;
+$mediumSize: Icon.$xl;
+$largeSize: Icon.$xxl;
+
+.CompoundIcon {
+  display: block;
+  stroke-width: 2px;
+
+  @at-root svg:not(:root)#{&} {
+    overflow: visible;
+  }
+
+  &.CompoundIcon--xsmall {
+    @include size($xsmallSize);
+  }
+
+  &.CompoundIcon--small {
+    @include size($smallSize);
+  }
+
+  &.CompoundIcon--medium {
+    @include size($mediumSize);
+  }
+
+  &.CompoundIcon--large {
+    @include size($largeSize);
+  }
+}

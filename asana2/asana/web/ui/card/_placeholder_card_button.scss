@@ -1,0 +1,41 @@
+@use "asana/web/ui/card/internal/themeable_card_presentation" as ThemeableCardPresentation;
+@use "asana/web/ui/card/internal/themeable_interactive_card_presentation" as
+  ThemeableInteractiveCardPresentation;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/card/card_color_tokens" as CardColorTokens;
+
+@mixin customTheme($theme) {
+  &.PlaceholderCardButton {
+    @include ThemeableInteractiveCardPresentation.notSelectedTheme($theme);
+  }
+}
+
+.PlaceholderCardButton {
+  @include ThemeableInteractiveCardPresentation.notSelectedTheme(
+    (
+      default: (
+        background: CardColorTokens.$card-background,
+        borderColor: ColorTokens.$border-strong,
+        borderStyle: dashed,
+      ),
+      hover: (
+        background: CardColorTokens.$card-background,
+        borderColor: ColorTokens.$border-hover,
+      ),
+      focus: (
+        background: CardColorTokens.$card-background,
+        borderColor: ColorTokens.$border-hover,
+      ),
+      active: (
+        background: CardColorTokens.$card-background,
+        borderColor: ColorTokens.$border-active,
+      ),
+      disabled: (
+        background: ColorTokens.$background-medium,
+        borderColor: ColorTokens.$border,
+        borderStyle: dashed,
+      ),
+    )
+  );
+  @include ThemeableCardPresentation.borderWidth(2px);
+}

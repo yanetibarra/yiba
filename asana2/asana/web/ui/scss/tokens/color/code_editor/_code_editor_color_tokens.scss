@@ -1,0 +1,33 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    code-editor-background-error: (
+      light: rgba(227, 114, 129, 0.12),
+      dark: rgba(221, 94, 114, 0.12),
+    ),
+    code-editor-background-highlighted: (
+      light: rgba(37, 39, 40, 0.06),
+      dark: rgba(255, 255, 255, 0.06),
+    ),
+    code-editor-background-selected: (
+      light: #e0e1e3,
+      dark: #404244,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$code-editor-background-error: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  code-editor-background-error
+);
+$code-editor-background-highlighted: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  code-editor-background-highlighted
+);
+$code-editor-background-selected: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  code-editor-background-selected
+);
+

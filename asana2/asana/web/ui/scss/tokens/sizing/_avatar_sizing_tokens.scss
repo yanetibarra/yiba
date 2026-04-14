@@ -1,0 +1,40 @@
+
+@use "asana/web/ui/scss/tokens/sizing_token_helpers" as SizingTokenHelpers;
+
+$sizingTokens: (
+  default: (
+    avatar-diameter-xxsmall: 16px,
+    avatar-diameter-xsmall: 20px,
+    avatar-diameter-small: 24px,
+    avatar-diameter-medium: 28px,
+    avatar-diameter-large: 36px,
+    avatar-diameter-xlarge: 48px,
+    avatar-diameter-huge: 64px,
+    avatar-diameter-mega: 120px,
+    avatar-diameter-xmega: 160px,
+  ),
+);
+
+@include SizingTokenHelpers.sizingTokenVariables($sizingTokens);
+
+$avatar-diameter-xxsmall: SizingTokenHelpers.defineSizingToken(
+  $sizingTokens,
+  avatar-diameter-xxsmall
+);
+$avatar-diameter-xsmall: SizingTokenHelpers.defineSizingToken(
+  $sizingTokens,
+  avatar-diameter-xsmall
+);
+$avatar-diameter-small: SizingTokenHelpers.defineSizingToken($sizingTokens, avatar-diameter-small);
+$avatar-diameter-medium: SizingTokenHelpers.defineSizingToken(
+  $sizingTokens,
+  avatar-diameter-medium
+);
+$avatar-diameter-large: SizingTokenHelpers.defineSizingToken($sizingTokens, avatar-diameter-large);
+$avatar-diameter-xlarge: SizingTokenHelpers.defineSizingToken(
+  $sizingTokens,
+  avatar-diameter-xlarge
+);
+$avatar-diameter-huge: SizingTokenHelpers.defineSizingToken($sizingTokens, avatar-diameter-huge);
+$avatar-diameter-mega: SizingTokenHelpers.defineSizingToken($sizingTokens, avatar-diameter-mega);
+$avatar-diameter-xmega: SizingTokenHelpers.defineSizingToken($sizingTokens, avatar-diameter-xmega);

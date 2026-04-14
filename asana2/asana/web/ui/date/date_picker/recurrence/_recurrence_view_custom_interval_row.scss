@@ -1,0 +1,5 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+
+.RecurrenceViewCustomIntervalRow-field {
+  margin-top: SpacingTokens.$spacing-12;
+}

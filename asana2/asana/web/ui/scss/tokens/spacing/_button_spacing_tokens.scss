@@ -1,0 +1,29 @@
+
+@use "asana/web/ui/scss/tokens/spacing_token_helpers" as SpacingTokenHelpers;
+
+$spacingTokens: (
+  default: (
+    button-padding-small: 4px,
+    button-padding-medium: 8px,
+    button-padding-large: 12px,
+    button-padding-xlarge: 16px,
+  ),
+  compactButtonPadding: (
+    button-padding-medium: 4px,
+    button-padding-large: 4px,
+    button-padding-xlarge: 4px,
+  ),
+);
+
+@include SpacingTokenHelpers.spacingTokenVariables($spacingTokens);
+
+$button-padding-small: SpacingTokenHelpers.defineSpacingToken($spacingTokens, button-padding-small);
+$button-padding-medium: SpacingTokenHelpers.defineSpacingToken(
+  $spacingTokens,
+  button-padding-medium
+);
+$button-padding-large: SpacingTokenHelpers.defineSpacingToken($spacingTokens, button-padding-large);
+$button-padding-xlarge: SpacingTokenHelpers.defineSpacingToken(
+  $spacingTokens,
+  button-padding-xlarge
+);

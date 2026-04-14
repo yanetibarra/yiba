@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const BuildingFillMiniIcon: MiniIconType = defineMiniIcon("BuildingFillMiniIcon", "m23,20h-1v-6c0-1.103-.897-2-2-2h-4v8h-2V4c0-1.103-.897-2-2-2H4c-1.103,0-2,.897-2,2v16h-1c-.552,0-1,.447-1,1s.448,1,1,1h22c.553,0,1-.447,1-1s-.447-1-1-1Zm-13-4h-4c-.552,0-1-.447-1-1s.448-1,1-1h4c.552,0,1,.447,1,1s-.448,1-1,1Zm0-4h-4c-.552,0-1-.448-1-1s.448-1,1-1h4c.552,0,1,.448,1,1s-.448,1-1,1Zm0-4h-4c-.552,0-1-.448-1-1s.448-1,1-1h4c.552,0,1,.448,1,1s-.448,1-1,1Z");

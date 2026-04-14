@@ -1,0 +1,8 @@
+@use "asana/web/ui/drawers/presentation/drawer_panel_themeable_presentation" as
+  DrawerPanelThemeablePresentation;
+@use "asana/web/ui/drawers/presentation/drawer_width" as DrawerWidth;
+
+.DrawerPanelOverlayPresentation {
+  @include DrawerWidth.responsiveWidth;
+  @include DrawerPanelThemeablePresentation.boxShadow;
+}

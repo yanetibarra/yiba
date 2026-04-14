@@ -1,0 +1,31 @@
+@use "asana/web/ui/buttons/inverse_primary_button" as InversePrimaryButton;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "sass:map";
+@use "asana/web/ui/scss/tokens/color/inverse/inverse_color_tokens" as InverseColorTokens;
+@use "asana/web/ui/buttons/presentation/themeable_button" as ThemeableButton;
+
+$themes: (
+  default: (
+    borderColor: InverseColorTokens.$inverse-border-strong,
+    background: transparent,
+    color: InverseColorTokens.$inverse-text-strong,
+  ),
+  hover: (
+    borderColor: InverseColorTokens.$inverse-border-strong,
+    background: InverseColorTokens.$inverse-background-hover,
+    color: InverseColorTokens.$inverse-text-strong,
+  ),
+  active: (
+    borderColor: InverseColorTokens.$inverse-border-strong,
+    background: InverseColorTokens.$inverse-background-active,
+    color: InverseColorTokens.$inverse-text-strong,
+  ),
+  focus: (
+    outline: A11yColorTokens.$a11y-selected-border-active-inverse,
+  ),
+  disabled: map.get(InversePrimaryButton.$themes, "disabled"),
+);
+
+.InverseSecondaryButton {
+  @include ThemeableButton.applyThemes($themes);
+}

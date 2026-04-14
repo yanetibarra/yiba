@@ -1,0 +1,43 @@
+@use "asana/web/ui/avatar/helpers/avatar_color_helpers" as AvatarColorHelpers;
+@use "asana/web/ui/avatar/presentation/circle_avatar_themeable_presentation" as
+  CircleAvatarThemeablePresentation;
+@use "asana/web/ui/scss/variables" as Variables;
+
+@mixin _applyTheme($color) {
+  $default: (
+    "background": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "background-primary"),
+    "icon": AvatarColorHelpers.avatarCustomizationPaletteValue($color, "icon-primary"),
+  );
+  @include CircleAvatarThemeablePresentation.applyThemes(
+    (
+      "default": $default,
+      "disabled": (
+        "backgroundOverlayColor": AvatarColorHelpers.$defaultDisabledOverlayColor,
+        "backgroundOverlayOpacity": AvatarColorHelpers.$defaultDisabledOverlayOpacity,
+      ),
+    )
+  );
+  &.CircleIconAvatarPrimaryPresentation--interactive {
+    @include CircleAvatarThemeablePresentation.applyThemes(
+      (
+        "default": $default,
+        "hover": (
+          "backgroundOverlayColor": Variables.$black,
+          "backgroundOverlayOpacity": 0.1,
+        ),
+        "active": (
+          "backgroundOverlayColor": Variables.$black,
+          "backgroundOverlayOpacity": 0.2,
+        ),
+      )
+    );
+  }
+}
+
+.CircleIconAvatarPrimaryPresentation {
+  @each $color in AvatarColorHelpers.$customizationColors {
+    &.CircleIconAvatarPrimaryPresentation--color#{AvatarColorHelpers.classNameForCustomizationPaletteColorName($color)} {
+      @include _applyTheme($color);
+    }
+  }
+}

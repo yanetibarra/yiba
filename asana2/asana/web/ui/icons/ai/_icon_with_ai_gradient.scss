@@ -1,0 +1,5 @@
+@use "asana/web/ui/scss/tokens/color/ai/ai_color_tokens" as AiColorTokens;
+
+.IconWithAiGradient--rebrand {
+  fill: AiColorTokens.$ai-icon;
+}

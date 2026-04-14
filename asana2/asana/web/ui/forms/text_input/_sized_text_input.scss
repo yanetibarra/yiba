@@ -1,0 +1,39 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/forms/text_input/text_input_base" as TextInputBase;
+@use "asana/web/ui/scss/text" as Text;
+@use "sass:map";
+@use "sass:math";
+
+$borderWidth: 1px;
+
+$smallHeight: SizingTokens.$sizing-28;
+$smallLineHeight: map.get(Text.$small, "line-height");
+$smallVPadding: math.div(($smallHeight - (2 * $borderWidth) - $smallLineHeight), 2);
+
+$mediumHeight: SizingTokens.$sizing-36;
+$mediumLineHeight: map.get(Text.$body, "line-height");
+$mediumVPadding: math.div(($mediumHeight - (2 * $borderWidth) - $mediumLineHeight), 2);
+
+@mixin small {
+  @include TextInputBase.height($smallHeight);
+  @include TextInputBase.paddingBottom($smallVPadding);
+  @include TextInputBase.paddingTop($smallVPadding);
+}
+
+@mixin medium {
+  @include TextInputBase.height($mediumHeight);
+  @include TextInputBase.paddingBottom($mediumVPadding);
+  @include TextInputBase.paddingTop($mediumVPadding);
+}
+
+.SizedTextInput {
+  box-sizing: border-box;
+
+  &.SizedTextInput--small {
+    @include small;
+  }
+
+  &.SizedTextInput--medium {
+    @include medium;
+  }
+}

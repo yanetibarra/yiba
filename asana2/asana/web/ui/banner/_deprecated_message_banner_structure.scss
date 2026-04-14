@@ -1,0 +1,37 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+
+$spacing: SpacingTokens.$spacing-8;
+
+.DeprecatedMessageBannerStructure {
+  display: flex;
+  flex-grow: 1;
+  gap: $spacing;
+  justify-content: space-between;
+}
+
+.DeprecatedMessageBannerStructure-leftContents {
+  align-self: center;
+  display: flex;
+  gap: $spacing;
+}
+
+.DeprecatedMessageBannerStructure-icon {
+  
+  line-height: initial;
+
+  .DeprecatedMessageBannerStructure--small &,
+  .DeprecatedMessageBannerStructure--medium & {
+    
+    margin-top: 3px; 
+  }
+}
+
+.DeprecatedMessageBannerStructure-message {
+  align-self: center;
+}
+
+.DeprecatedMessageBannerStructure-button {
+  align-items: center;
+  display: inline-flex;
+  flex-shrink: 0;
+}

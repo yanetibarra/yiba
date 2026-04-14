@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const AiFillIcon: IconType = defineIcon("AiFillIcon", "M24.75 0h-1.5A5.25 5.25 0 0 1 18 5.25v1.5A5.25 5.25 0 0 1 23.25 12h1.5A5.25 5.25 0 0 1 30 6.75v-1.5A5.25 5.25 0 0 1 24.75 0ZM0 15c4.444 0 7 2.5 7 7h2c0-4.5 2.5-7 7-7v-2c-4.5 0-7-2.5-7-7H7c0 4.5-2.5 7-7 7v2Zm20.75 17A5.25 5.25 0 0 1 26 26.75v-1.5A5.25 5.25 0 0 1 20.75 20h-1.5A5.25 5.25 0 0 1 14 25.25v1.5A5.25 5.25 0 0 1 19.25 32h1.5Z");

@@ -1,0 +1,19 @@
+@use "asana/web/ui/modal/modal_scaffold/modal_variables" as ModalVariables;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+.ModalTabListPresentation {
+  border-bottom: 1px solid ColorTokens.$border;
+
+  &.ModalTabListPresentation--sizeSmall {
+    padding: 0 ModalVariables.$smallHorizontalPadding;
+  }
+  &.ModalTabListPresentation--sizeMedium {
+    padding: 0 ModalVariables.$mediumHorizontalPadding;
+  }
+  &.ModalTabListPresentation--sizeLarge {
+    padding: 0 ModalVariables.$largeHorizontalPadding;
+  }
+  &.ModalTabListPresentation--sizeXlarge {
+    padding: 0 ModalVariables.$xlargeHorizontalPadding;
+  }
+}

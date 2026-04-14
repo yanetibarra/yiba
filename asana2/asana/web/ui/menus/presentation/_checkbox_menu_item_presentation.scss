@@ -1,0 +1,28 @@
+@use "asana/web/ui/menus/presentation/menu_item_themeable_presentation" as
+  MenuItemThemeablePresentation;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$themes: (
+  default: (
+    background: ColorTokens.$background-weak,
+    color: ColorTokens.$text,
+    descriptionColor: ColorTokens.$text-weak,
+    fill: ColorTokens.$icon,
+  ),
+  highlighted: (
+    background: ColorTokens.$background-active,
+    color: ColorTokens.$text,
+    descriptionColor: ColorTokens.$text-weak,
+    fill: ColorTokens.$icon-active,
+  ),
+  disabled: (
+    background: ColorTokens.$background-weak,
+    color: ColorTokens.$text-disabled,
+    descriptionColor: ColorTokens.$text-disabled,
+    fill: ColorTokens.$icon-disabled,
+  ),
+);
+
+.CheckboxMenuItemPresentation {
+  @include MenuItemThemeablePresentation.applyThemes($themes);
+}

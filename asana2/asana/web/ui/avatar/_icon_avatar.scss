@@ -1,0 +1,182 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/avatar/avatar_photo" as AvatarPhoto;
+@use "luna-ui/src/components/llm_powered/ui/styles/ai_gradients" as AiGradients;
+@use "asana/web/ui/avatar/constants/avatar_constants" as AvatarConstants;
+@use "asana/web/ui/scss/tokens/color/avatar/avatar_color_tokens" as AvatarColorTokens;
+@use "asana/web/ui/scss/tokens/design_token_theme_selectors" as DesignTokenThemeSelectors;
+@use "sass:map";
+
+@mixin compactBoxShadow($color, $extraShadow) {
+  &.IconAvatar {
+    box-shadow:
+      0 0 0 AvatarConstants.$compactShadowBorderWidth $color,
+      $extraShadow;
+  }
+}
+
+@mixin applyTheme($theme) {
+  $expectedThemeKeys: ("background", "fill", "border", "boxShadow");
+  @each $key, $value in $theme {
+    @if not index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @if map.has-key($theme, "background") {
+    background: map.get($theme, "background");
+  }
+
+  @if map.has-key($theme, "fill") {
+    fill: map.get($theme, "fill");
+  }
+
+  @if map.has-key($theme, "border") {
+    border: map.get($theme, "border");
+  }
+
+  @if map.has-key($theme, "boxShadow") {
+    box-shadow: map.get($theme, "boxShadow");
+  }
+}
+
+@mixin _size($diameter) {
+  height: $diameter;
+  line-height: $diameter;
+  min-width: $diameter;
+  width: $diameter;
+}
+
+.IconAvatar {
+  border-radius: 50%;
+  box-shadow: AvatarPhoto.$boxShadow;
+  box-sizing: border-box;
+}
+
+.IconAvatar--aiteammate {
+  @include DesignTokenThemeSelectors.whenAiRebrand {
+    @include AiGradients.avatarBorder;
+    @include applyTheme(
+      (
+        "background": ColorTokens.$background-weak,
+        "boxShadow": none,
+      )
+    );
+  }
+  @include applyTheme(
+    (
+      "background": AiGradients.$aiAvatarBackground,
+      "boxShadow": none,
+    )
+  );
+}
+
+.IconAvatar--warning {
+  @include applyTheme(
+    (
+      "background": ColorTokens.$warning-background,
+      "border": 1px solid ColorTokens.$warning-border,
+      "boxShadow": none,
+      "fill": ColorTokens.$warning-icon,
+    )
+  );
+}
+
+.IconAvatar--weak {
+  @include applyTheme(
+    (
+      "background": ColorTokens.$background-weak,
+      "boxShadow": none,
+      "border": 1px solid ColorTokens.$border-active,
+    )
+  );
+}
+
+.IconAvatar--weakregularborder {
+  @include applyTheme(
+    (
+      "background": ColorTokens.$background-weak,
+      "fill": ColorTokens.$icon,
+    )
+  );
+}
+
+.IconAvatar--disabled {
+  @include applyTheme(
+    (
+      "background": ColorTokens.$background-weak,
+      "fill": ColorTokens.$icon-disabled,
+    )
+  );
+}
+
+.IconAvatar--grayscale {
+  @include applyTheme(
+    (
+      "background": ColorTokens.$background-strong,
+      "fill": ColorTokens.$icon,
+    )
+  );
+}
+
+.IconAvatar--gold {
+  @include applyTheme(
+    (
+      "background": ColorTokens.$background-weak,
+      "fill": Variables.$gold,
+    )
+  );
+}
+
+.IconAvatar--aigradient {
+  @include AiGradients.avatarBorder;
+  box-shadow: none;
+}
+
+.IconAvatar--invertedcoral {
+  @include applyTheme(
+    (
+      "background": ColorTokens.$logo-background-strong,
+      "fill": ColorTokens.$logo-icon-strong,
+    )
+  );
+}
+
+.IconAvatar--coral {
+  @include applyTheme(
+    (
+      "background": Variables.$white,
+      "fill": ColorTokens.$logo-icon,
+    )
+  );
+}
+
+.IconAvatar--asanabrand {
+  @include applyTheme(
+    (
+      "background": AvatarColorTokens.$avatar-red-background-hover,
+      "fill": ColorTokens.$logo-icon,
+      "boxShadow": none,
+    )
+  );
+}
+
+.IconAvatar--xsmall {
+  @include _size(AvatarPhoto.$diameterXSmall);
+}
+
+.IconAvatar--small {
+  @include _size(AvatarPhoto.$diameterSmall);
+}
+
+.IconAvatar--medium {
+  @include _size(AvatarPhoto.$diameterMedium);
+}
+
+.IconAvatar--large {
+  @include _size(AvatarPhoto.$diameterLarge);
+}
+
+.IconAvatar--xlarge {
+  @include _size(AvatarPhoto.$diameterXLarge);
+}

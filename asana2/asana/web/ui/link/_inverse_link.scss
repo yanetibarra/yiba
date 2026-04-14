@@ -1,0 +1,4 @@
+@use "asana/web/ui/link/presentation/link_inverse_presentation" as LinkInversePresentation;
+
+$themeColors: LinkInversePresentation.$themeColors;
+$themes: LinkInversePresentation.$themes;

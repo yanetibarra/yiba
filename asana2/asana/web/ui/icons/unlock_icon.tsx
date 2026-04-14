@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const UnlockIcon: IconType = defineIcon("UnlockIcon", "M24 .019c-4.412 0-8 3.55-8 7.96v2H4c-2.206 0-4 1.795-4 4v10c0 2.207 1.794 4 4 4h20c2.206 0 4-1.793 4-4v-10c0-2.205-1.794-4-4-4h-6v-2c0-3.308 2.69-6 6-6 3.308 0 6 2.692 6 6v1a1 1 0 1 0 2 0v-1c0-4.41-3.59-7.96-8-7.96Zm0 11.96c1.102 0 2 .898 2 2v10c0 1.104-.898 2-2 2H4c-1.103 0-2-.896-2-2v-10c0-1.102.897-2 2-2h20Z");

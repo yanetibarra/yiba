@@ -1,0 +1,65 @@
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/pills/presentation/pill_themeable_presentation" as PillThemeablePresentation;
+@use "sass:map";
+
+$maxWidth: 180px;
+
+$fallbackFocusTheme: (
+  outline: A11yColorTokens.$a11y-selected-border-active,
+);
+
+@mixin applyThemes($themes) {
+  $focusTheme: if(map-get($themes, "focus"), map-get($themes, "focus"), $fallbackFocusTheme);
+  
+  $selectedTheme: if(map-get($themes, "selected"), map-get($themes, "selected"), $focusTheme);
+
+  @include PillThemeablePresentation.applyThemes(
+    map.merge(
+      $themes,
+      (
+        focus: $focusTheme,
+        selected: $selectedTheme,
+      )
+    )
+  );
+}
+
+@mixin paddingEnd($padding) {
+  &.TokenThemeablePresentation {
+    @include PillThemeablePresentation.paddingEnd($padding);
+  }
+}
+
+@mixin paddingStart($padding) {
+  &.TokenThemeablePresentation {
+    @include PillThemeablePresentation.paddingStart($padding);
+  }
+}
+
+@mixin borderStyle($borderStyle) {
+  &.TokenThemeablePresentation {
+    @include PillThemeablePresentation.borderStyle($borderStyle);
+  }
+}
+
+@mixin contentsFlushWithStart {
+  &.TokenThemeablePresentation {
+    @include paddingStart(0);
+  }
+}
+
+.TokenThemeablePresentation {
+  cursor: pointer;
+
+  &.TokenThemeablePresentation--hasMaxWidth {
+    max-width: $maxWidth;
+  }
+
+  &.TokenThemeablePresentation--hasRemoveButton {
+    
+    
+    
+    @include PillThemeablePresentation.paddingEnd(SpacingTokens.$spacing-4);
+  }
+}

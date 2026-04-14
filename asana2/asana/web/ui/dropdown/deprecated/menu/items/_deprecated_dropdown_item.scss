@@ -1,0 +1,34 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/dropdown/deprecated/menu/items/deprecated_static_menu_item" as
+  DeprecatedStaticMenuItem;
+@use "asana/web/ui/dropdown/deprecated/menu/reskin_menu" as ReskinMenu;
+@use "asana/web/ui/icons/icon" as Icon;
+.DeprecatedDropdownItem {
+  cursor: pointer;
+  position: relative;
+
+  
+  &.is-highlighted {
+    background: ColorTokens.$background-hover;
+  }
+  
+
+  .DeprecatedDropdownItem-menuItem {
+    @include DeprecatedStaticMenuItem.extraRightPadding(Icon.$m + SpacingTokens.$spacing-8);
+  }
+}
+
+.DeprecatedDropdownItem-disclosureIcon {
+  fill: ColorTokens.$icon-strong;
+  
+  pointer-events: none;
+  position: absolute;
+  right: SpacingTokens.$spacing-8;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.DeprecatedDropdownItem-dropdown {
+  transform: translateY(-(ReskinMenu.$menu-vPadding) - 1);
+}

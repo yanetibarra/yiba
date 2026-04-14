@@ -1,0 +1,44 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+
+@each $colorName in Variables.$customizationPaletteOptions {
+  .CountWithIcon--color#{Variables.classNameForCustomizationPaletteColorName($colorName)} {
+    color: Variables.customizationPaletteValue($colorName, "text");
+    fill: Variables.customizationPaletteValue($colorName, "text");
+  }
+}
+
+.CountWithIcon {
+  align-items: center;
+  display: inline-flex;
+  font-size: Variables.$fontSize-small;
+  gap: Variables.$spacing-bufferDeprecated;
+  justify-content: center;
+
+  
+  
+  &.CountWithIcon--xxsSpacing {
+    gap: SpacingTokens.$spacing-4;
+  }
+
+  &.CountWithIcon--colorGrayscale {
+    color: ColorTokens.$text-weak;
+    fill: ColorTokens.$icon;
+
+    &.CountWithIcon--clickable:hover {
+      color: ColorTokens.$text;
+      fill: ColorTokens.$icon-hover;
+    }
+  }
+
+  &.CountWithIcon--colorWhite {
+    color: ColorTokens.$text-foreground;
+    
+    fill: ColorTokens.$text-foreground;
+  }
+
+  &.CountWithIcon--clickable {
+    cursor: pointer;
+  }
+}

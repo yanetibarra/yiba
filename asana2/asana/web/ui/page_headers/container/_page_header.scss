@@ -1,0 +1,12 @@
+@use "asana/web/ui/page_headers/container/presentation/page_header_themeable_presentation" as
+  PageHeaderThemeablePresentation;
+
+.PageHeader {
+  &.PageHeader--withPlaygroundDeclutterBorder {
+    @include PageHeaderThemeablePresentation.boxShadow(none);
+  }
+
+  &.PageHeader--boxShadow {
+    @include PageHeaderThemeablePresentation.boxShadowBottomSmall;
+  }
+}

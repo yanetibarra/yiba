@@ -1,0 +1,12 @@
+@use "asana/web/ui/scss/tokens/color/automation/automation_color_tokens" as AutomationColorTokens;
+
+.AutomationToastGroup {
+  
+  isolation: isolate;
+  z-index: 1;
+}
+
+.AutomationToastGroup-icon {
+  fill: AutomationColorTokens.$automation-icon;
+  filter: drop-shadow(0 0 5px rgba(AutomationColorTokens.$automation-icon-rgb, 0.9));
+}

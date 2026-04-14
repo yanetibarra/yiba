@@ -1,0 +1,17 @@
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+
+$_defaultAspectRatio: calc(16 / 9);
+$_defaultWidth: SizingTokens.$sizing-400;
+@mixin popoverThumbnailSize($width: $_defaultWidth, $aspectRatio: $_defaultAspectRatio) {
+  &.WistiaPlayer-popoverThumbnail {
+    height: calc($width / $aspectRatio);
+    width: $width;
+  }
+}
+
+.WistiaPlayer {
+  @include popoverThumbnailSize;
+  border-radius: BorderRadiusTokens.$medium;
+  overflow: hidden;
+}

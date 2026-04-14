@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const TrashFillIcon: IconType = defineIcon("TrashFillIcon", "M30 6h-8V4c0-2.206-1.794-4-4-4h-4c-2.206 0-4 1.794-4 4v2H2a1 1 0 1 0 0 2h28a1 1 0 1 0 0-2ZM20 6h-8V4c0-1.103.897-2 2-2h4c1.103 0 2 .897 2 2v2Zm7 4H5a1 1 0 0 0-1 1v15c0 3.309 2.691 6 6 6h12c3.309 0 6-2.691 6-6V11a1 1 0 0 0-1-1ZM14 25a1 1 0 1 1-2 0v-8a1 1 0 1 1 2 0v8Zm6 0a1 1 0 1 1-2 0v-8a1 1 0 1 1 2 0v8Z");

@@ -1,0 +1,49 @@
+@use "sass:list";
+@use "sass:map";
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+
+$spreadRadius: 2px;
+
+@function A11y-focusBoxShadow(
+  $boxShadowArgs: (
+    color: A11yColorTokens.$a11y-selected-border-active,
+  )
+) {
+  $expectedBoxShadowKeys: ("color", "innerColor", "isInset");
+  @each $key, $value in $expectedBoxShadowKeys {
+    @if not list.index($expectedBoxShadowKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedBoxShadowKeys}";
+    }
+  }
+
+  $color: map.get($boxShadowArgs, "color");
+  $innerColor: map.has-key($boxShadowArgs, "innerColor") and map.get($boxShadowArgs, "innerColor");
+  $isInset: map.has-key($boxShadowArgs, "isInset") and map.get($boxShadowArgs, "isInset");
+
+  @if $isInset and $innerColor {
+    @error "Error! Both inset and innerColor were specified; a box shadow with an inner color should not have inset set to true.";
+  }
+
+  @if $innerColor {
+    @return _a11yFocusBoxShadow($innerColor), _a11yFocusBoxShadow($color, 4px);
+  } @else if $isInset {
+    @return inset _a11yFocusBoxShadow($color);
+  }
+
+  @return _a11yFocusBoxShadow($color);
+}
+
+@function _a11yFocusBoxShadow($color, $spreadRadius: $spreadRadius) {
+  @return 0 0 0 $spreadRadius $color;
+}
+
+@function A11y-focusOutline($color: A11yColorTokens.$a11y-selected-border-active) {
+  @return 2px solid $color;
+}
+
+@mixin hoverAndFocusWithin {
+  &:focus-within,
+  &:hover {
+    @content;
+  }
+}

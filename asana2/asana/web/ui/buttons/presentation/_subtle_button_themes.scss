@@ -1,0 +1,26 @@
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$themes: (
+  default: (
+    background: transparent,
+    color: ColorTokens.$text-weak,
+  ),
+  hover: (
+    background: ColorTokens.$background-hover,
+    borderColor: transparent,
+    color: ColorTokens.$text-weak-hover,
+  ),
+  active: (
+    background: ColorTokens.$background-active,
+    borderColor: transparent,
+    color: ColorTokens.$text-weak-hover,
+  ),
+  disabled: (
+    background: transparent,
+    color: ColorTokens.$text-disabled,
+  ),
+  focus: (
+    outline: A11yColorTokens.$a11y-selected-border-active,
+  ),
+);

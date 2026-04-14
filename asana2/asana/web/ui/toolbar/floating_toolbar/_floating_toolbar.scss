@@ -1,0 +1,12 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+$padding: SpacingTokens.$spacing-4;
+
+.FloatingToolbar {
+  align-items: center;
+  display: flex;
+  padding: $padding;
+}
+
+.FloatingToolbar-item:not(:first-child) {
+  margin-left: SpacingTokens.$spacing-4;
+}

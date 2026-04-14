@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const DropdownIcon: IconType = defineIcon("DropdownIcon", "M15.998 32c8.822 0 16-7.178 16-16s-7.178-16-16-16-16 7.178-16 16 7.178 16 16 16Zm0-30c7.72 0 14 6.28 14 14s-6.28 14-14 14-14-6.28-14-14 6.28-14 14-14ZM7.355 15.053A1 1 0 1 1 8.64 13.52l7.357 6.174 7.357-6.174a1 1 0 0 1 1.285 1.533l-8 6.713a.998.998 0 0 1-1.286 0l-8-6.713h.002Z");

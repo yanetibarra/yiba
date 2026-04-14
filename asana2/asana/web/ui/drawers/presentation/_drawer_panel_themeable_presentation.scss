@@ -1,0 +1,42 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/elevation/elevation_color_tokens" as ElevationColorTokens;
+@use "asana/web/ui/breakpoint/breakpoint" as Breakpoint;
+
+@mixin _desktopBoxShadow($boxShadow) {
+  box-shadow: $boxShadow;
+
+  
+  
+  clip-path: inset(0 0 0 -10px);
+}
+
+@mixin border($border: 1px solid ColorTokens.$border) {
+  &.DrawerPanelThemeablePresentation {
+    @include Breakpoint.tablet {
+      border-left: $border;
+    }
+    @include Breakpoint.desktop {
+      border-left: $border;
+    }
+  }
+}
+
+@mixin boxShadow($boxShadow: ElevationColorTokens.$elevation-medium) {
+  &.DrawerPanelThemeablePresentation {
+    @include Breakpoint.tablet {
+      @include _desktopBoxShadow($boxShadow);
+    }
+    @include Breakpoint.desktop {
+      @include _desktopBoxShadow($boxShadow);
+    }
+  }
+}
+
+.DrawerPanelThemeablePresentation {
+  background-color: ColorTokens.$background-weak;
+
+  
+  
+  
+  height: 100%;
+}

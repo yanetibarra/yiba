@@ -1,0 +1,64 @@
+
+
+@mixin maxHeight($maxHeight) {
+  max-height: $maxHeight;
+}
+
+@mixin maxWidth($maxWidth) {
+  max-width: $maxWidth;
+}
+
+@mixin hiddenScrollbar {
+  -ms-overflow-style: none; 
+  scrollbar-width: none; 
+
+  
+  &::-webkit-scrollbar {
+    height: 0;
+    width: 0;
+  }
+}
+
+.Scrollable--withCompositingLayer {
+  
+  
+  
+  will-change: transform;
+}
+
+.Scrollable--vertical {
+  min-height: 1px;
+  overflow-y: auto;
+}
+
+.Scrollable--verticalForceScrollbar {
+  overflow-y: scroll;
+}
+
+.Scrollable--horizontal {
+  min-width: 1px;
+  overflow-x: auto;
+}
+
+.Scrollable--horizontalForceScrollbar {
+  overflow-x: scroll;
+}
+
+.Scrollable--both {
+  min-height: 1px;
+  min-width: 1px;
+  overflow: auto;
+}
+
+.Scrollable--bothForceScrollbar {
+  overflow: auto;
+}
+
+.Scrollable--autoScrollbarGutter {
+  scrollbar-gutter: auto;
+}
+
+.Scrollable--stableScrollbarGutter {
+  scrollbar-gutter: stable;
+}
+

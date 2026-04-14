@@ -1,0 +1,103 @@
+@use "asana/web/ui/scss/tokens/color/inverse/inverse_color_tokens" as InverseColorTokens;
+
+@mixin contentMinimumFullHeight {
+  .CustomScrollbarScrollable-content {
+    box-sizing: border-box;
+    min-height: 100%;
+    padding: 1px 0; 
+    position: relative;
+  }
+}
+
+@mixin contentFullHeight {
+  .CustomScrollbarScrollable-content {
+    box-sizing: border-box;
+    height: 100%;
+    padding: 1px 0; 
+    position: relative;
+  }
+}
+
+@mixin bottomPadding($padding) {
+  .CustomScrollbarScrollable-content {
+    padding-bottom: $padding;
+  }
+}
+
+@mixin trackTopPadding($padding) {
+  .CustomScrollbarScrollable-track {
+    padding-top: $padding;
+    top: auto;
+  }
+}
+
+@mixin contentStyle {
+  .CustomScrollbarScrollable-content {
+    @content;
+  }
+}
+
+.CustomScrollbarScrollable {
+  flex: 1 1 auto;
+  min-height: 1px;
+  overflow: hidden;
+  position: relative;
+}
+
+.CustomScrollbarScrollable-scrollable {
+  bottom: 0;
+  left: 0;
+  -ms-overflow-style: none; 
+  overflow-x: hidden;
+  
+  
+  overflow-y: auto;
+  position: absolute;
+  top: 0;
+  width: 125%; 
+
+  
+  
+  
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.CustomScrollbarScrollable-content {
+  width: 80%; 
+}
+
+.CustomScrollbarScrollable-shadow {
+  display: none;
+}
+
+.CustomScrollbarScrollable-track {
+  display: block;
+  height: 100%;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 6px;
+}
+
+.CustomScrollbarScrollable-thumb {
+  background-color: InverseColorTokens.$inverse-icon;
+  border-radius: 25px;
+  position: absolute;
+  width: 100%;
+}
+
+@mixin hideThumb {
+  &:not(:hover) {
+    .CustomScrollbarScrollable-thumb {
+      
+      visibility: hidden;
+    }
+  }
+  &:hover {
+    .CustomScrollbarScrollable-thumb {
+      visibility: visible;
+    }
+  }
+}

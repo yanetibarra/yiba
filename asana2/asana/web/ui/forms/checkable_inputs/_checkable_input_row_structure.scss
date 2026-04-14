@@ -1,0 +1,34 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@mixin labelWidth($width) {
+  .CheckableInputRowStructure-label {
+    width: $width;
+  }
+}
+
+@mixin labelFullWidth {
+  .CheckableInputRowStructure-label {
+    flex: 1 1 auto;
+  }
+}
+
+.CheckableInputRowStructure {
+  display: flex;
+}
+
+.CheckableInputRowStructure--top {
+  align-items: baseline;
+}
+
+.CheckableInputRowStructure--center {
+  align-items: center;
+}
+
+.CheckableInputRowStructure-input {
+  flex-shrink: 0;
+}
+
+.CheckableInputRowStructure-label {
+  flex-shrink: 1;
+  min-width: 1px;
+  padding-left: SpacingTokens.$spacing-8;
+}

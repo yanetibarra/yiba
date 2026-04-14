@@ -1,0 +1,14 @@
+@use "asana/web/ui/card/internal/themeable_interactive_card_presentation" as
+  ThemeableInteractiveCardPresentation;
+
+@mixin notSelectedTheme($themes) {
+  &.MouseHandlerCard {
+    @include ThemeableInteractiveCardPresentation.notSelectedTheme($themes);
+  }
+}
+
+@mixin selectedTheme($themes) {
+  &.MouseHandlerCard {
+    @include ThemeableInteractiveCardPresentation.selectedTheme($themes);
+  }
+}

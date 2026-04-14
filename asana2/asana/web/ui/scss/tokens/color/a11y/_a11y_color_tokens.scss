@@ -1,0 +1,33 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    a11y-selected-border-active: (
+      light: #4273d1,
+      dark: #fff,
+    ),
+    a11y-selected-border-active-inverse: (
+      light: #fff,
+      dark: #fff,
+    ),
+  ),
+  mono: (
+    a11y-selected-border-active: (
+      light: #1d1f21,
+      dark: #fff,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$a11y-selected-border-active: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  a11y-selected-border-active
+    
+);
+$a11y-selected-border-active-inverse: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  a11y-selected-border-active-inverse
+    
+);
+

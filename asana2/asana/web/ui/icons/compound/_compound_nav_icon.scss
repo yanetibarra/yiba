@@ -1,0 +1,30 @@
+@use "asana/web/ui/scss/variables" as Variables;
+
+$compoundNavIconSize: 20px;
+
+@mixin color($innerColor, $outerColor, $backgroundColor) {
+  .CompoundNavIcon-inner {
+    fill: $innerColor;
+  }
+  .CompoundNavIcon-outer {
+    fill: $backgroundColor;
+    stroke: $outerColor;
+  }
+}
+
+$transition:
+  Variables.$timing-xs fill,
+  Variables.$timing-xs stroke;
+
+.CompoundNavIcon {
+  display: block;
+  height: $compoundNavIconSize;
+  min-height: $compoundNavIconSize;
+  min-width: $compoundNavIconSize;
+  stroke-width: 2px;
+  width: $compoundNavIconSize;
+
+  @at-root svg:not(:root)#{&} {
+    overflow: visible;
+  }
+}

@@ -1,0 +1,16 @@
+export const enterSmall = 200;
+export const enterLarge = 400;
+export const exitSmall = 150;
+export const exitLarge = 300;
+export const enterOpacitySmall = 100;
+export const enterOpacityLarge = 200;
+export const exitOpacitySmall = 75;
+export const exitOpacityLarge = 150;
+export const enterSmallFast = 150;
+export const enterLargeFast = 300;
+export const exitSmallFast = 100;
+export const exitLargeFast = 200;
+export const enterOpacitySmallFast = 75;
+export const enterOpacityLargeFast = 150;
+export const exitOpacitySmallFast = 50;
+export const exitOpacityLargeFast = 100;

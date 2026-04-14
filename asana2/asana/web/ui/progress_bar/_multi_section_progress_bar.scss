@@ -1,0 +1,64 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/chart/chart_color_tokens" as ChartColorTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$height: SizingTokens.$sizing-36;
+$borderRadius: 6px;
+
+@mixin progressBarWrapper {
+  display: flex;
+  flex-grow: 1;
+  height: $height;
+}
+
+@mixin sectionBackgroundColor($color) {
+  &.MultiSectionProgressBar-section {
+    background-color: $color;
+  }
+}
+
+@mixin sectionHoverColors($backgroundColor, $hoverBorderOutlineColor) {
+  &.MultiSectionProgressBar-section {
+    background-color: $backgroundColor;
+    border: 1.5px solid $hoverBorderOutlineColor;
+    position: relative;
+    top: -1px;
+  }
+}
+
+.MultiSectionProgressBar-wrapper {
+  @include progressBarWrapper;
+  position: relative;
+}
+
+.MultiSectionProgressBar-section {
+  cursor: pointer;
+  height: 100%;
+  transition: opacity 0.2s ease;
+}
+
+.MultiSectionProgressBar-emptyState {
+  @include progressBarWrapper;
+  background-color: ChartColorTokens.$chart-cool-gray-fill-8;
+}
+
+.MultiSectionProgressBar-marker {
+  align-items: center;
+  border-left: 1.5px solid ColorTokens.$border-active;
+  height: $height + SpacingTokens.$spacing-8;
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.MultiSectionProgressBar-borderRadius--leftMostSection {
+  border-bottom-left-radius: $borderRadius;
+  border-top-left-radius: $borderRadius;
+}
+
+.MultiSectionProgressBar-borderRadius--rightMostSection {
+  border-bottom-right-radius: $borderRadius;
+  border-top-right-radius: $borderRadius;
+}

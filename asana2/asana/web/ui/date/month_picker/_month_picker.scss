@@ -1,0 +1,57 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+$horizontalPadding: SpacingTokens.$spacing-8;
+
+.MonthPicker {
+  display: flex;
+  flex-direction: column;
+  height: 145px;
+  width: 210px;
+}
+
+.MonthPicker-header {
+  align-items: center;
+  border-bottom: 1px solid ColorTokens.$border;
+  display: flex;
+  height: 35px;
+  justify-content: space-between;
+  padding: 0 $horizontalPadding;
+}
+
+.MonthPicker-months {
+  display: flex;
+  flex: 1 0 auto;
+  flex-wrap: wrap;
+  margin: SpacingTokens.$spacing-4 0;
+}
+
+.MonthPicker-month {
+  align-items: center;
+  color: ColorTokens.$text-weak;
+  cursor: pointer;
+  display: flex;
+  font-size: Variables.$fontSize-base;
+  justify-content: center;
+  position: relative;
+  text-transform: uppercase;
+  width: 25%;
+
+  &:hover {
+    color: ColorTokens.$text-weak-hover;
+  }
+}
+
+.MonthPicker-month--isSelected {
+  color: ColorTokens.$text-weak-hover;
+  &::after {
+    
+    background-color: ColorTokens.$border-active;
+    bottom: 5px;
+    content: "";
+    height: 2px;
+    left: 8px;
+    position: absolute;
+    right: 8px;
+  }
+}

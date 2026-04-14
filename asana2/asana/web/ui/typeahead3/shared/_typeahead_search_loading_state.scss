@@ -1,0 +1,58 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+
+@use "asana/web/ui/scss/variables" as Variables;
+@use "luna-ui/src/components/placeholders/placeholder_variables" as PlaceholderVariables;
+@use "asana/web/ui/typeahead3/items/typeahead_item_structure_2" as TypeaheadItemStructure2;
+@use "sass:map";
+@use "asana/web/ui/scss/text" as Text;
+
+.TypeaheadSearchLoadingState {
+  padding: SpacingTokens.$spacing-4 0;
+}
+
+.TypeaheadSearchLoadingState-sectionNameRow {
+  display: flex;
+  flex-direction: row;
+}
+
+.TypeaheadSearchLoadingState-sectionName {
+  height: map.get(Text.$small, "line-height");
+  padding: SpacingTokens.$spacing-8 SpacingTokens.$spacing-16 SpacingTokens.$spacing-4;
+}
+.TypeaheadSearchLoadingState-sectionNameText {
+  @include PlaceholderVariables.PlaceholderContent;
+  height: Variables.$fontSize-small;
+  width: SizingTokens.$sizing-120;
+}
+
+.TypeaheadSearchLoadingState-icon {
+  @include PlaceholderVariables.PlaceholderSquircle(SizingTokens.$sizing-16);
+}
+
+.TypeaheadSearchLoadingState-resultTitle {
+  align-items: center;
+  display: flex;
+  height: TypeaheadItemStructure2.$lineHeight;
+}
+
+.TypeaheadSearchLoadingState-resultTitleText {
+  @include PlaceholderVariables.PlaceholderContent;
+  height: Variables.$fontSize-large;
+  width: SizingTokens.$sizing-240;
+}
+
+.TypeaheadSearchLoadingState-resultSubtitle {
+  align-items: center;
+  display: flex;
+  height: TypeaheadItemStructure2.$lineHeight;
+}
+.TypeaheadSearchLoadingState-resultSubtitleText {
+  @include PlaceholderVariables.PlaceholderContent;
+  height: Variables.$fontSize-small;
+  width: SizingTokens.$sizing-200;
+}
+
+.TypeaheadSearchLoadingState-lastResult {
+  margin-bottom: SpacingTokens.$spacing-4;
+}

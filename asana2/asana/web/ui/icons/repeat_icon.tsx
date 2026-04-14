@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const RepeatIcon: IconType = defineIcon("RepeatIcon", "M25.999 4h-20c-3.309 0-6 2.691-6 6v10c0 3.309 2.691 6 6 6h10.586l-4.293 4.293a.999.999 0 1 0 1.414 1.414l6-5.999a1 1 0 0 0 0-1.416l-6-5.999a.999.999 0 1 0-1.414 1.414L16.585 24H6c-2.206 0-4-1.794-4-4V10c0-2.206 1.794-4 4-4h20c2.206 0 4 1.794 4 4v10c0 2.206-1.794 4-4 4h-1a1 1 0 1 0 0 2h1c3.309 0 6-2.691 6-6V10c0-3.309-2.691-6-6-6Z");

@@ -1,0 +1,51 @@
+@use "asana/web/ui/scss/variables" as Variables;
+@use "sass:map";
+
+$styles: (
+  "h1": (
+    "font-size": Variables.$fontSize-huge,
+    "line-height": 56px,
+  ),
+  "h2": (
+    "font-size": Variables.$fontSize-jumbo,
+    "line-height": 40px,
+  ),
+  "h3": (
+    "font-size": Variables.$fontSize-larger,
+    "line-height": 32px,
+  ),
+  "h4": (
+    "font-size": Variables.$fontSize-xlarge,
+    "line-height": 28px,
+  ),
+  "h5": (
+    "font-size": Variables.$fontSize-large,
+    "line-height": 20px,
+  ),
+  "h6": (
+    "font-size": Variables.$fontSize-base,
+    "line-height": 20px,
+  ),
+);
+
+@mixin _applyTypeScale($scale) {
+  &.BrandHeadingPresentation {
+    @if (map.has-key($scale, "font-size")) {
+      font-size: map.get($scale, "font-size");
+    } @else {
+      @error "Type scale must pass a font-size";
+    }
+
+    @if (map.has-key($scale, "line-height")) {
+      line-height: map.get($scale, "line-height");
+    } @else {
+      @error "Type scale must pass a line-height";
+    }
+  }
+}
+
+@each $size, $textStyle in $styles {
+  .BrandHeadingPresentation--#{$size} {
+    @include _applyTypeScale($textStyle);
+  }
+}

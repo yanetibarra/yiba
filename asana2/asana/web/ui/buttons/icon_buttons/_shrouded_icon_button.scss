@@ -1,0 +1,30 @@
+@use "asana/web/ui/buttons/presentation/button_constants" as ButtonConstants;
+@use "asana/web/ui/buttons/presentation/themeable_icon_button" as ThemeableIconButton;
+@use "asana/web/ui/scss/tokens/color/button/button_color_tokens" as ButtonColorTokens;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+
+$themes: (
+  default: (
+    background: ButtonColorTokens.$button-background-shrouded,
+    borderColor: transparent,
+    color: ButtonColorTokens.$button-text-shrouded,
+  ),
+  hover: (
+    background: ButtonColorTokens.$button-background-shrouded-hover,
+    borderColor: transparent,
+    color: ButtonColorTokens.$button-text-shrouded,
+  ),
+  active: (
+    background: ButtonColorTokens.$button-background-shrouded-active,
+    borderColor: transparent,
+    color: ButtonColorTokens.$button-text-shrouded,
+  ),
+  focus: (
+    outline: A11yColorTokens.$a11y-selected-border-active-inverse,
+  ),
+);
+
+.ShroudedIconButton {
+  @include ThemeableIconButton.applyThemes($themes);
+  @include ThemeableIconButton.borderRadius(ButtonConstants.$borderRadius);
+}

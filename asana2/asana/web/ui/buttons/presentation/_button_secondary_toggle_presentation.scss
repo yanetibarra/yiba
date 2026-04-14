@@ -1,0 +1,51 @@
+@use "asana/web/ui/buttons/button_group/button_group" as ButtonGroup;
+@use "asana/web/ui/buttons/presentation/button_secondary_presentation" as
+  ButtonSecondaryPresentation;
+@use "asana/web/ui/buttons/presentation/button_themeable_presentation" as
+  ButtonThemeablePresentation;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$pressedThemes: (
+  default: (
+    background: ColorTokens.$selected-background,
+    borderColor: ColorTokens.$selected-border,
+    color: ColorTokens.$selected-text,
+    fill: ColorTokens.$selected-icon,
+  ),
+  hover: (
+    background: ColorTokens.$selected-background-hover,
+    borderColor: ColorTokens.$selected-border-hover,
+    color: ColorTokens.$selected-text-hover,
+    fill: ColorTokens.$selected-icon,
+  ),
+  active: (
+    background: ColorTokens.$selected-background-active,
+    borderColor: ColorTokens.$selected-border-active,
+    color: ColorTokens.$selected-text-hover,
+    fill: ColorTokens.$selected-icon,
+  ),
+  focus: (
+    innerOutline: ColorTokens.$background-weak,
+    outline: A11yColorTokens.$a11y-selected-border-active,
+  ),
+  disabled: (
+    background: ColorTokens.$selected-background-disabled,
+    borderColor: ColorTokens.$selected-border-disabled,
+    color: ColorTokens.$selected-text-disabled,
+    fill: ColorTokens.$selected-icon-disabled,
+  ),
+);
+
+.ButtonSecondaryTogglePresentation {
+  &.ButtonSecondaryTogglePresentation--isNotPressed {
+    @include ButtonThemeablePresentation.applyThemes(
+      ButtonSecondaryPresentation.$secondaryBaseThemes
+    );
+  }
+
+  &.ButtonSecondaryTogglePresentation--isPressed {
+    @include ButtonThemeablePresentation.applyThemes($pressedThemes);
+    @include ButtonGroup.whenChildElevate;
+  }
+}

@@ -1,0 +1,14 @@
+@use "asana/web/ui/icons/icon" as Icon;
+$iconSize: Icon.$xs;
+$biggerSize: Icon.$m;
+
+@mixin shape {
+  height: $biggerSize;
+  vertical-align: top;
+  width: $biggerSize;
+}
+
+.Checkbox {
+  @include shape;
+  cursor: pointer;
+}

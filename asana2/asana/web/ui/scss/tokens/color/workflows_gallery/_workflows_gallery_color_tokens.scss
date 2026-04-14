@@ -1,0 +1,634 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    workflows-gallery-chip-pink: (
+      light: #ffafc1,
+      dark: #ffafc1,
+    ),
+    workflows-gallery-chip-red: (
+      light: #ff878a,
+      dark: #ff878a,
+    ),
+    workflows-gallery-chip-orange: (
+      light: #fea06a,
+      dark: #fea06a,
+    ),
+    workflows-gallery-chip-yellow-orange: (
+      light: #f7bd51,
+      dark: #f7bd51,
+    ),
+    workflows-gallery-chip-yellow: (
+      light: #f6d861,
+      dark: #f6d861,
+    ),
+    workflows-gallery-chip-yellow-green: (
+      light: #c3e684,
+      dark: #c3e684,
+    ),
+    workflows-gallery-chip-green: (
+      light: #85d7a2,
+      dark: #85d7a2,
+    ),
+    workflows-gallery-chip-aqua: (
+      light: #a1e7dd,
+      dark: #a1e7dd,
+    ),
+    workflows-gallery-chip-blue-green: (
+      light: #77d3e9,
+      dark: #77d3e9,
+    ),
+    workflows-gallery-chip-blue: (
+      light: #79abff,
+      dark: #79abff,
+    ),
+    workflows-gallery-chip-indigo: (
+      light: #b8acff,
+      dark: #b8acff,
+    ),
+    workflows-gallery-chip-purple: (
+      light: #e39ef2,
+      dark: #e39ef2,
+    ),
+    workflows-gallery-chip-magenta: (
+      light: #faaee9,
+      dark: #faaee9,
+    ),
+    workflows-gallery-chip-hot-pink: (
+      light: #ff95c9,
+      dark: #ff95c9,
+    ),
+    workflows-gallery-chip-cool-gray: (
+      light: #d9d9d9,
+      dark: #d9d9d9,
+    ),
+    workflows-gallery-background-pink: (
+      light: #fff6f7,
+      dark: #3e0b1c,
+    ),
+    workflows-gallery-background-red: (
+      light: #fff6f6,
+      dark: #3f0b10,
+    ),
+    workflows-gallery-background-orange: (
+      light: #fff6f2,
+      dark: #371500,
+    ),
+    workflows-gallery-background-yellow-orange: (
+      light: #fef7ed,
+      dark: #2b1c00,
+    ),
+    workflows-gallery-background-yellow: (
+      light: #fcf8eb,
+      dark: #261e00,
+    ),
+    workflows-gallery-background-yellow-green: (
+      light: #f5faed,
+      dark: #192204,
+    ),
+    workflows-gallery-background-green: (
+      light: #f0fbf3,
+      dark: #042412,
+    ),
+    workflows-gallery-background-aqua: (
+      light: #edfbf9,
+      dark: #002320,
+    ),
+    workflows-gallery-background-blue-green: (
+      light: #f0fafc,
+      dark: #002229,
+    ),
+    workflows-gallery-background-blue: (
+      light: #f4f8ff,
+      dark: #0b1e3e,
+    ),
+    workflows-gallery-background-indigo: (
+      light: #f8f7ff,
+      dark: #211841,
+    ),
+    workflows-gallery-background-purple: (
+      light: #fcf6fd,
+      dark: #311138,
+    ),
+    workflows-gallery-background-magenta: (
+      light: #fdf6fb,
+      dark: #370e30,
+    ),
+    workflows-gallery-background-hot-pink: (
+      light: #fef6f9,
+      dark: #3b0c26,
+    ),
+    workflows-gallery-background-cool-gray: (
+      light: #f8f8f8,
+      dark: #1e1e1e,
+    ),
+    workflows-gallery-background: (
+      light: #cbefff,
+      dark: #222875,
+    ),
+    workflows-gallery-background-rgb: (
+      static: #cbefff,
+      light: (
+        203,
+        239,
+        255,
+      ),
+      dark: (
+        34,
+        40,
+        117,
+      ),
+    ),
+    workflows-gallery-border-pink: (
+      light: #ffe3e8,
+      dark: #6c002f,
+    ),
+    workflows-gallery-border-red: (
+      light: #ffe4e3,
+      dark: #6e0018,
+    ),
+    workflows-gallery-border-orange: (
+      light: #ffe5d8,
+      dark: #572500,
+    ),
+    workflows-gallery-border-yellow-orange: (
+      light: #fee7c2,
+      dark: #462f00,
+    ),
+    workflows-gallery-border-yellow: (
+      light: #f7eab9,
+      dark: #3d3200,
+    ),
+    workflows-gallery-border-yellow-green: (
+      light: #dff0c5,
+      dark: #2a380a,
+    ),
+    workflows-gallery-border-green: (
+      light: #d2f2dc,
+      dark: #093b20,
+    ),
+    workflows-gallery-border-aqua: (
+      light: #ccf2ec,
+      dark: #003a35,
+    ),
+    workflows-gallery-border-blue-green: (
+      light: #d0eff8,
+      dark: #003944,
+    ),
+    workflows-gallery-border-blue: (
+      light: #dfebff,
+      dark: #1a335c,
+    ),
+    workflows-gallery-border-indigo: (
+      light: #eae8ff,
+      dark: #362b62,
+    ),
+    workflows-gallery-border-purple: (
+      light: #f8e3fd,
+      dark: #4f1f5a,
+    ),
+    workflows-gallery-border-magenta: (
+      light: #fee2f7,
+      dark: #5a174f,
+    ),
+    workflows-gallery-border-hot-pink: (
+      light: #ffe3ef,
+      dark: #630f40,
+    ),
+    workflows-gallery-border-cool-gray: (
+      light: #eaeaea,
+      dark: #333,
+    ),
+    workflows-gallery-text-pink: (
+      light: #4e1929,
+      dark: #ffe3e8,
+    ),
+    workflows-gallery-text-red: (
+      light: #4f1a1d,
+      dark: #ffe4e3,
+    ),
+    workflows-gallery-text-orange: (
+      light: #4b1f00,
+      dark: #ffe5d8,
+    ),
+    workflows-gallery-text-yellow-orange: (
+      light: #3c2800,
+      dark: #fee7c2,
+    ),
+    workflows-gallery-text-yellow: (
+      light: #352b00,
+      dark: #f7eab9,
+    ),
+    workflows-gallery-text-yellow-green: (
+      light: #232f07,
+      dark: #dff0c5,
+    ),
+    workflows-gallery-text-green: (
+      light: #06321b,
+      dark: #d2f2dc,
+    ),
+    workflows-gallery-text-aqua: (
+      light: #00312d,
+      dark: #ccf2ec,
+    ),
+    workflows-gallery-text-blue-green: (
+      light: #00303a,
+      dark: #d0eff8,
+    ),
+    workflows-gallery-text-blue: (
+      light: #142b51,
+      dark: #dfebff,
+    ),
+    workflows-gallery-text-indigo: (
+      light: #2d2452,
+      dark: #eae8ff,
+    ),
+    workflows-gallery-text-purple: (
+      light: #3f1f47,
+      dark: #f8e3fd,
+    ),
+    workflows-gallery-text-magenta: (
+      light: #461c3e,
+      dark: #fee2f7,
+    ),
+    workflows-gallery-text-hot-pink: (
+      light: #4a1a34,
+      dark: #ffe3ef,
+    ),
+    workflows-gallery-text-cool-gray: (
+      light: #2b2b2b,
+      dark: #eaeaea,
+    ),
+    workflows-gallery-glow-pink: (
+      light: #ffcdd7,
+      dark: #9c154a,
+    ),
+    workflows-gallery-glow-red: (
+      light: #ffcccb,
+      dark: #9c182c,
+    ),
+    workflows-gallery-glow-orange: (
+      light: #ffcfb5,
+      dark: #833b00,
+    ),
+    workflows-gallery-glow-yellow-orange: (
+      light: #ffd38a,
+      dark: #6b4a00,
+    ),
+    workflows-gallery-glow-yellow: (
+      light: #f6d861,
+      dark: #5f4f00,
+    ),
+    workflows-gallery-glow-yellow-green: (
+      light: #c3e684,
+      dark: #435716,
+    ),
+    workflows-gallery-glow-green: (
+      light: #aae8be,
+      dark: #155b36,
+    ),
+    workflows-gallery-glow-aqua: (
+      light: #a1e7dd,
+      dark: #005a52,
+    ),
+    workflows-gallery-glow-blue-green: (
+      light: #a7e3f3,
+      dark: #005868,
+    ),
+    workflows-gallery-glow-blue: (
+      light: #c5dbff,
+      dark: #2f5088,
+    ),
+    workflows-gallery-glow-indigo: (
+      light: #dad5ff,
+      dark: #53448f,
+    ),
+    workflows-gallery-glow-purple: (
+      light: #f5ccfe,
+      dark: #723780,
+    ),
+    workflows-gallery-glow-magenta: (
+      light: #ffc9f2,
+      dark: #823073,
+    ),
+    workflows-gallery-glow-hot-pink: (
+      light: #ffcbe2,
+      dark: #8e2660,
+    ),
+    workflows-gallery-glow-cool-gray: (
+      light: #d9d9d9,
+      dark: #505050,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$workflows-gallery-chip-pink: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-chip-pink
+);
+$workflows-gallery-chip-red: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-chip-red
+);
+$workflows-gallery-chip-orange: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-chip-orange
+);
+$workflows-gallery-chip-yellow-orange: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-chip-yellow-orange
+);
+$workflows-gallery-chip-yellow: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-chip-yellow
+);
+$workflows-gallery-chip-yellow-green: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-chip-yellow-green
+);
+$workflows-gallery-chip-green: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-chip-green
+);
+$workflows-gallery-chip-aqua: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-chip-aqua
+);
+$workflows-gallery-chip-blue-green: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-chip-blue-green
+);
+$workflows-gallery-chip-blue: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-chip-blue
+);
+$workflows-gallery-chip-indigo: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-chip-indigo
+);
+$workflows-gallery-chip-purple: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-chip-purple
+);
+$workflows-gallery-chip-magenta: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-chip-magenta
+);
+$workflows-gallery-chip-hot-pink: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-chip-hot-pink
+);
+$workflows-gallery-chip-cool-gray: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-chip-cool-gray
+);
+$workflows-gallery-background-pink: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-background-pink
+);
+$workflows-gallery-background-red: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-background-red
+);
+$workflows-gallery-background-orange: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-background-orange
+);
+$workflows-gallery-background-yellow-orange: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-background-yellow-orange
+);
+$workflows-gallery-background-yellow: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-background-yellow
+);
+$workflows-gallery-background-yellow-green: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-background-yellow-green
+);
+$workflows-gallery-background-green: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-background-green
+);
+$workflows-gallery-background-aqua: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-background-aqua
+);
+$workflows-gallery-background-blue-green: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-background-blue-green
+);
+$workflows-gallery-background-blue: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-background-blue
+);
+$workflows-gallery-background-indigo: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-background-indigo
+);
+$workflows-gallery-background-purple: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-background-purple
+);
+$workflows-gallery-background-magenta: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-background-magenta
+);
+$workflows-gallery-background-hot-pink: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-background-hot-pink
+);
+$workflows-gallery-background-cool-gray: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-background-cool-gray
+);
+$workflows-gallery-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-background
+);
+$workflows-gallery-background-rgb: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-background-rgb
+);
+$workflows-gallery-border-pink: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-border-pink
+);
+$workflows-gallery-border-red: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-border-red
+);
+$workflows-gallery-border-orange: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-border-orange
+);
+$workflows-gallery-border-yellow-orange: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-border-yellow-orange
+);
+$workflows-gallery-border-yellow: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-border-yellow
+);
+$workflows-gallery-border-yellow-green: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-border-yellow-green
+);
+$workflows-gallery-border-green: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-border-green
+);
+$workflows-gallery-border-aqua: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-border-aqua
+);
+$workflows-gallery-border-blue-green: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-border-blue-green
+);
+$workflows-gallery-border-blue: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-border-blue
+);
+$workflows-gallery-border-indigo: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-border-indigo
+);
+$workflows-gallery-border-purple: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-border-purple
+);
+$workflows-gallery-border-magenta: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-border-magenta
+);
+$workflows-gallery-border-hot-pink: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-border-hot-pink
+);
+$workflows-gallery-border-cool-gray: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-border-cool-gray
+);
+$workflows-gallery-text-pink: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-text-pink
+);
+$workflows-gallery-text-red: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-text-red
+);
+$workflows-gallery-text-orange: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-text-orange
+);
+$workflows-gallery-text-yellow-orange: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-text-yellow-orange
+);
+$workflows-gallery-text-yellow: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-text-yellow
+);
+$workflows-gallery-text-yellow-green: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-text-yellow-green
+);
+$workflows-gallery-text-green: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-text-green
+);
+$workflows-gallery-text-aqua: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-text-aqua
+);
+$workflows-gallery-text-blue-green: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-text-blue-green
+);
+$workflows-gallery-text-blue: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-text-blue
+);
+$workflows-gallery-text-indigo: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-text-indigo
+);
+$workflows-gallery-text-purple: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-text-purple
+);
+$workflows-gallery-text-magenta: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-text-magenta
+);
+$workflows-gallery-text-hot-pink: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-text-hot-pink
+);
+$workflows-gallery-text-cool-gray: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-text-cool-gray
+);
+$workflows-gallery-glow-pink: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-glow-pink
+);
+$workflows-gallery-glow-red: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-glow-red
+);
+$workflows-gallery-glow-orange: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-glow-orange
+);
+$workflows-gallery-glow-yellow-orange: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-glow-yellow-orange
+);
+$workflows-gallery-glow-yellow: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-glow-yellow
+);
+$workflows-gallery-glow-yellow-green: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-glow-yellow-green
+);
+$workflows-gallery-glow-green: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-glow-green
+);
+$workflows-gallery-glow-aqua: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-glow-aqua
+);
+$workflows-gallery-glow-blue-green: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-glow-blue-green
+);
+$workflows-gallery-glow-blue: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-glow-blue
+);
+$workflows-gallery-glow-indigo: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-glow-indigo
+);
+$workflows-gallery-glow-purple: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-glow-purple
+);
+$workflows-gallery-glow-magenta: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-glow-magenta
+);
+$workflows-gallery-glow-hot-pink: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-glow-hot-pink
+);
+$workflows-gallery-glow-cool-gray: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  workflows-gallery-glow-cool-gray
+);
+

@@ -1,0 +1,2 @@
+import { defineIcon, type IconType } from "asana/web/ui/icons/icon";
+export const FormattingIcon: IconType = defineIcon("FormattingIcon", "m4.357 24.509 4.77-8.012h13.371c.118 0 .227-.03.332-.067l4.81 8.079a1.001 1.001 0 0 0 1.718-1.024l-12.5-21c-.36-.605-1.357-.605-1.719 0l-12.5 21a1 1 0 1 0 1.72 1.023h-.002ZM15.998 4.952l5.681 9.545H10.316l5.682-9.545Zm-13 23.045h26a1 1 0 1 1 0 2h-26a1 1 0 1 1 0-2Z");

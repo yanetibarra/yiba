@@ -1,0 +1,19 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+
+.TimeRange {
+  &.TimeRange--withStartTime {
+    display: grid;
+    grid-column-gap: SpacingTokens.$spacing-16;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.TimeRange-startTimeButtonLabel {
+  flex: 1 1 auto;
+}
+
+.TimeRange-dueTime {
+  .TimeRange--withoutStartTime & {
+    width: 100%;
+  }
+}

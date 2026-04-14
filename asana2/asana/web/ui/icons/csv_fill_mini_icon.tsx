@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const CsvFillMiniIcon: MiniIconType = defineMiniIcon("CsvFillMiniIcon", "M15.157.855A2.986 2.986 0 0 0 13.059 0h-7.06c-2.206 0-4 1.794-4 4v16c0 2.206 1.794 4 4 4h12c2.206 0 4-1.794 4-4V8.808c0-.803-.329-1.584-.902-2.145L15.157.855ZM9.5 19h-3a1.5 1.5 0 1 1 0-3h3a1.5 1.5 0 1 1 0 3Zm0-6h-3a1.5 1.5 0 1 1 0-3h3a1.5 1.5 0 1 1 0 3Zm8 6h-3a1.5 1.5 0 1 1 0-3h3a1.5 1.5 0 1 1 0 3Zm0-6h-3a1.5 1.5 0 1 1 0-3h3a1.5 1.5 0 1 1 0 3Z");

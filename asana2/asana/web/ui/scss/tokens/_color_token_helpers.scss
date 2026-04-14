@@ -1,0 +1,112 @@
+@use "asana/web/ui/scss/tokens/design_token_theme_selectors" as DesignTokenThemeSelectors;
+@use "asana/web/ui/scss/experiments/experiments" as Experiments;
+@use "sass:map";
+@use "asana/web/ui/scss/tokens/theme_override_region/internal/design_token_theme_override_region_internal"
+  as DesignTokenThemeOverrideRegionInternal;
+
+@mixin _tokenVariablesForColorMode($tokens, $colorMode) {
+  @each $name, $token in $tokens {
+    @if not map.has-key($token, $colorMode) {
+      @error "No #{$colorMode} key for #{$name}";
+    } @else {
+      --color-#{$name}: #{map.get($token, $colorMode)};
+    }
+  }
+}
+
+@mixin _overrideTokenVariablesForColorMode($tokens, $colorMode) {
+  
+  @each $name, $token in $tokens {
+    @if map.has-key($token, $colorMode) {
+      --color-#{$name}: #{map.get($token, $colorMode)};
+    }
+  }
+}
+
+@mixin _defineColorTokenVariablesForTheme($themeName, $themeDefinitions, $defaultDefinitions) {
+  :root {
+    @include DesignTokenThemeSelectors.whenTheme("" + $themeName) {
+      @include _overrideTokenVariablesForColorMode($themeDefinitions, light);
+      @include DesignTokenThemeOverrideRegionInternal.whenThemeOverrideRegionIsLight {
+        @include _tokenVariablesForColorMode($defaultDefinitions, light);
+      }
+    }
+    @include DesignTokenThemeSelectors.whenDarkModeAndTheme("" + $themeName) {
+      @include _overrideTokenVariablesForColorMode($themeDefinitions, dark);
+    }
+
+    @include DesignTokenThemeSelectors.whenColorFriendlyModeAndTheme("" + $themeName) {
+      @include DesignTokenThemeOverrideRegionInternal.whenThemeOverrideRegionIsLight {
+        @include _overrideTokenVariablesForColorMode($defaultDefinitions, deuteranopia);
+      }
+      @include _overrideTokenVariablesForColorMode($themeDefinitions, deuteranopia);
+    }
+
+    @include DesignTokenThemeSelectors.whenDarkModeColorFriendlyModeAndTheme("" + $themeName) {
+      @include _overrideTokenVariablesForColorMode($themeDefinitions, darkDeuteranopia);
+    }
+  }
+}
+
+@mixin _defineColorTokenVariables($tokens) {
+  @if (Experiments.$solCssVariableTokens) {
+    :root {
+      
+      
+      @include _tokenVariablesForColorMode($tokens, light);
+
+      @include DesignTokenThemeOverrideRegionInternal.whenThemeOverrideRegionIsLight {
+        @include _tokenVariablesForColorMode($tokens, light);
+      }
+
+      @media print {
+        @include _tokenVariablesForColorMode($tokens, light);
+      }
+
+      @include DesignTokenThemeSelectors.whenDarkMode {
+        @include _tokenVariablesForColorMode($tokens, dark);
+      }
+
+      @include DesignTokenThemeSelectors.whenColorFriendlyMode {
+        @include DesignTokenThemeOverrideRegionInternal.whenThemeOverrideRegionIsLight {
+          @include _overrideTokenVariablesForColorMode($tokens, deuteranopia);
+        }
+        @include _overrideTokenVariablesForColorMode($tokens, deuteranopia);
+      }
+
+      @include DesignTokenThemeSelectors.whenDarkModeAndColorFriendlyMode {
+        @include _overrideTokenVariablesForColorMode($tokens, darkDeuteranopia);
+      }
+    }
+  }
+}
+
+@mixin colorTokenVariables($tokens) {
+  @each $themeName, $themeDefinitions in $tokens {
+    @if $themeName == "default" {
+      @include _defineColorTokenVariables($themeDefinitions);
+    } @else {
+      @include _defineColorTokenVariablesForTheme(
+        $themeName,
+        $themeDefinitions,
+        map.get($tokens, default)
+      );
+    }
+  }
+}
+
+@function defineColorToken($tokens, $name) {
+  @if (Experiments.$solCssVariableTokens) {
+    @return var(--color-#{$name});
+  } @else {
+    $defaultTokens: map.get($tokens, default);
+    @if (map.has-key(map.get($defaultTokens, $name), static)) {
+      @return map.get(map.get($defaultTokens, $name), static);
+    }
+    @if not map.has-key(map.get($defaultTokens, $name), light) {
+      @error "No light mode key for #{$name}";
+    }
+    @return map.get(map.get($defaultTokens, $name), light);
+  }
+}
+

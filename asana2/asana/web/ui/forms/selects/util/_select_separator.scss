@@ -1,0 +1,11 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/forms/selects/presentation/select_presentation" as SelectPresentation;
+
+$vMargin: SelectPresentation.$vPadding;
+$borderWidth: 1px;
+
+.SelectSeparator {
+  border: $borderWidth solid ColorTokens.$border;
+  border-bottom: 0;
+  margin: $vMargin 0;
+}

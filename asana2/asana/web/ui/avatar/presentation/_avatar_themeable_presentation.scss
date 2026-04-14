@@ -1,0 +1,248 @@
+@use "sass:map";
+@use "sass:list";
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/color/a11y/a11y_color_tokens" as A11yColorTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+
+@mixin _applyForegroundTheme($theme) {
+  @if (map.has-key($theme, "icon")) {
+    .AvatarThemeablePresentation-children {
+      fill: map.get($theme, "icon");
+    }
+  }
+
+  @if (map.has-key($theme, "text")) {
+    .AvatarThemeablePresentation-children {
+      color: map.get($theme, "text");
+    }
+  }
+}
+
+@mixin _applySurfaceTheme($theme) {
+  
+  @if (map.has-key($theme, "background")) {
+    .AvatarThemeablePresentation-backgroundColor {
+      fill: map.get($theme, "background");
+    }
+  }
+
+  @if (map.has-key($theme, "border")) {
+    .AvatarThemeablePresentation-outline {
+      stroke: map.get($theme, "border");
+    }
+  }
+
+  $hasOverlayColor: map.has-key($theme, "backgroundOverlayColor");
+  $hasOverlayOpacity: map.has-key($theme, "backgroundOverlayOpacity");
+
+  @if ($hasOverlayColor and $hasOverlayOpacity) {
+    .AvatarThemeablePresentation-backgroundOverlay {
+      display: block;
+      fill: map.get($theme, "backgroundOverlayColor");
+      opacity: map.get($theme, "backgroundOverlayOpacity");
+    }
+  } @else if ($hasOverlayColor or $hasOverlayOpacity) {
+    @error "Must include both backgroundOverlayColor and backgroundOverlayOpacity in overlay theme";
+  }
+}
+
+@mixin _applyTheme($theme) {
+  $expectedThemeKeys: (
+    "background",
+    "border",
+    "icon",
+    "text",
+    "backgroundOverlayColor",
+    "backgroundOverlayOpacity",
+    "outlineColor"
+  );
+  @each $key, $value in $theme {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @include _applySurfaceTheme($theme);
+  @include _applyForegroundTheme($theme);
+}
+
+@mixin _defaultTheme($theme) {
+  &.AvatarThemeablePresentation {
+    @include _applyTheme($theme);
+  }
+}
+
+$fallbackFocusTheme: (
+  "outlineColor": A11yColorTokens.$a11y-selected-border-active,
+);
+@mixin _focusTheme($theme) {
+  &.AvatarThemeablePresentation:focus {
+    outline: none;
+  }
+  &.AvatarThemeablePresentation:focus-visible {
+    @include _applyTheme($theme);
+    @if (map.has-key($theme, "outlineColor")) {
+      
+      
+      .AvatarThemeablePresentation-focusInnerOutline {
+        stroke: ColorTokens.$background-weak;
+      }
+      .AvatarThemeablePresentation-focusOutline {
+        stroke: map.get($theme, "outlineColor");
+      }
+    }
+  }
+}
+
+@mixin _hoverTheme($theme) {
+  &.AvatarThemeablePresentation--isEnabled {
+    cursor: pointer;
+  }
+  &.AvatarThemeablePresentation--isNotMuted:hover {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin _activeTheme($theme) {
+  &.AvatarThemeablePresentation--isNotMuted:active {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin _disabledTheme($theme) {
+  &.AvatarThemeablePresentation--isMuted {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin _applySize($size) {
+  height: $size;
+  line-height: $size;
+  width: $size;
+}
+
+@mixin applyThemes($themes) {
+  $expectedThemeKeys: ("default", "focus", "hover", "active", "disabled");
+
+  @each $key, $value in $themes {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @if (map.has-key($themes, "default")) {
+    @include _defaultTheme(map.get($themes, "default"));
+  } @else {
+    @error "Must include a default theme";
+  }
+
+  @if (map.has-key($themes, "focus")) {
+    @include _focusTheme(map.get($themes, "focus"));
+  } @else {
+    @include _focusTheme($fallbackFocusTheme);
+  }
+
+  @if (map.has-key($themes, "hover")) {
+    @include _hoverTheme(map.get($themes, "hover"));
+  }
+
+  @if (map.has-key($themes, "active")) {
+    @include _activeTheme(map.get($themes, "active"));
+  } @else if (map.has-key($themes, "hover")) {
+    @include _activeTheme(map.get($themes, "hover"));
+  }
+
+  @if (map.has-key($themes, "disabled")) {
+    @include _disabledTheme(map.get($themes, "disabled"));
+  }
+}
+
+@mixin applyDashedBorder() {
+  &.AvatarThemeablePresentation {
+    .AvatarThemeablePresentation-outline {
+      stroke-dasharray: 4 2;
+    }
+  }
+}
+
+@mixin applyGapSeparatedBorder($borderColor) {
+  &.AvatarThemeablePresentation {
+    .AvatarThemeablePresentation-innerOutline {
+      stroke: ColorTokens.$background-weak;
+    }
+    .AvatarThemeablePresentation-outline {
+      stroke: $borderColor;
+    }
+  }
+}
+
+.AvatarThemeablePresentation {
+  cursor: inherit;
+  
+  
+  flex-shrink: 0;
+  
+  position: relative;
+
+  &.AvatarThemeablePresentation--size16 {
+    @include _applySize(SizingTokens.$sizing-16);
+    font-size: Variables.$fontSize-small;
+  }
+  &.AvatarThemeablePresentation--size20 {
+    @include _applySize(SizingTokens.$sizing-20);
+    font-size: Variables.$fontSize-small;
+  }
+  &.AvatarThemeablePresentation--size24 {
+    @include _applySize(SizingTokens.$sizing-24);
+    font-size: Variables.$fontSize-small;
+  }
+  &.AvatarThemeablePresentation--size28 {
+    @include _applySize(SizingTokens.$sizing-28);
+    font-size: Variables.$fontSize-small;
+  }
+  &.AvatarThemeablePresentation--size36 {
+    @include _applySize(SizingTokens.$sizing-36);
+    font-size: Variables.$fontSize-large;
+  }
+
+  &.AvatarThemeablePresentation--size48 {
+    @include _applySize(SizingTokens.$sizing-48);
+    font-size: Variables.$fontSize-large;
+  }
+  &.AvatarThemeablePresentation--size120 {
+    @include _applySize(SizingTokens.$sizing-120);
+    font-size: Variables.$fontSize-huge;
+  }
+}
+
+.AvatarThemeablePresentation-children {
+  align-items: center;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  position: absolute;
+}
+
+.AvatarThemeablePresentation-mainSvg {
+  display: block;
+}
+
+.AvatarThemeablePresentation-backgroundOverlayContainer {
+  display: block;
+  inset: 0;
+  position: absolute;
+}
+
+.AvatarThemeablePresentation-backgroundOverlay {
+  display: none;
+  fill: none;
+}
+
+.AvatarThemeablePresentation-innerOutline,
+.AvatarThemeablePresentation-outline,
+.AvatarThemeablePresentation-focusInnerOutline,
+.AvatarThemeablePresentation-focusOutline {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}

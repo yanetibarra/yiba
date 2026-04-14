@@ -1,0 +1,78 @@
+@use "asana/web/ui/buttons/presentation/icon_button_themeable_presentation" as
+  IconButtonThemeablePresentation;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/border_radius/border_radius_tokens" as BorderRadiusTokens;
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/date/date_picker/date_picker_calendar" as DatePickerCalendar;
+
+$advancedSettingsVSpacing: SpacingTokens.$spacing-8;
+$clearIconSize: IconButtonThemeablePresentation.$smallDiameter;
+$horizontalPadding: SpacingTokens.$spacing-16;
+$totalWidth: 2 * $horizontalPadding + DatePickerCalendar.$widthV2;
+
+$footerHeight: SizingTokens.$sizing-56;
+
+.DatePicker {
+  background: ColorTokens.$background-weak;
+  border-radius: BorderRadiusTokens.$small;
+  font-size: Variables.$fontSize-small;
+  padding: 0;
+  width: $totalWidth;
+}
+
+.DatePicker-container {
+  padding: SpacingTokens.$spacing-16;
+}
+
+.DatePicker-calendar {
+  margin: SpacingTokens.$spacing-12 0 0;
+}
+
+.DatePicker-dueTimeView {
+  margin-top: $advancedSettingsVSpacing;
+}
+
+.DatePicker-recurrenceView {
+  border-top: 1px solid ColorTokens.$border;
+  margin-top: SpacingTokens.$spacing-4;
+  padding-top: SpacingTokens.$spacing-8;
+}
+
+.DatePicker-footer {
+  align-items: center;
+  border-top: 1px solid ColorTokens.$border;
+  box-sizing: border-box;
+  display: flex;
+  height: $footerHeight;
+  padding: 0 SpacingTokens.$spacing-16;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.DatePicker-footerIconButton {
+  margin-right: SpacingTokens.$spacing-8;
+}
+
+.DatePicker-clearLinkButton {
+  margin-left: auto;
+}
+
+.DatePicker-timeRange {
+  margin: SpacingTokens.$spacing-8 0 0;
+}
+
+.DatePicker-quickSelectDateOptionsContainer {
+  display: flex;
+  justify-content: space-between;
+  margin: SpacingTokens.$spacing-12 SpacingTokens.$spacing-4;
+}
+
+@mixin hideFooter {
+  .DatePicker-footer {
+    display: none;
+  }
+}

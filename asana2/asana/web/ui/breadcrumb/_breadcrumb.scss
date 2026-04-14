@@ -1,0 +1,22 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$dividerMargin: SpacingTokens.$spacing-8;
+$dividerMarginCompact: SpacingTokens.$spacing-4;
+
+.Breadcrumb {
+  align-items: center;
+  color: ColorTokens.$text-weak;
+  display: flex; 
+}
+
+.Breadcrumb-divider {
+  fill: ColorTokens.$icon;
+  margin-left: $dividerMargin;
+  margin-right: $dividerMargin;
+
+  &.Breadcrumb-divider--compact {
+    margin-left: $dividerMarginCompact;
+    margin-right: $dividerMarginCompact;
+  }
+}

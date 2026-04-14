@@ -1,0 +1,19 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/forms/checkable_inputs/checkable_input_row_structure" as
+  CheckableInputRowStructure;
+
+@mixin labelFullWidth() {
+  @include CheckableInputRowStructure.labelFullWidth;
+}
+
+.CheckboxWithLabel-input--alignTop {
+  transform: translateY(3px);
+}
+
+.CheckboxWithLabel-label--enabled {
+  cursor: pointer;
+}
+
+.CheckboxWithLabel-label--disabled {
+  color: ColorTokens.$text-disabled;
+}

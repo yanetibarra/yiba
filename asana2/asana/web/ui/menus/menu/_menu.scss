@@ -1,0 +1,13 @@
+@use "asana/web/ui/menus/presentation/menu_presentation" as MenuPresentation;
+
+@mixin maxHeight($maxHeight) {
+  &.Menu {
+    @include MenuPresentation.maxHeight($maxHeight);
+  }
+}
+
+@mixin maxWidth($maxWidth) {
+  &.Menu {
+    @include MenuPresentation.maxWidth($maxWidth);
+  }
+}

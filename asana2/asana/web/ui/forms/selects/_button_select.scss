@@ -1,0 +1,80 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/icons/mini_icon" as MiniIcon;
+@use "asana/web/ui/dropdown/deprecated/menu/items/deprecated_static_menu_item" as
+  DeprecatedStaticMenuItem;
+@use "asana/web/ui/dropdown/deprecated/menu/reskin_menu" as ReskinMenu;
+@use "asana/web/ui/scss/variables" as Variables;
+
+$downIconMargin: SpacingTokens.$spacing-8;
+
+$downIconSize: MiniIcon.$xs;
+
+@function ButtonSelect-menuHeight($itemHeight) {
+  @return (9.5 * ($itemHeight + 1px)) + ReskinMenu.$menu-vPadding;
+}
+
+@mixin compact {
+  .ButtonSelect-downIcon {
+    margin-left: Variables.$spacing-bufferDeprecated;
+  }
+}
+
+@mixin iconFill($color) {
+  @include MiniIcon.fill($color);
+}
+
+@mixin _ButtonSelect-downIconFocusStyle {
+  opacity: 1;
+}
+
+.ButtonSelect {
+  &:focus-visible {
+    .ButtonSelect-downIcon {
+      @include _ButtonSelect-downIconFocusStyle;
+    }
+  }
+  @include MiniIcon.fill(ColorTokens.$icon);
+  display: inline-flex;
+  justify-content: space-between;
+
+  &.ButtonSelect--disabled {
+    @include MiniIcon.fill(ColorTokens.$icon-disabled);
+  }
+}
+
+.ButtonSelect-menuLabel {
+  flex-grow: 0;
+  flex-shrink: 0;
+  margin-left: $downIconMargin;
+}
+
+.ButtonSelect-downIcon {
+  flex-shrink: 0;
+  margin-left: $downIconMargin;
+  transition-duration: 0.2s;
+  transition-property: opacity;
+  vertical-align: bottom;
+
+  .ButtonSelect--subtle & {
+    opacity: 0;
+  }
+
+  
+  .ButtonSelect.is-dropdownVisible &,
+  .ButtonSelect:hover & {
+    @include _ButtonSelect-downIconFocusStyle;
+  }
+}
+
+.ButtonSelect-dropdownMenu {
+  @include ReskinMenu.menu-scrollable;
+}
+
+.ButtonSelect-dropdownMenu--withMediumItems {
+  max-height: ButtonSelect-menuHeight(DeprecatedStaticMenuItem.$mediumHeight);
+}
+
+.ButtonSelect-menu--stretchWidth {
+  @include ReskinMenu.menu-stretchWidth;
+}

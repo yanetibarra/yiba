@@ -1,0 +1,15 @@
+@use "asana/web/ui/forms/selects/presentation/select_presentation" as SelectPresentation;
+
+$vPadding: SelectPresentation.$vPadding;
+
+@mixin maxHeight($maxHeight) {
+  &.Select {
+    @include SelectPresentation.maxHeight($maxHeight);
+  }
+}
+
+@mixin maxWidth($maxWidth) {
+  &.Select {
+    @include SelectPresentation.maxWidth($maxWidth);
+  }
+}

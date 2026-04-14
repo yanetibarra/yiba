@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const AutomationFillMiniIcon: MiniIconType = defineMiniIcon("AutomationFillMiniIcon", "M5.414 14h4.198L7.39 20.666a1.968 1.968 0 0 0 .846 2.333c.333.206.699.307 1.06.307a1.98 1.98 0 0 0 1.405-.594l9.298-9.298a1.995 1.995 0 0 0 .434-2.179A1.994 1.994 0 0 0 18.585 10h-4.2l2.223-6.666a1.968 1.968 0 0 0-.846-2.333 1.969 1.969 0 0 0-2.465.287l-9.298 9.298a1.995 1.995 0 0 0-.434 2.179A1.994 1.994 0 0 0 5.413 14Z");

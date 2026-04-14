@@ -1,0 +1,10 @@
+@use "asana/web/ui/forms/selects/select/select" as Select;
+@use "asana/web/ui/menus/presentation/deprecated_themeable_item_background_structure" as
+  DeprecatedThemeableItemBackgroundStructure;
+
+.RecurrenceViewListbox-listbox {
+  
+  @include Select.maxHeight(
+    Select.$vPadding + 4.5 * DeprecatedThemeableItemBackgroundStructure.$defaultHeight
+  );
+}

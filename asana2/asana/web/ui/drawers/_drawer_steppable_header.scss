@@ -1,0 +1,12 @@
+@use "asana/web/ui/drawers/presentation/drawer_header_layout" as DrawerHeaderLayout;
+
+.DrawerSteppableHeader {
+  @extend #{DrawerHeaderLayout.$boxStyles};
+  
+  &.DrawerSteppableHeader--spacingSmall {
+    @extend #{DrawerHeaderLayout.$smallBoxStyles};
+  }
+  &.DrawerSteppableHeader--spacingLarge {
+    @extend #{DrawerHeaderLayout.$largeBoxStyles};
+  }
+}

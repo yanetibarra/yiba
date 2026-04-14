@@ -1,0 +1,61 @@
+@use "asana/web/ui/scss/tokens/z_index/z_index_tokens" as ZIndexTokens;
+@use "asana/web/ui/scss/tokens/color/box_shadow/box_shadow_color_tokens" as BoxShadowColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+
+@mixin flexContent {
+  display: flex;
+  flex-direction: column;
+
+  .DynamicBorderScrollable-scrollable,
+  .DynamicBorderScrollable-content {
+    display: flex;
+    flex-direction: column;
+  }
+  .DynamicBorderScrollable-scrollable {
+    flex: 1 1 auto;
+  }
+  .DynamicBorderScrollable-content {
+    
+    flex: 1 0 auto;
+  }
+}
+
+.DynamicBorderScrollable {
+  isolation: isolate; 
+  min-height: 1px;
+  position: relative;
+}
+
+.DynamicBorderScrollable-content {
+  position: relative;
+}
+
+.DynamicBorderScrollable::before {
+  content: "";
+  height: 100%;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  transition: box-shadow Variables.$timing-s;
+  width: 100%;
+  z-index: ZIndexTokens.$level-1;
+}
+
+.DynamicBorderScrollable--canScrollUp::before {
+  
+  box-shadow: BoxShadowColorTokens.$box-shadow-top-small-inset;
+}
+
+.DynamicBorderScrollable--canScrollDown::before {
+  
+  box-shadow: BoxShadowColorTokens.$box-shadow-bottom-small-inset;
+}
+
+.DynamicBorderScrollable--canScrollDown.DynamicBorderScrollable--canScrollUp::before {
+  
+  box-shadow:
+    BoxShadowColorTokens.$box-shadow-bottom-small-inset,
+    BoxShadowColorTokens.$box-shadow-top-small-inset;
+  
+}

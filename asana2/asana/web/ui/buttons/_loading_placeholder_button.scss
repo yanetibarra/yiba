@@ -1,0 +1,30 @@
+@use "asana/web/ui/buttons/presentation/button_constants" as ButtonConstants;
+@use "asana/web/ui/buttons/presentation/button_themeable_presentation" as
+  ButtonThemeablePresentation;
+@use "luna-ui/src/components/placeholders/placeholder_variables" as PlaceholderVariables;
+.LoadingPlaceholderButton {
+  @include PlaceholderVariables.PlaceholderShimmering;
+  border-radius: ButtonConstants.$borderRadius;
+  color: transparent;
+  user-select: none;
+
+  &.LoadingPlaceholderButton--small {
+    height: ButtonConstants.$heightSmall;
+    padding: 0 ButtonThemeablePresentation.$smallHPadding;
+  }
+
+  &.LoadingPlaceholderButton--medium {
+    height: ButtonConstants.$heightMedium;
+    padding: 0 ButtonThemeablePresentation.$mediumHPadding;
+  }
+
+  &.LoadingPlaceholderButton--large {
+    height: ButtonConstants.$heightLarge;
+    padding: 0 ButtonThemeablePresentation.$largeHPadding;
+  }
+
+  &.LoadingPlaceholderButton--xlarge {
+    height: ButtonConstants.$heightXLarge;
+    padding: 0 ButtonThemeablePresentation.$xlargeHPadding;
+  }
+}

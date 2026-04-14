@@ -1,0 +1,39 @@
+@use "asana/web/ui/buttons/presentation/button_themeable_presentation" as
+  ButtonThemeablePresentation;
+@use "sass:map";
+@use "asana/web/ui/buttons/subtle_button" as SubtleButton;
+@use "asana/web/ui/icons/mini_icon" as MiniIcon;
+@use "asana/web/ui/icons/icon" as Icon;
+@use "asana/web/ui/buttons/presentation/button_constants" as ButtonConstants;
+@use "sass:math";
+
+.SubtleCountWithIconButton {
+  @include ButtonThemeablePresentation.applyThemes(map.remove(SubtleButton.$themes, "disabled"));
+
+  &.SubtleCountWithIconButton--withRegularIcon {
+    @include ButtonThemeablePresentation.mediumHPadding(
+      math.div((ButtonConstants.$heightMedium - 2px - Icon.$m), 2)
+    );
+    @include ButtonThemeablePresentation.largeHPadding(
+      math.div((ButtonConstants.$heightLarge - 2px - Icon.$m), 2)
+    );
+    @include ButtonThemeablePresentation.xlargeHPadding(
+      math.div((ButtonConstants.$heightXLarge - 2px - Icon.$m), 2)
+    );
+  }
+
+  &.SubtleCountWithIconButton--withMiniIcon {
+    @include ButtonThemeablePresentation.smallHPadding(
+      math.div((ButtonConstants.$heightSmall - 2px - MiniIcon.$xs), 2)
+    );
+    @include ButtonThemeablePresentation.mediumHPadding(
+      math.div((ButtonConstants.$heightMedium - 2px - MiniIcon.$xs), 2)
+    );
+    @include ButtonThemeablePresentation.largeHPadding(
+      math.div((ButtonConstants.$heightLarge - 2px - MiniIcon.$xs), 2)
+    );
+    @include ButtonThemeablePresentation.xlargeHPadding(
+      math.div((ButtonConstants.$heightXLarge - 2px - MiniIcon.$xs), 2)
+    );
+  }
+}

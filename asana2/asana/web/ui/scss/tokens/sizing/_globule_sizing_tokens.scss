@@ -1,0 +1,24 @@
+
+@use "asana/web/ui/scss/tokens/sizing_token_helpers" as SizingTokenHelpers;
+
+$sizingTokens: (
+  default: (
+    globule-height-large: 24px,
+    globule-border-radius-medium: 4px,
+    globule-border-radius-large: 4px,
+    globule-border-radius: 4px,
+  ),
+);
+
+@include SizingTokenHelpers.sizingTokenVariables($sizingTokens);
+
+$globule-height-large: SizingTokenHelpers.defineSizingToken($sizingTokens, globule-height-large);
+$globule-border-radius-medium: SizingTokenHelpers.defineSizingToken(
+  $sizingTokens,
+  globule-border-radius-medium
+);
+$globule-border-radius-large: SizingTokenHelpers.defineSizingToken(
+  $sizingTokens,
+  globule-border-radius-large
+);
+$globule-border-radius: SizingTokenHelpers.defineSizingToken($sizingTokens, globule-border-radius);

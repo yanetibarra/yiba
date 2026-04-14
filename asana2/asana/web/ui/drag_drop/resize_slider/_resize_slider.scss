@@ -1,0 +1,52 @@
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$dragHandleWidth: 8px;
+$visibleLineWidth: 4px;
+$dragHandleBuffer: ($dragHandleWidth - $visibleLineWidth) * 0.5;
+$dragHandleOffset: $dragHandleWidth - $dragHandleBuffer;
+
+.ResizeSlider-dragAnchor {
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  position: absolute;
+  width: $dragHandleWidth;
+
+  &.ResizeSlider-dragAnchor--isOnRightSideOfResizableElement {
+    
+    right: -($dragHandleOffset);
+  }
+
+  &.ResizeSlider-dragAnchor--isOnLeftSideOfResizableElement {
+    
+    left: -($dragHandleOffset);
+  }
+}
+
+.ResizeSlider-visibleLine {
+  
+  background-color: ColorTokens.$selected-border; 
+  height: 100%;
+  opacity: 0;
+  transition: opacity Variables.$timing-xxs;
+  width: $visibleLineWidth;
+
+  .ResizeSlider-dragAnchor--isHoveringOrDragging & {
+    opacity: 1;
+  }
+}
+
+.ResizeSlider-invisibleDragHandle {
+  cursor: col-resize;
+  height: 100%;
+  position: relative;
+  width: $dragHandleWidth;
+
+  &.ResizeSlider-invisibleDragHandle--resizeLeft {
+    cursor: w-resize;
+  }
+  &.ResizeSlider-invisibleDragHandle--resizeRight {
+    cursor: e-resize;
+  }
+}

@@ -1,0 +1,18 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/forms/text_input/text_input" as TextInput;
+@use "asana/web/ui/forms/text_input/sized_text_input" as SizedTextInput;
+
+.TextboxWithButtonAndTimeout {
+  @include TextInput.medium;
+  @include SizedTextInput.medium;
+  @include TextInput.disabled;
+  @include TextInput.width(100%);
+
+  align-items: center;
+  background-color: ColorTokens.$background-medium;
+  display: flex;
+}
+
+.TextboxWithButtonAndTimeout-copyButton {
+  margin-left: auto;
+}

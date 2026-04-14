@@ -1,0 +1,213 @@
+@use "asana/web/ui/buttons/button_group/button_group" as ButtonGroup;
+@use "asana/web/ui/scss/tokens/sizing/sizing_tokens" as SizingTokens;
+@use "sass:list";
+@use "sass:map";
+@use "asana/web/ui/scss/focus/focus_style" as FocusStyle;
+@use "asana/web/ui/scss/variables" as Variables;
+$smallDiameter: SizingTokens.$sizing-20;
+$mediumDiameter: SizingTokens.$sizing-28;
+$largeDiameter: SizingTokens.$sizing-36;
+$xlargeDiameter: SizingTokens.$sizing-48;
+
+$borderWidth: 1px;
+
+$transitionDuration: Variables.$timing-xs;
+$transitionProperties: background, border, fill;
+
+@mixin _applyTheme($theme) {
+  $expectedThemeKeys: ("background", "borderColor", "color", "fill");
+  @each $key, $value in $theme {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @if (map.has-key($theme, "background")) {
+    background: map.get($theme, "background");
+  } @else {
+    @error "Theme must include a background";
+  }
+
+  @if (map.has-key($theme, "borderColor")) {
+    border-color: map.get($theme, "borderColor");
+  } @else {
+    border-color: map.get($theme, "background");
+  }
+
+  @if (map.has-key($theme, "fill")) {
+    fill: map.get($theme, "fill");
+  } @else if (map.has-key($theme, "color")) {
+    fill: map.get($theme, "color");
+  } @else {
+    @error "Theme must include a fill";
+  }
+}
+
+@mixin _defaultTheme($theme) {
+  &.IconButtonThemeablePresentation {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin _hoverTheme($theme) {
+  &.IconButtonThemeablePresentation--isEnabled:hover {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin _activeTheme($theme) {
+  &.IconButtonThemeablePresentation--isEnabled.IconButtonThemeablePresentation--isActive,
+  &.IconButtonThemeablePresentation--isEnabled:active {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin _focusTheme($theme) {
+  @if (map.has-key($theme, "outline")) {
+    &.IconButtonThemeablePresentation:focus {
+      &:not(:focus-visible) {
+        box-shadow: none;
+      }
+      outline: none;
+    }
+  } @else {
+    @error "Focus theme must include an outline";
+  }
+  &.IconButtonThemeablePresentation:focus {
+    &:focus-visible {
+      @if (map.has-key($theme, "outline")) {
+        @if (map.has-key($theme, "innerOutline")) {
+          box-shadow: FocusStyle.A11y-focusBoxShadow(
+            (
+              color: map.get($theme, "outline"),
+              innerColor: map.get($theme, "innerOutline"),
+            )
+          );
+        } @else {
+          box-shadow: FocusStyle.A11y-focusBoxShadow(
+            (
+              color: map.get($theme, "outline"),
+            )
+          );
+        }
+      }
+      @if (
+        map.has-key($theme, "background") and
+          (map.has-key($theme, "color") or map.has-key($theme, "fill"))
+      ) {
+        &:not(:hover) {
+          @include _applyTheme(map.remove($theme, "outline"));
+        }
+      }
+    }
+  }
+}
+
+@mixin _disabledTheme($theme) {
+  &.IconButtonThemeablePresentation.IconButtonThemeablePresentation--isDisabled {
+    @include _applyTheme($theme);
+  }
+}
+
+@mixin applyThemes($themes) {
+  $expectedThemeKeys: ("default", "hover", "active", "focus", "disabled");
+
+  @each $key, $value in $themes {
+    @if not list.index($expectedThemeKeys, $key) {
+      @error "Error! Invalid SCSS theme map found: #{$key}. Valid keys for this entry are: #{$expectedThemeKeys}";
+    }
+  }
+
+  @if (map.has-key($themes, "default")) {
+    @include _defaultTheme(map.get($themes, "default"));
+  } @else {
+    @error "Must include a default theme";
+  }
+
+  @if (map.has-key($themes, "hover")) {
+    @include _hoverTheme(map.get($themes, "hover"));
+  }
+
+  @if (map.has-key($themes, "active")) {
+    @include _activeTheme(map.get($themes, "active"));
+  }
+
+  @if (map.has-key($themes, "focus")) {
+    @include _focusTheme(map.get($themes, "focus"));
+  } @else {
+    @error "Must include a focus theme";
+  }
+
+  @if (map.has-key($themes, "disabled")) {
+    @include _disabledTheme(map.get($themes, "disabled"));
+  }
+}
+
+@mixin borderless {
+  &.IconButtonThemeablePresentation {
+    border-style: none;
+  }
+}
+
+@mixin borderRadius($borderRadius) {
+  &.IconButtonThemeablePresentation {
+    border-radius: $borderRadius;
+
+    &.IconButtonThemeablePresentation--playgroundBorderRadiusSoft {
+      border-radius: 50%;
+    }
+
+    &.IconButtonThemeablePresentation--playgroundBorderRadiusSharp {
+      border-radius: 2px;
+    }
+  }
+}
+
+@mixin _size($size) {
+  &.IconButtonThemeablePresentation {
+    height: $size;
+    min-height: $size;
+    min-width: $size;
+    width: $size;
+  }
+}
+
+.IconButtonThemeablePresentation {
+  @include ButtonGroup.whenNotFirstChildSquareLeft;
+  @include ButtonGroup.whenNotLastChildSquareRight;
+  @include ButtonGroup.whenNotFirstChildSpacingLeft(-1px);
+  @include ButtonGroup.whenActiveChildElevate;
+
+  border: $borderWidth solid;
+  border-radius: 50%;
+  box-sizing: border-box;
+  transition-duration: $transitionDuration;
+  transition-property: $transitionProperties;
+
+  &.IconButtonThemeablePresentation--playgroundMoreAnimation {
+    transition-property: $transitionProperties, transform;
+    &.IconButtonThemeablePresentation--isEnabled:active {
+      transform: scale(0.96);
+    }
+  }
+
+  &.IconButtonThemeablePresentation--isEnabled {
+    cursor: pointer;
+  }
+
+  &.IconButtonThemeablePresentation--small {
+    @include _size($smallDiameter);
+  }
+
+  &.IconButtonThemeablePresentation--medium {
+    @include _size($mediumDiameter);
+  }
+
+  &.IconButtonThemeablePresentation--large {
+    @include _size($largeDiameter);
+  }
+
+  &.IconButtonThemeablePresentation--xlarge {
+    @include _size($xlargeDiameter);
+  }
+}

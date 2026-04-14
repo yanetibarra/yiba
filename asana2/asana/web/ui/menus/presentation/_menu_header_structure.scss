@@ -1,0 +1,5 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+
+.MenuHeaderStructure {
+  padding: SpacingTokens.$spacing-8 SpacingTokens.$spacing-12 SpacingTokens.$spacing-4;
+}

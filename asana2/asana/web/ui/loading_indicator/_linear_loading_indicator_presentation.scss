@@ -1,0 +1,41 @@
+@use "asana/web/ui/scss/tokens/spacing/spacing_tokens" as SpacingTokens;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+$height: 6px;
+$borderRadius: 3px;
+$trackBackground: ColorTokens.$border;
+$indeterminateProgressBackground: ColorTokens.$border-hover;
+$determinateProgressBackground: ColorTokens.$success-background-strong;
+
+@mixin applyTheme($progressColor: $indeterminateProgressBackground, $trackColor: $trackBackground) {
+  &.LinearLoadingIndicatorPresentation {
+    background-color: $trackColor;
+  }
+  .LinearLoadingIndicatorPresentation-progress {
+    background-color: $progressColor;
+  }
+}
+
+.LinearLoadingIndicatorPresentation {
+  @include applyTheme($indeterminateProgressBackground, $trackBackground);
+  border-radius: $borderRadius;
+  height: $height;
+  margin: SpacingTokens.$spacing-4 0;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+
+  &.LinearLoadingIndicatorPresentation--determinate {
+    @include applyTheme($determinateProgressBackground, $trackBackground);
+  }
+}
+
+.LinearLoadingIndicatorPresentation-progress {
+  border-radius: $borderRadius;
+  bottom: 0;
+  height: 100%;
+  left: 0;
+  position: absolute;
+  right: 0;
+  top: 0;
+}

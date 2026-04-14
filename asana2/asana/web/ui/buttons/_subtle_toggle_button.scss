@@ -1,0 +1,44 @@
+@use "asana/web/ui/buttons/button_group/button_group" as ButtonGroup;
+@use "sass:map";
+@use "asana/web/ui/buttons/presentation/themeable_button" as ThemeableButton;
+@use "asana/web/ui/buttons/subtle_button" as SubtleButton;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+@use "asana/web/ui/scss/tokens/color/button/button_color_tokens" as ButtonColorTokens;
+
+$isNotPressedThemes: SubtleButton.$themes;
+$isPressedThemes: (
+  default: (
+    background: ButtonColorTokens.$button-background-subtle-pressed,
+    color: ColorTokens.$selected-text,
+  ),
+  hover: (
+    background: ButtonColorTokens.$button-background-subtle-pressedHover,
+    color: ColorTokens.$selected-text-hover,
+  ),
+  active: (
+    background: ButtonColorTokens.$button-background-subtle-pressedActive,
+    color: ColorTokens.$selected-text-hover,
+  ),
+  disabled: (
+    background: ColorTokens.$background-medium,
+    color: ColorTokens.$text-disabled,
+  ),
+  focus: map.get(SubtleButton.$themes, "focus"),
+);
+
+.SubtleToggleButton {
+  @include ButtonGroup.whenNotFirstChildSpacingLeft(1px);
+
+  @include ThemeableButton.mediumFontWeight(Variables.$fontWeight-medium);
+  @include ThemeableButton.largeFontWeight(Variables.$fontWeight-medium);
+  @include ThemeableButton.xlargeFontWeight(Variables.$fontWeight-medium);
+
+  &.SubtleToggleButton--isNotPressed {
+    @include ThemeableButton.applyThemes($isNotPressedThemes);
+  }
+
+  &.SubtleToggleButton--isPressed {
+    @include ThemeableButton.applyThemes($isPressedThemes);
+  }
+}

@@ -1,0 +1,16 @@
+@use "asana/web/ui/banner/deprecated_message_banner" as DeprecatedMessageBanner;
+@use "asana/web/ui/modal/modal_scaffold/modal_variables" as ModalVariables;
+.ModalMessageBannerWithButton {
+  &.ModalMessageBannerWithButton--sizeSmall {
+    @include DeprecatedMessageBanner.hPaddingOverride(ModalVariables.$smallHorizontalPadding);
+  }
+  &.ModalMessageBannerWithButton--sizeMedium {
+    @include DeprecatedMessageBanner.hPaddingOverride(ModalVariables.$mediumHorizontalPadding);
+  }
+  &.ModalMessageBannerWithButton--sizeLarge {
+    @include DeprecatedMessageBanner.hPaddingOverride(ModalVariables.$largeHorizontalPadding);
+  }
+  &.ModalMessageBannerWithButton--sizeXlarge {
+    @include DeprecatedMessageBanner.hPaddingOverride(ModalVariables.$xlargeHorizontalPadding);
+  }
+}

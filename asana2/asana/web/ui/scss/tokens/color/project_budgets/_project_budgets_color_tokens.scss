@@ -1,0 +1,18 @@
+
+@use "asana/web/ui/scss/tokens/color_token_helpers" as ColorTokenHelpers;
+
+$tokens: (
+  default: (
+    project-budgets-placeholder-background: (
+      light: #efefef,
+      dark: #d6d6d6,
+    ),
+  ),
+);
+@include ColorTokenHelpers.colorTokenVariables($tokens);
+$project-budgets-placeholder-background: ColorTokenHelpers.defineColorToken(
+  $tokens,
+  project-budgets-placeholder-background
+    
+);
+

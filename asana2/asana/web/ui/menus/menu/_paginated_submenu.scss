@@ -1,0 +1,13 @@
+@use "asana/web/ui/menus/presentation/paginated_menu_presentation" as PaginatedMenuPresentation;
+
+@mixin maxHeight($maxHeight) {
+  &.PaginatedSubmenu {
+    @include PaginatedMenuPresentation.maxHeight($maxHeight);
+  }
+}
+
+@mixin maxWidth($maxWidth) {
+  &.PaginatedSubmenu {
+    @include PaginatedMenuPresentation.maxWidth($maxWidth);
+  }
+}

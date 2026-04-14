@@ -1,0 +1,40 @@
+@use "asana/web/ui/scss/tokens/color/default/color_tokens" as ColorTokens;
+
+@mixin secondary($color: ColorTokens.$text-weak, $hoverColor: ColorTokens.$primary-text-hover) {
+  color: $color;
+  cursor: pointer;
+  fill: $color;
+  text-decoration: underline;
+
+  &:active {
+    text-decoration: underline;
+  }
+
+  &:hover {
+    color: $hoverColor;
+    fill: $hoverColor;
+    outline: none;
+    text-decoration: underline;
+  }
+}
+
+@mixin hidden(
+  $color: ColorTokens.$text,
+  $hoverColor: ColorTokens.$primary-text-hover,
+  $shouldUnderline: false
+) {
+  color: $color;
+  fill: $color;
+
+  &:hover {
+    color: $hoverColor;
+    fill: $hoverColor;
+    outline: none;
+
+    @if $shouldUnderline {
+      text-decoration: underline;
+    } @else {
+      text-decoration: none;
+    }
+  }
+}

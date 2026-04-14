@@ -1,0 +1,26 @@
+@use "asana/web/ui/scss/tokens/color/inverse/inverse_color_tokens" as InverseColorTokens;
+@use "asana/web/ui/scss/variables" as Variables;
+@use "asana/web/ui/card/internal/themeable_interactive_card_presentation" as
+  ThemeableInteractiveCardPresentation;
+
+.InverseCardButton {
+  @include ThemeableInteractiveCardPresentation.notSelectedTheme(
+    (
+      default: (
+        background: rgba(Variables.$white, 0.04),
+        borderColor: rgba(Variables.$white, 0.04),
+      ),
+      hover: (
+        background: rgba(Variables.$white, 0.08),
+        borderColor: rgba(Variables.$white, 0.08),
+      ),
+      active: (
+        background: rgba(Variables.$white, 0.12),
+        borderColor: rgba(Variables.$white, 0.12),
+      ),
+      focus: (
+        outline: InverseColorTokens.$inverse-border-strong,
+      ),
+    )
+  );
+}

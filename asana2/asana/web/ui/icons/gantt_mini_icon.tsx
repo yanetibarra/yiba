@@ -1,0 +1,2 @@
+import { defineMiniIcon, type MiniIconType } from "asana/web/ui/icons/mini_icon";
+export const GanttMiniIcon: MiniIconType = defineMiniIcon("GanttMiniIcon", "M16 6V4c0-1.103-.897-2-2-2H2C.897 2 0 2.897 0 4v2c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2ZM1.999 4H14v2H2V4h-.001ZM20 14v-2c0-1.103-.897-2-2-2H6c-1.103 0-2 .897-2 2v2c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2ZM5.999 12H18v2H6l-.001-2ZM22 18H10c-1.103 0-2 .897-2 2v2c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2v-2c0-1.103-.897-2-2-2Zm0 4H10v-2h12v2Z");
